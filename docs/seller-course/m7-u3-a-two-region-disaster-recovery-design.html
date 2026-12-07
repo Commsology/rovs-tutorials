@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A two-region disaster recovery design · ROVS seller course</title>
+<meta name="description" content="Seller course unit 7.3: how Regional DR protects ROVS VMs with a second cluster in another region, what it delivered in tests, what it costs and where it falls short.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m7-u3">
+<!-- course-unit sources="53-disaster-recovery.md 79-regional-dr-build-clusters-and-hub.md 83-regional-dr-operations.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 7 · Backup and disaster recovery</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 3 of Module 7</span>
+      <h1>A two-region disaster recovery design</h1>
+      <p class="lead">By the end of this unit you can describe how Regional DR is laid out, what it delivered in tests, and what a customer must accept: a second cluster, new IP addresses, a manual failover and operators the customer owns.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>6 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+<svg class="sketch" role="img" aria-label="Sketch: two clusters in two regions with an arrow for the copy of VM disks between them, and a smaller third box, the hub, above them."
+        data-drawing='{"w":420,"h":220,"shapes":[
+          {"box": [10, 100, 170, 100], "title": "Region 1", "detail": "production", "heavy": true},
+          {"box": [240, 100, 170, 100], "title": "Region 2", "detail": "recovery", "heavy": true, "tone": "mark"},
+          {"line": [184, 150, 236, 150], "arrow": true, "tone": "mark"},
+          {"box": [125, 8, 170, 60], "title": "Hub", "detail": "controls failover"}]}'></svg>
+      <p class="hand tilt">In this unit you're a seller on a call with a customer's head of infrastructure. Their VMs can't be down for hours if a region fails, and they want to know what the design is and what it costs.</p>
+    </div>
+  </div>
+  <p class="small">This unit has no screenshots. The test results come from tutorial chapter 53, and all of them were run with every cluster in one region.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · Two numbers</span>
+  <h2>Start with how much data the customer can lose and how long it can be down</h2>
+  <p class="lead">Two numbers decide the design, and the customer agrees them before anyone talks about technology. The recovery point objective, RPO, is how much data the customer can afford to lose. The recovery time objective, RTO, is how long it can afford to be down.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn table of three designs. A, backup and rebuild: recovery point is the backup interval, recovery time is hours, and it survives losing the cluster if the backups and a target cluster are elsewhere. B, Regional DR: recovery point is the copy interval, five minutes in IBM&#x27;s example, recovery time is minutes to tens of minutes, and it survives losing the region. C, do nothing: everything since the last snapshot is lost, and the cluster must be rebuilt."
+        data-drawing='{"w":640,"h":270,"shapes":[
+          {"box": [10, 8, 200, 252], "title": "A · Backup", "detail": "and rebuild", "heavy": true},
+          {"text": "Lose: since last backup", "at": [20, 100], "hand": true, "size": 14},
+          {"text": "Down: hours", "at": [20, 134], "hand": true, "size": 14},
+          {"text": "Cost: bucket, licence", "at": [20, 168], "hand": true, "size": 14},
+          {"box": [220, 8, 200, 252], "title": "B · Regional DR", "detail": "second cluster", "heavy": true, "tone": "mark"},
+          {"text": "Lose: since last copy", "at": [230, 100], "hand": true, "size": 14, "tone": "mark"},
+          {"text": "Down: minutes", "at": [230, 134], "hand": true, "size": 14, "tone": "mark"},
+          {"text": "Cost: second cluster", "at": [230, 168], "hand": true, "size": 14, "tone": "mark"},
+          {"box": [430, 8, 200, 252], "title": "C · Nothing", "detail": "one cluster", "heavy": true},
+          {"text": "Lose: since last snapshot", "at": [440, 100], "hand": true, "size": 14},
+          {"text": "Down: a full rebuild", "at": [440, 134], "hand": true, "size": 14},
+          {"text": "Cost: none until needed", "at": [440, 168], "hand": true, "size": 14}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+    <div class="q">
+      <p>A customer's database can lose at most five minutes of writes if the region fails, and it must be back within an hour. Which design fits?</p>
+      <div class="opts">
+        <button class="opt">Backup and rebuild, with hourly backups to another region</button>
+        <button class="opt">Doing nothing, and rebuilding when needed</button>
+        <button class="opt" data-ok>Regional DR, with a second cluster in another region</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Regional DR. Backups taken every few hours lose everything since the last one, and a rebuild takes hours. Regional DR copies the disks at intervals, and IBM's documented example is five minutes. The RTO still isn't zero, because a guest has to boot and its application has to start.</p></details>
+    </div>
+      <p class="watch"><b>Watch for this.</b> A backup in Object Storage protects the data, and it doesn't get the application running again. Building a new ROVS cluster to restore into takes 30 to 45 minutes before the storage, the networking and the restore start.</p>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · The layout</span>
+  <h2>Regional DR is three clusters: two that run VMs and a hub that controls them</h2>
+  <p class="lead">ODF Regional DR copies VM disks between two ROVS clusters in two regions. A third cluster, the hub, runs Red Hat Advanced Cluster Management, RHACM, which manages both clusters and starts a failover.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn diagram of three clusters. A production cluster in one region and a recovery cluster in a second region both run ROVS with ODF, and ODF copies the VM disks from one to the other. A third cluster, the hub, runs the software that manages both and controls failover. The hub does not run VMs."
+        data-drawing='{"w":420,"h":280,"shapes":[
+          {"box": [10, 100, 170, 110], "title": "Production", "detail": "ROVS, ODF, VMs", "heavy": true, "tone": "mark"},
+          {"box": [240, 100, 170, 110], "title": "Recovery", "detail": "ROVS, ODF, idle", "heavy": true},
+          {"line": [184, 155, 236, 155], "arrow": true, "tone": "mark"},
+          {"text": "disks copied", "at": [184, 140], "hand": true, "size": 13, "tone": "mark"},
+          {"box": [110, 8, 200, 64], "title": "Hub", "detail": "RHACM, controls failover"},
+          {"line": [70, 96, 150, 76], "arrow": true, "tone": "muted"},
+          {"line": [350, 96, 270, 76], "arrow": true, "tone": "muted"},
+          {"text": "Both ROVS clusters are in regions IBM offers ROVS in.", "at": [10, 250], "hand": true, "size": 14, "tone": "muted"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p>The hub doesn't run VMs and doesn't run ODF, so it doesn't need bare metal. In the tutorial series it's a standard cluster on virtual servers. Ticking the ACM option on the ROVS order form would put that management workload on the most expensive servers in the estate.</p>
+      <p>ROVS is available in five regions: Dallas, Washington DC, Toronto, Montreal and Frankfurt. If both clusters run VMs, both regions come from that list.</p>
+    <div class="q">
+      <p>A customer plans to put the hub on a ROVS cluster by ticking the ACM option on the order form. What do you tell them?</p>
+      <div class="opts">
+        <button class="opt">That's the recommended way to build the hub, as it saves a cluster</button>
+        <button class="opt">The hub can't be in the same region as the VMs</button>
+        <button class="opt" data-ok>A hub needs no bare metal, so a cheaper cluster will do</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The hub runs RHACM only. It never runs ODF and needs no bare metal, so a ROVS cluster is the wrong choice and bills bare metal by the hour for no reason. IBM's minimum for the hub is three workers with at least 16 vCPU and 64 GB of memory available.</p></details>
+    </div>
+    </div>
+  </div>
+  <div style="padding-top:20px">
+  <figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start"><img src="../images/79/regional-dr-layout.drawio.svg" alt="Architecture diagram of Regional DR. Two managed ROVS clusters sit in two regions. The first is the production cluster, with ODF and VMs running. The second is the recovery cluster, with ODF and idle, waiting. ODF copies the VM disks from the first to the second over a link between the two clusters. A hub cluster on virtual servers, with no ODF, runs RHACM and the DR software, holds the policy and controls failover for both managed clusters." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> The Regional DR layout, from tutorial chapter 79.</figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · What tests showed</span>
+  <h2>A VM failed over in about a minute and lost the writes since the last copy</h2>
+  <p class="lead">Tutorial chapter 53 records failovers of protected VMs on a lab setup.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn two lists. What a failover test did: a protected VM was failed over to the second cluster in 81 seconds and lost the writes made after the last copy; relocated back, it lost nothing; a second VM was ready on the other cluster 46 to 80 seconds after each failover. What it did not show: the loss of a whole region, because every cluster in the test was in one region."
+        data-drawing='{"w":640,"h":270,"shapes":[
+          {"text": "The tests showed", "at": [14, 24], "hand": true, "tone": "mark", "size": 19},
+          {"box": [10, 34, 300, 226], "heavy": true, "tone": "mark"},
+          {"text": "Failover in 81 seconds", "at": [22, 72], "hand": true, "tone": "mark", "size": 15},
+          {"text": "Writes after the last copy lost", "at": [22, 108], "hand": true, "tone": "mark", "size": 15},
+          {"text": "Relocating back lost nothing", "at": [22, 144], "hand": true, "tone": "mark", "size": 15},
+          {"text": "Boot and apps still add time", "at": [22, 180], "hand": true, "tone": "mark", "size": 15},
+          {"text": "The tests didn’t show", "at": [344, 24], "hand": true, "tone": "muted", "size": 19},
+          {"box": [330, 34, 300, 226], "heavy": true},
+          {"text": "The loss of a whole region", "at": [342, 72], "hand": true, "size": 15},
+          {"text": "All the clusters were in one", "at": [342, 108], "hand": true, "size": 15},
+          {"text": "region, Frankfurt", "at": [342, 136], "hand": true, "size": 15}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p>One protected VM failed over to the second cluster in 81 seconds. A second VM, failed over five times, was ready on the other cluster 46 to 80 seconds after each request. In three of the five, a file written before the last confirmed copy was intact, and a marker written after it was lost. In the first failover on a new disk, a file written nine minutes earlier didn't arrive, and the cause wasn't found.</p>
+      <p>All the clusters in the tests were in one region, Frankfurt, so a region loss wasn't shown.</p>
+    <div class="q">
+      <p>A customer asks what happened to its data when a protected VM failed over in the tests. Which answer is accurate?</p>
+      <div class="opts">
+        <button class="opt">Everything was kept, because the disks are copied continuously</button>
+        <button class="opt" data-ok>Writes made after the last confirmed copy were lost</button>
+        <button class="opt">A file written minutes earlier was always kept</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Writes made after the last confirmed copy were lost. Regional DR copies at intervals, so the loss is up to one interval. In one first failover, a file written nine minutes earlier didn't arrive even though the system had reported a copy after the write, and the cause wasn't found.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · The limits</span>
+  <h2>Four limits a customer should hear early</h2>
+  <p class="lead">These come up after the first demo, and each changes how a customer plans.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn list of what Regional DR does not do. A failover doesn&#x27;t start by itself. VMs don&#x27;t keep their IP addresses, because the second cluster has a different VPC and subnets. A disk cloned from a golden image doesn&#x27;t replicate until it&#x27;s been flattened. Recovery is crash-consistent, as if the power had been cut."
+        data-drawing='{"w":420,"h":290,"shapes":[
+          {"box": [10, 8, 400, 62], "title": "No automatic failover", "detail": "a person starts it", "tone": "mark"},
+          {"box": [10, 80, 400, 62], "title": "New IP addresses", "detail": "different VPC and subnets", "tone": "mark"},
+          {"box": [10, 152, 400, 62], "title": "Cloned disks don’t replicate", "detail": "until they’re flattened", "tone": "mark", "heavy": true},
+          {"box": [10, 224, 400, 56], "title": "Crash-consistent recovery", "detail": "as if the power was cut", "tone": "mark"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p>A VM whose disk was cloned from a golden image, the usual way to create many VMs from one template, doesn't mirror until the clone is flattened. Failover is an explicit action by an administrator in the RHACM console. The second cluster has its own VPC and subnets, so the VMs get new addresses. Recovery is crash-consistent: the VM starts as if its power had been cut.</p>
+    <div class="q">
+      <p>A customer plans to create its VMs by cloning one golden-image disk, then protect them with Regional DR. What do you flag?</p>
+      <div class="opts">
+        <button class="opt">Nothing: cloned disks mirror like any other disk once the VM runs</button>
+        <button class="opt" data-ok>Cloned disks don't replicate until they're flattened</button>
+        <button class="opt">Cloned disks can only be protected by backups</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Cloned disks don't replicate until they're flattened. A disk made from a golden image by a snapshot clone stays an unmirrorable clone until then. Skipping this leaves the VM unprotected, with no warning.</p></details>
+    </div>
+    <div class="q">
+      <p>After a failover, the VMs' IP addresses are:</p>
+      <div class="opts">
+        <button class="opt">Unchanged, because both clusters share the same subnet ranges</button>
+        <button class="opt">Unchanged if the VMs used a VPC subnet</button>
+        <button class="opt" data-ok>Different, because the second cluster is in another VPC</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Different. The second cluster is in a different VPC with different subnets, and the network doesn't follow the VM. The customer plans the DNS and firewall changes in advance.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 5 · Cost and ownership</span>
+  <h2>The second cluster is the main cost, and the customer owns the operators</h2>
+  <p class="lead">Four facts a customer should know before it commits.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn table of what Regional DR costs and who owns it. The second cluster is a full bare metal cluster running all the time. RHACM is a separate purchase. The customer is responsible for updating, monitoring and reinstalling the DR operators. A worker reload can silently stop replication."
+        data-drawing='{"w":420,"h":290,"shapes":[
+          {"box": [10, 8, 400, 62], "title": "A second full cluster", "detail": "runs and bills all the time", "tone": "mark", "heavy": true},
+          {"box": [10, 80, 400, 62], "title": "RHACM is bought separately", "detail": "not in the OpenShift licence", "tone": "mark"},
+          {"box": [10, 152, 400, 62], "title": "The customer owns the DR operators", "detail": "updates, monitoring, reinstalling", "tone": "mark"},
+          {"box": [10, 224, 400, 56], "title": "A worker reload can break it", "detail": "replication stops silently", "tone": "mark", "heavy": true}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p>The second cluster is a full ROVS cluster that runs and bills continuously, and it's the largest cost. RHACM is a separate purchase. IBM's Regional DR runbook says that for the optional operators, "You are responsible for managing these operators, including but not limited to updating, monitoring, recovery, and re-installation."</p>
+      <p>A worker reload can strip the labels that let the two clusters talk, and replication then stops without any alarm. IBM documents that worker upgrades can remove labels like these. The customer's team checks after every reload.</p>
+    <div class="q">
+      <p>A fix pack reloads the workers of a customer's production cluster. The VMs keep running and nothing complains. What should the customer's team do?</p>
+      <div class="opts">
+        <button class="opt">Nothing: a reload can't affect replication while VMs keep running</button>
+        <button class="opt" data-ok>Check the labels the clusters use to talk are still there</button>
+        <button class="opt">Delete the recovery cluster and rebuild it</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Check the labels. A reload can remove them, and replication then stops silently. A customer can go a long time without noticing, and find at the failover that the second cluster's data is weeks old. After a reload, the team lists the labels and puts back any that are missing.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 6 · Check yourself</span>
+  <h2>Three questions</h2>
+  <div>
+    <div class="q" data-check>
+      <p>Which of these does Regional DR require?</p>
+      <div class="opts">
+        <button class="opt" data-ok>A second ROVS cluster in another region, and a hub cluster</button>
+        <button class="opt">A single ROVS cluster spread across three zones, with ODF on each</button>
+        <button class="opt">Object Storage in the same region as the cluster</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>A second ROVS cluster in another region, and a hub cluster to control both. Three zones don't survive the loss of a region, and a bucket in the same region doesn't either.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer wants a failover with no data loss and no one pressing a button. What do you say?</p>
+      <div class="opts">
+        <button class="opt">Regional DR gives that, if its copy interval is set short enough</button>
+        <button class="opt" data-ok>It can't: copies are at intervals and a person starts failover</button>
+        <button class="opt">A stretched cluster across two regions gives that on ROVS</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Regional DR can't. It copies at intervals, so writes since the last copy can be lost, and failover is an administrator's action. A recovery point of zero needs synchronous replication, and that isn't available on ROVS.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>Who is responsible for updating the optional operators in a Regional DR setup?</p>
+      <div class="opts">
+        <button class="opt">IBM, as part of the managed service</button>
+        <button class="opt">Red Hat, as the publisher</button>
+        <button class="opt" data-ok>The customer</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The customer. IBM's runbook says "You are responsible for managing these operators, including but not limited to updating, monitoring, recovery, and re-installation."</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You can describe a two-region design honestly</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 6.</span></div>
+    <div><span class="label">Remember</span><p>Regional DR is two ROVS clusters in two regions with ODF copying the VM disks between them, and a hub cluster that controls failover. In tests, a VM failed over in about a minute and lost the writes since the last copy. A region loss wasn't shown. A person starts the failover, the VMs get new addresses, cloned disks need flattening, the second cluster is a full running cost, and the customer owns the DR operators.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> If our region goes down, can ROVS bring our VMs up in another one, and what does that cost?</p><p><b>A short answer:</b> Yes, with Regional DR. You run a second ROVS cluster in another region and a small hub cluster. ODF copies the VM disks to the second cluster at intervals, and IBM's documented example is five minutes. In tests a VM was running on the second cluster about a minute after the failover, and it had lost the writes since the last copy. A person starts the failover, the VMs get new IP addresses, and you own and update the DR operators. The main cost is the second cluster, which runs and bills all the time. If a recovery time of hours is acceptable, backups copied to another region cost much less.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 53, <a href="../53-disaster-recovery/">Choose a disaster recovery design for ROVS VMs</a>, compares the designs, and chapters 79 to 83 build and run Regional DR.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live migration · ROVS seller course</title>
+<meta name="description" content="Seller course unit 3.2: what live migration does on ROVS, what has to be true for a VM to move, and what a customer sees when it moves.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m3-u2">
+<!-- course-unit sources="41-live-migration.md 06-rovs-limits-and-when-not-to-use-it.md 35-vm-storage-with-odf.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 3 · Compute</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 2 of Module 3</span>
+      <h1>Live migration</h1>
+      <p class="lead">By the end of this unit you can explain live migration to a customer, say what has to be true for a VM to move, and say what a customer's users see when it happens.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>6 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <svg class="sketch" role="img" aria-label="Sketch: a VM on one worker with an arrow to the same VM on a second worker, labeled memory copy. Both workers reach one shared disk underneath."
+        data-drawing='{"w":420,"h":235,"shapes":[{"box":[20,20,150,90],"title":"Worker A","detail":"the VM runs here"},
+          {"box":[250,20,150,90],"dashed":true,"title":"Worker B","detail":"the VM arrives"},
+          {"line":[176,62,244,62],"arrow":true,"tone":"mark"},
+          {"text":"memory copy","at":[168,50],"hand":true,"size":16,"tone":"mark"},
+          {"box":[110,150,200,56],"heavy":true,"title":"Shared disk"},
+          {"line":[95,114,160,148],"tone":"muted"},
+          {"line":[325,114,260,148],"tone":"muted"}]}'></svg>
+      <p class="hand tilt">In this unit you're a customer success manager. A customer's VMware admin has asked whether ROVS has something like vMotion, and what happens to the VM's users while it moves.</p>
+    </div>
+  </div>
+  <p class="small">ROVS is Red Hat OpenShift Virtualization Service on IBM Cloud, and a worker is one bare metal server in the cluster. The facts in this unit come from tutorial chapter 41, the live migration chapter, and chapter 06, the limits chapter. The figures are from one test cluster, so they show what to expect, not what a customer's cluster will measure.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · What happens</span>
+  <h2>A VM moves while it keeps running</h2>
+  <p class="lead">A live migration moves a running VM from one worker to another without restarting it. How the customer's users see it depends on the network the VM is on, as step 3 shows.</p>
+  <div class="cols">
+    <div style="display:grid;gap:12px">
+      <p><b>How it works.</b> ROVS starts a new pod, the container that carries the VM, on the target worker, and copies the VM's memory across while the VM keeps running. Then execution switches to the new pod and the old one ends. Both workers use the same disk, which is why the disk has to be reachable from two workers at once.</p>
+      <p><b>How long it took.</b> A test VM with 2 GiB of memory and no load switched over in about one second. The VM kept its identity and never left the running state, so its guest operating system didn't restart. The time depends on the VM's memory size, how fast it changes memory, and the network between the workers.</p>
+      <p>A VMware admin will compare it to vMotion. That is an approximate comparison of our own, and IBM doesn't describe it that way.</p>
+    </div>
+    <div style="display:grid;gap:14px">
+<figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start"><img src="../images/41/live-migration.drawio.svg" alt="Architecture diagram of a live migration inside one zone. A source worker runs the VM, and a target worker starts a second copy of the VM&#x27;s container for the same VM. The memory is copied from the source to the target, then the VM switches over. Both workers use the same disk. A fixed address in front of the VM points at its new location after the move." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> One VM moving between two workers in one zone. From tutorial chapter 41.</figcaption>
+</figure>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer's VMware admin asks whether the guest operating system restarts when IBM moves a VM between workers. What is the answer?</p>
+      <div class="opts">
+        <button class="opt">Yes, for the second or so that the final switch takes</button>
+        <button class="opt" data-ok>No, the VM keeps running while its memory is copied</button>
+        <button class="opt">Only if the VM has more than one disk</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>No. The guest keeps running, and in the test the VM never left the running state. The final switchover took about one second for a small idle VM, and a larger or busier VM takes longer to copy.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · The conditions</span>
+  <h2>What has to be true for a VM to move</h2>
+  <p class="lead">A migration needs shared disks and a worker in the same zone that has room.</p>
+  <div class="cols">
+    <div style="display:grid;gap:12px">
+      <p><b>Every disk is shared.</b> During the move, the source and target workers both need the disk. A disk that only one worker can reach can't be moved, because it can't be attached to the target while it is still attached to the source. The storage term for a shared disk is ReadWriteMany, and the virtualization storage class on ROVS provides it by default.</p>
+      <p><b>One disk is enough to stop the VM.</b> A VM with a shared boot disk and one data disk that isn't shared can't move at all. The check applies to every disk of the VM.</p>
+      <p><b>A worker with room, in the same zone.</b> Step 5 covers the zone. Without free capacity on another worker, a migration waits.</p>
+      <p class="watch"><b>Watch for this.</b> In the test, VMs on IBM's other block storage class moved as readily as VMs on the virtualization class. IBM validated only the virtualization class for VMs, so a successful move doesn't show that a VM is on the right class. Check the class name.</p>
+    </div>
+    <div style="display:grid;gap:14px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn picture of a VM with two disks. The boot disk is shared across workers and is marked as fine. The data disk can only be reached from one worker and is marked as the one that stops the VM from moving."
+        data-drawing='{"w":420,"h":250,"shapes":[{"box":[130,10,160,60],"heavy":true,"tone":"mark","title":"VM","detail":"two disks"},
+          {"box":[10,110,180,64],"title":"Boot disk","detail":"shared across workers"},
+          {"box":[230,110,180,64],"dashed":true,"title":"Data disk","detail":"reachable from one worker"},
+          {"line":[190,70,100,108],"tone":"muted"},
+          {"line":[240,70,320,108],"tone":"muted"},
+          {"text":"stops the whole VM moving","at":[214,206],"hand":true,"size":17,"tone":"mark"}]}'></svg>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A VM has a shared boot disk and a data disk that only one worker can reach. IBM updates the worker it runs on. Can the VM live migrate?</p>
+      <div class="opts">
+        <button class="opt">Yes, because the boot disk is the one that moves with the VM</button>
+        <button class="opt">Yes, once the data disk has been copied across automatically</button>
+        <button class="opt" data-ok>No, the data disk stops the whole VM from moving</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>No. Every disk of the VM has to be shared. The data disk can't be attached to the target worker while the source still holds it, and a drain, which tells a worker's VMs to move off before maintenance, stalls in this state instead of moving the VM. Unit 3.3 shows what that does to a maintenance window.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · The VM's address</span>
+  <h2>The guest keeps its settings, but its address may change</h2>
+  <p class="lead">A customer's clients reach a VM by an address. Whether that address survives a move depends on the network the VM is on.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn picture of a VM moving from worker A to worker B. On worker A its address on the default cluster network is 172.17.1.220. On worker B it is 172.17.0.58. A fixed address in front of the VM stays the same."
+        data-drawing='{"w":560,"h":200,"shapes":[{"box":[20,60,170,70],"title":"Worker A","detail":"address 172.17.1.220"},
+          {"line":[196,95,364,95],"arrow":true,"tone":"mark"},
+          {"text":"the same VM moves","at":[212,82],"hand":true,"size":16,"tone":"mark"},
+          {"box":[370,60,170,70],"dashed":true,"title":"Worker B","detail":"address 172.17.0.58"},
+          {"box":[190,150,180,36],"title":"Fixed address in front"},
+          {"line":[280,148,280,134],"tone":"muted"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p><b>On the default cluster network</b> the VM's address is its pod's address. The target worker runs a new pod, so the VM gets a new address. In the test it changed from 172.17.1.220 to 172.17.0.58, and nothing in the migration status flagged it. A client that held the old address could no longer reach the VM.</p>
+      <p><b>Behind a Service</b>, a fixed address inside the cluster that forwards to the VM, the address clients use stays the same. One migration of a test VM behind a Service cost 4 failed test requests out of 229, about 3.6 seconds, while the Service moved to the new pod. Then it recovered by itself.</p>
+      <p><b>On a network that carries the VM's own address</b>, the address follows the VM. That means an address from the customer's VPC subnet, or an address on a private network inside the cluster. A VM with a VPC subnet address needs its network attachment set for the whole cluster. An attachment tied to one worker leaves the VM with no network on another worker. Module 5 covers these networks.</p>
+    </div>
+  </div>
+  <div class="pair">
+    <div class="q">
+      <p>A customer's clients connect straight to a VM's address on the default cluster network. After a migration they can't reach the VM. What happened?</p>
+      <div class="opts">
+        <button class="opt" data-ok>The VM moved, and its address changed with its new pod</button>
+        <button class="opt">The migration failed, and the VM stopped on the old worker</button>
+        <button class="opt">The guest restarted and is still booting on the new worker</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The address changed. The guest didn't restart and the migration itself succeeded. A Service in front of the VM, or an address that belongs to the VM, avoids the problem.</p></details>
+    </div>
+    <div class="q">
+      <p>A VM that uses an address from the customer's VPC subnet moves to another worker and loses its network. What is the likely cause?</p>
+      <div class="opts">
+        <button class="opt">Its address changed, because the new worker's pod got a new one</button>
+        <button class="opt" data-ok>Its network attachment was tied to one worker, not the cluster</button>
+        <button class="opt">The VM's disk stopped being shared when it moved</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The network attachment was tied to one worker. The fix is to attach it for the whole cluster, so that it follows the VM to any worker in the same zone.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · A move that doesn't finish</span>
+  <h2>A busy VM can time out</h2>
+  <p class="lead">A migration only finishes if the copy keeps up with the VM. ROVS doesn't force it.</p>
+  <div class="cols">
+    <div style="display:grid;gap:12px">
+      <p><b>Limits.</b> At most 5 migrations run in a cluster at once, and at most 2 leave any one worker. The rest wait their turn.</p>
+      <p><b>Nothing forces a busy VM to finish.</b> The two settings that would speed up a stuck copy, automatic convergence and post-copy, are both off. A VM that changes memory faster than the network can copy it runs out its time limit and the migration is cancelled. The VM stays where it was.</p>
+      <p><b>The time limit.</b> The migration limit is 150 seconds for each GiB of memory on the test cluster, and many pages quote 800. At 150, a 64 GiB VM has about 2.7 hours, and at 800 it would have about 14 hours. Read the value on the customer's cluster before planning a maintenance window around it.</p>
+    </div>
+    <div style="display:grid;gap:14px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn picture of two numbers. A 64 GiB VM gets about 2.7 hours to finish a migration at 150 seconds for each GiB, and about 14 hours at 800 seconds for each GiB. The test cluster used 150."
+        data-drawing='{"w":420,"h":190,"shapes":[{"text":"time allowed for a 64 GiB VM","at":[10,22],"hand":true,"tone":"muted"},
+          {"box":[10,36,190,110],"heavy":true,"tone":"mark","title":"about 2.7 hours","detail":"150 s per GiB, the test cluster"},
+          {"box":[220,36,190,110],"dashed":true,"title":"about 14 hours","detail":"800 s per GiB, widely quoted"}]}'></svg>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer's busy 64 GiB database VM writes to memory faster than the network copies it. IBM's maintenance tries to move it. What happens?</p>
+      <div class="opts">
+        <button class="opt">The VM is paused until the copy catches up, so the move always finishes</button>
+        <button class="opt" data-ok>The migration is cancelled at its time limit, and the VM stays put</button>
+        <button class="opt">The migration runs on until the workload slows down</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The migration is cancelled at its time limit and the VM stays on its worker. The customer can reduce the VM's workload during maintenance, or raise the time limit. Neither forced option is switched on.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 5 · Where a VM can go</span>
+  <h2>Inside one zone, between similar workers</h2>
+  <p class="lead">A customer asks whether it can move VMs between zones, as it might move VMs between hosts in a vSphere cluster.</p>
+  <div class="cols">
+    <div style="display:grid;gap:12px">
+      <p><b>One zone only.</b> On ROVS, live migration works inside a single zone. Moving a VM to a worker in another zone needs a shutdown, and the VM restarts there. That comes from IBM's documentation. The test cluster had one zone, so the move across zones wasn't run. There is nothing like long-distance vMotion between sites.</p>
+      <p><b>What that means for design.</b> A worker in one zone can only hand its VMs to other workers in the same zone. IBM recommends a single zone for virtualization, and unit 2.1 explained why.</p>
+      <p><b>Mixed flavors.</b> IBM notes that migration between different bare metal flavors has limits. A customer with two worker pools of different flavors shouldn't assume a VM can move freely between them.</p>
+    </div>
+    <div style="display:grid;gap:14px">
+<figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start"><img src="../images/06/zones-and-limits.drawio.svg" alt="Architecture diagram of two availability zones in one region. Each zone has bare metal worker nodes and its own network interface, because a network interface belongs to one zone. A solid arrow shows a VM live-migrating between two workers in the same zone. A dashed arrow shows a move to the other zone, which needs the VM shut down first." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> A move inside a zone, and a move across zones. From tutorial chapter 06.</figcaption>
+</figure>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer built three zones for availability. It expects IBM's maintenance to move a worker's VMs into another zone. What do you tell it?</p>
+      <div class="opts">
+        <button class="opt">They move to any zone, because the storage is replicated across zones</button>
+        <button class="opt">They move to any zone, as long as every disk is shared</button>
+        <button class="opt" data-ok>Only inside the same zone; another zone needs a shutdown</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Only inside the same zone. A move to another zone needs the VM shut down first. A customer that wants VMs to survive the loss of a zone needs a second cluster, which module 7 covers.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 6 · Check yourself</span>
+  <h2>Three questions</h2>
+  <p class="lead"></p>
+  <div>
+    <div class="q" data-check>
+      <p>Which pair of things has to be true for a VM to live migrate?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Every disk is shared, and a worker in the same zone has room</button>
+        <button class="opt">Its disk is on the virtualization class, and any zone will do</button>
+        <button class="opt">A Service sits in front of it, and its disks are on one worker</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Every disk shared, and a worker in the same zone with room. Only shared disks can be used by both workers during the move, and a migration stays inside one zone.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>One migration of a test VM behind a Service cost 4 failed test requests out of 229. What does that mean for the customer?</p>
+      <div class="opts">
+        <button class="opt">No failed requests, because the guest keeps running</button>
+        <button class="opt" data-ok>About 3.6 seconds of failed requests, then it recovered</button>
+        <button class="opt">About 3.6 minutes, until an administrator fixed the Service</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>About 3.6 seconds of failed requests while the Service moved to the new pod.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A migration of a 64 GiB VM is cancelled by its time limit, because the VM writes memory fast. What can the customer do?</p>
+      <div class="opts">
+        <button class="opt">Nothing: ROVS forces every migration to finish in the end</button>
+        <button class="opt">Switch the VM to a different storage class first</button>
+        <button class="opt" data-ok>Reduce what the VM does, or raise the time limit</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Reduce the VM's workload, or raise the time limit. The settings that would force a migration to finish are off.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You can explain a live migration</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 6.</span></div>
+    <div><span class="label">Remember</span><p>A live migration keeps the guest running and needs every disk shared and a worker with room in the same zone. A VM on the default network may get a new address. A busy VM can time out, and ROVS doesn't force it to finish.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> Does ROVS have something like vMotion, and what do my users see when a VM moves?</p><p><b>A short answer:</b> Yes, it's called live migration. A running VM moves to another worker while it keeps running, and the guest doesn't restart. In our test an idle VM switched over in about a second. It needs shared disks, because both workers use the disk during the move, and a target worker in the same zone, because a move to another zone needs a shutdown. A VM that uses the default cluster network gets a new address when it moves, so put a Service in front of it or give it an address from your VPC subnet, with its network attachment set for the whole cluster. A very busy VM may not finish moving in time, and then it stays where it is.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 41, <a href="../41-live-migration/">Live migrate a running VM between ROVS worker nodes</a>, has every result. Chapter 06, <a href="../06-rovs-limits-and-when-not-to-use-it/">Check the limits of ROVS and when not to use it</a>, covers the zone and flavor limits.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

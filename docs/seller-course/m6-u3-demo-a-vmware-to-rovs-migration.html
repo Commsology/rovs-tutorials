@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo: a VMware-to-ROVS migration · ROVS seller course</title>
+<meta name="description" content="Seller course unit 6.3: a click-through tour of a real VMware-to-ROVS migration in the OpenShift console, from building the plan to a running VM.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m6-u3">
+<!-- course-unit sources="37-migrating-vms-with-mtv.md 05-the-virtualization-addon.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 6 · Operators and migration</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 3 of Module 6</span>
+      <h1>Demo: a VMware-to-ROVS migration</h1>
+      <p class="lead">By the end of this unit you can walk a customer through building and running a VMware migration plan in the console, and say what the customer's team still has to do afterwards.</p>
+      <div class="facts"><span>About 12 minutes</span><span>No cluster needed</span><span>6 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+<svg class="sketch" role="img" aria-label="Sketch: a row of five small boxes, one for each stage of a migration in the console: plan, check, start, copy, running VM."
+        data-drawing='{"w":420,"h":220,"shapes":[
+          {"box": [10, 40, 70, 40], "title": "plan"},
+          {"box": [88, 40, 70, 40], "title": "check"},
+          {"box": [166, 40, 70, 40], "title": "start", "tone": "mark"},
+          {"box": [244, 40, 70, 40], "title": "copy"},
+          {"box": [322, 40, 88, 40], "title": "VM runs", "tone": "mark"},
+          {"line": [210, 84, 210, 130], "arrow": true, "tone": "mark"},
+          {"box": [90, 134, 240, 60], "title": "northgate-web-01", "detail": "on the ROVS cluster", "heavy": true, "tone": "mark"}]}'></svg>
+      <p class="hand tilt">In this unit you're a seller showing a customer's migration team what a migration looks like. You click on real screens, and you don't type anything.</p>
+    </div>
+  </div>
+  <p class="small">Every screenshot in this unit comes from one real migration on a ROVS cluster, with account and host names hidden. A tour is a walkthrough of one run, so the numbers it shows belong to that VM.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · The setup</span>
+  <h2>Three things were set up before the first screen</h2>
+  <p class="lead">The tour follows a real migration in the OpenShift console. Northgate is a made-up customer, and northgate-web-01 is its web server VM, running on VMware, with one 5 GiB disk.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn diagram of what was set up before the tour. The Migration Toolkit is installed on the cluster. A source provider, which is the saved connection to the customer&#x27;s VMware vCenter, is named source-vsphere. The target is the cluster itself, which the toolkit calls host. The VM northgate-web-01 is the one to move, into the project seller-course-demo."
+        data-drawing='{"w":420,"h":300,"shapes":[
+          {"box": [10, 8, 400, 60], "title": "The toolkit is installed", "detail": "on the ROVS cluster, by the customer", "tone": "mark"},
+          {"box": [10, 78, 400, 60], "title": "Source: source-vsphere", "detail": "the saved connection to VMware", "heavy": true},
+          {"box": [10, 148, 400, 60], "title": "Target: host", "detail": "the cluster the toolkit runs on", "heavy": true},
+          {"box": [10, 218, 400, 70], "title": "VM: northgate-web-01", "detail": "to land in project seller-course-demo", "tone": "mark"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p>Before a plan can be built, the customer's team installs the Migration Toolkit for Virtualization, which the console menu calls "Migration for Virtualization", and saves a connection to the VMware vCenter. That connection is called the source provider. The cluster the toolkit runs on is the target provider, which the toolkit names "host".</p>
+      <p>The disk image that the toolkit uses to read VMware disks was also needed. Step 4 shows what happened when it wasn't ready.</p>
+    <div class="q">
+      <p>In this migration, which side is the "host" target provider?</p>
+      <div class="opts">
+        <button class="opt">The VMware environment the VM comes from</button>
+        <button class="opt" data-ok>The ROVS cluster the toolkit runs on</button>
+        <button class="opt">The Transit Gateway between the two</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The ROVS cluster the toolkit runs on. The toolkit registers it automatically as the target. The VMware side is the source provider, and a second target provider is only needed to migrate into a different cluster.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · Build the plan</span>
+  <h2>Building the plan takes seven screens</h2>
+  <p class="lead">These are the real screens, one for each stage of the wizard. Click where you'd look on the live console. After two misses, the page marks the right place.</p>
+  <div class="tour">
+    <figure class="tstep" data-hot="39.4,46.5,41.7,9.7">
+      <div class="shot"><img src="../images/seller-course/m6-u3/mtv-01.jpg" alt="The first step of the Create migration plan wizard, Basic setup, General. The left rail lists Basic setup with General, Virtual machines, Network map, Storage map and Migration type, then Additional setup, then Review and create. The form shows Source and target providers: Source provider source-vsphere, Target provider host and Target project seller-course-demo." width="1440" height="723"></div>
+      <figcaption>
+        <h3>The plan needs to know which VMware environment the VM comes from. Click the field that says so.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. The Source provider field, set to source-vsphere, the saved connection to the customer's vCenter. Below it, the target provider is the cluster itself, and the target project, seller-course-demo, is where the VM will land.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="88.6,80.8,5.0,4.4">
+      <div class="shot"><img src="../images/seller-course/m6-u3/mtv-02.jpg" alt="The Virtual machines step of the wizard. The list is filtered by VM name for northgate and shows a project seller-course-demo with one VM, northgate-web-01, which is ticked. Beside it a yellow badge reads 5, a blue badge reads 1, and a label reads Not inspected. At the right, a power column shows Off." width="1440" height="723"></div>
+      <figcaption>
+        <h3>The wizard lists the VMs it found in vCenter. Click the column that shows this VM is switched off.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. The power column reads Off. This plan is a cold migration, which shuts VMs down anyway, so a VM that's already off needs no shutdown. The yellow and blue badges beside the name count warnings and notes that the toolkit raised against this VM.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="39.4,58.4,41.7,10.0">
+      <div class="shot"><img src="../images/seller-course/m6-u3/mtv-03.jpg" alt="The Network map step. Two choices: Use an existing network map, which is selected and offers a Select network map list, and Use new network map, which explains that a new map with this plan as its owner will be created from the selected mappings." width="1440" height="723"></div>
+      <figcaption>
+        <h3>Nobody has built a network map for this customer yet. Click the choice that starts a new one.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. Use new network map. A network map pairs each VMware network with a network on the cluster. An existing map can be reused only if no other plan owns it, and the toolkit copies it for this plan.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="41.1,63.6,35.1,5.5">
+      <div class="shot"><img src="../images/seller-course/m6-u3/mtv-04.jpg" alt="The Network map step with Use new network map selected. One mapping row has Source network perf-test-segment and Target network Default network, with an Add mapping link and a Network map name field below." width="1440" height="723"></div>
+      <figcaption>
+        <h3>Click the pair that sends the VM's VMware network to a network on the cluster.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. The VMware network, perf-test-segment, goes to the cluster's Default network, which is the pod network. A VM mapped this way gets a new address from the cluster, which is why the preserve-IP option caused trouble in step 4.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="60.1,63.6,16.0,5.5">
+      <div class="shot"><img src="../images/seller-course/m6-u3/mtv-05.jpg" alt="The Storage map step with Use new storage map selected. One mapping row has Source storage datastore1 and Target storage, a list showing a name that starts ocs-storagecluster-ceph and is cut off." width="1440" height="723"></div>
+      <figcaption>
+        <h3>The VM's disk lands on the storage class chosen here. Click the box where the customer's team should check the class name.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. The target storage list. The name is cut off on screen. In this demo it was ocs-storagecluster-ceph-rbd, the general class. For VM disks a customer should choose the class whose name ends in "-virtualization", as unit 6.2 explains. The toolkit gives no warning if the general class is chosen.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="39.4,38.5,33.3,7.5">
+      <div class="shot"><img src="../images/seller-course/m6-u3/mtv-06.jpg" alt="The Migration type step. Cold migration is selected, described as moving a shut-down VM between hosts. Warm migration is the other choice, described as moving an active VM with minimal downtime, not zero downtime." width="1440" height="723"></div>
+      <figcaption>
+        <h3>The customer says this VM can't be off for the whole copy. Click the choice they'd want.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. Warm migration. The VM keeps running during the copy and is down only for the final cutover, and the screen says plainly it's not zero downtime. Warm needs the disk kit, VMware Tools running in the VM and change tracking on. This demo used cold, the selected choice.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="46.0,87.7,9.0,5.3">
+      <div class="shot"><img src="../images/seller-course/m6-u3/mtv-07.jpg" alt="The Review and create step. The General section shows Plan name northgate-wave-1, Plan project openshift-mtv, Source provider source-vsphere, Target provider host and Target project seller-course-demo. A Create plan button sits at the bottom." width="1440" height="723"></div>
+      <figcaption>
+        <h3>Everything on this screen is only a summary of the choices so far. Click the button that saves the plan.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. Create plan. It saves the plan, and it doesn't move anything. The next screens show the toolkit checking the plan first, and the migration starts only when someone clicks Start.</p></details>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · Run it</span>
+  <h2>Starting and watching the migration takes six screens</h2>
+  <p class="lead">The plan is saved. These screens take it from the check to a VM running on the cluster.</p>
+  <div class="tour">
+    <figure class="tstep" data-hot="39.3,24.3,6.9,4.7">
+      <div class="shot"><img src="../images/seller-course/m6-u3/mtv-08.jpg" alt="The plan northgate-wave-1 in the project openshift-mtv, just created. A purple badge next to its name reads Validating, and the Plan details page repeats it under Status. The migration type is Cold, the target project is seller-course-demo, and it was created on 7 Dec 2026 at 12:45." width="1440" height="723"></div>
+      <figcaption>
+        <h3>The plan has just been saved. Click the status that shows the toolkit checking it.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. Validating. Before anything moves, the toolkit checks the plan against the source and the target. This is where setup gaps show up, such as the two in step 4.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="21.8,51.5,7.1,5.3">
+      <div class="shot"><img src="../images/seller-course/m6-u3/mtv-09.jpg" alt="The plan northgate-wave-1 now has the status Ready for migration. The Plan details page shows a Start button under Status." width="1440" height="723"></div>
+      <figcaption>
+        <h3>The checks have passed. Click the control that starts the migration.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. The Start button. It appears when the status reads Ready for migration. Until then, the plan has conditions that need fixing.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="32.2,13.6,27.8,6.1">
+      <div class="shot"><img src="../images/seller-course/m6-u3/mtv-10.jpg" alt="A Start migration dialog over the plan page. It reads: Start the cold migration for plan northgate-wave-1? VMs included in cold migrations are shut down during migration. It has Start and Cancel buttons." width="1440" height="723"></div>
+      <figcaption>
+        <h3>The dialog states what happens to the VM. Click the sentence that says so.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. "VMs included in cold migrations are shut down during migration." Starting is a decision for the customer's change window, because the VM goes offline for the copy.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="56.0,66.7,10.7,4.7">
+      <div class="shot"><img src="../images/seller-course/m6-u3/mtv-11.jpg" alt="The Virtual machines tab of the plan, which now has the status Migration running. One row, northgate-web-01, has Pipeline status Running, Disk transfer 0 / 5120 MB, Disk counter 0 / 1 Disks and Started at 7 Dec 2026, 12:48." width="1440" height="723"></div>
+      <figcaption>
+        <h3>The copy has just started. Click where the console shows how much of the disk has been copied.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. The Disk transfer column reads 0 / 5120 MB, so the disk is 5 GiB and nothing has been copied yet. The start time is 12:48.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="56.8,66.7,16.9,4.7">
+      <div class="shot"><img src="../images/seller-course/m6-u3/mtv-12.jpg" alt="The Virtual machines tab with the plan status Complete. northgate-web-01 shows Pipeline status Succeeded, Disk transfer 5120 / 5120 MB, Disk counter 1 / 1 Disks, Started at 12:48 and Completed at 12:50." width="1440" height="723"></div>
+      <figcaption>
+        <h3>The plan says Complete. Click the numbers that show the whole disk was copied.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. 5120 / 5120 MB and 1 / 1 Disks. The screen shows 12:48 to 12:50, and the whole migration of this 5 GiB VM took about three minutes. That's one small VM, so it says little about how long a customer's whole estate would take.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="47.2,81.6,17.4,6.6">
+      <div class="shot"><img src="../images/seller-course/m6-u3/mtv-13.jpg" alt="The migrated VM northgate-web-01 in the OpenShift Virtualization console, with the status Starting. Its details show it was created 1 minute ago, and the Operating system line reads Guest agent is required. It has 2 CPU and 2 GiB of memory." width="1440" height="723"></div>
+      <figcaption>
+        <h3>The VM exists on the cluster and is starting. Click the line that shows the console doesn't know the operating system yet.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. The Operating system line reads "Guest agent is required". The console learns it from a small program running inside the VM, the guest agent, which isn't reporting yet. The toolkit gives the customer a VM that's starting, and the service still has to be checked.</p></details>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · Two gaps</span>
+  <h2>The plan's check caught two setup gaps before anything moved</h2>
+  <p class="lead">Before the plan could run, two settings had to be fixed. Both are the kind a customer's team meets on a first migration.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn two settings that had to be fixed before the plan could run. 1 The target project needed permission to pull the disk-kit image from the cluster&#x27;s own registry; the plan said VDDK init image not ready. 2 The plan&#x27;s preserve static IPs option had to be switched off."
+        data-drawing='{"w":420,"h":240,"shapes":[
+          {"box": [10, 8, 400, 104], "title": "1 · The disk-kit image", "detail": "plan said: VDDK init image not ready", "tone": "mark", "heavy": true},
+          {"text": "the target project couldn’t pull the image", "at": [22, 92], "hand": true, "size": 15},
+          {"box": [10, 124, 400, 104], "title": "2 · Preserve static IPs", "detail": "had to be switched off", "tone": "mark", "heavy": true},
+          {"text": "no VMware Tools reported the VM’s IPs", "at": [22, 208], "hand": true, "size": 15}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p><b>The disk-kit image.</b> The plan showed "VDDK init image not ready". The toolkit reads VMware disks with an image built from VMware's disk kit, and that image sits in the cluster's own registry. The target project had no permission to pull it.</p>
+      <p><b>Preserve static IPs.</b> This option asks the toolkit to give the VM its old address. It had to be switched off, because the VM had no VMware Tools reporting its addresses and the network map pointed at the cluster's default network.</p>
+    <div class="q">
+      <p>The plan showed "VDDK init image not ready". What had to be fixed?</p>
+      <div class="opts">
+        <button class="opt">The password the toolkit uses to sign in to vCenter</button>
+        <button class="opt">The size of the VM's disk</button>
+        <button class="opt" data-ok>The target project's permission to pull the image</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The target project's permission to pull the image. The image was in the cluster's internal registry, and the project the VM was migrating into couldn't read it.</p></details>
+    </div>
+    <div class="q">
+      <p>Why did "preserve static IPs" have to be switched off?</p>
+      <div class="opts">
+        <button class="opt" data-ok>The VM reported no IPs, and the target was the default network</button>
+        <button class="opt">IBM doesn't support that option on ROVS clusters at all, so it was switched off</button>
+        <button class="opt">It would have made the copy several times slower</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>No VMware Tools in the VM reported its addresses, and the map used the cluster's default network, which can't keep an address. The option works only on a layer 2 primary network, with the source powered on and VMware Tools running.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 5 · After Succeeded</span>
+  <h2>Succeeded means the VM was copied, not that the service works</h2>
+  <p class="lead">The toolkit hands over a running VM. A customer's team then has work to do before the VM serves anyone.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn checklist of what the customer&#x27;s team still does after the plan reports success. Set the VM&#x27;s network address and DNS. Check the guest agent is running. Add access rules and network policies. Set up backup. Check the VM can live migrate."
+        data-drawing='{"w":420,"h":280,"shapes":[
+          {"text": "After Succeeded, the team still:", "at": [10, 24], "hand": true, "tone": "mark", "size": 19},
+          {"box": [10, 34, 400, 236], "heavy": true, "tone": "mark"},
+          {"text": "1 · sets the address and DNS", "at": [26, 72], "hand": true},
+          {"text": "2 · checks the guest agent runs", "at": [26, 108], "hand": true},
+          {"text": "3 · adds access rules and policies", "at": [26, 144], "hand": true},
+          {"text": "4 · sets up backup", "at": [26, 180], "hand": true},
+          {"text": "5 · checks the VM can live migrate", "at": [26, 216], "hand": true},
+          {"text": "6 · restarts the applications", "at": [26, 252], "hand": true}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+    <div class="q">
+      <p>The plan says Succeeded and the VM says Starting. What's left for the customer's team?</p>
+      <div class="opts">
+        <button class="opt">Nothing: Succeeded means the VM and its service are working</button>
+        <button class="opt" data-ok>Check address, DNS and guest agent, then add rules and backup</button>
+        <button class="opt">Delete the VMware copy straight away, so two copies can't clash</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The checks in the sketch. The toolkit gives the customer a running VM, not a working service. If the VM got a new address, DNS has to change. Without the guest agent, the console can't show the VM's address or shut it down gracefully. Deleting the VMware copy before those checks leaves no way back.</p></details>
+    </div>
+    <div class="q">
+      <p>After seeing this three-minute demo, a customer asks how long 200 VMs will take. What's the honest answer?</p>
+      <div class="opts">
+        <button class="opt">About 10 hours, at 3 minutes for each VM in turn</button>
+        <button class="opt">About 3 minutes in total, if every VM runs at once</button>
+        <button class="opt" data-ok>The demo can't say: it moved one small VM only</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The demo can't say. It moved one 5 GiB VM, cold. Real time depends on disk sizes, the network between VMware and the cluster, whether the disk kit is set up, and how many VMs run at once.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 6 · Check yourself</span>
+  <h2>Three questions</h2>
+  <div>
+    <div class="q" data-check>
+      <p>What does the plan status Validating mean?</p>
+      <div class="opts">
+        <button class="opt" data-ok>The toolkit is checking the plan before anything moves</button>
+        <button class="opt">The VM's disk is being copied to the cluster, and the VM is off</button>
+        <button class="opt">The VM is being started on the cluster after the copy</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The toolkit is checking the plan. Nothing has moved yet. Gaps such as an unready disk-kit image show up here.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>What happens to a VM in a cold migration when the customer clicks Start?</p>
+      <div class="opts">
+        <button class="opt">It's copied while it keeps running</button>
+        <button class="opt" data-ok>It's shut down for the whole copy</button>
+        <button class="opt">It's paused for the last few seconds</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>It's shut down for the whole copy, as the confirmation dialog says. Warm migration is the choice that keeps the VM running during the copy.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>Which two settings had to be fixed before the demo plan could run?</p>
+      <div class="opts">
+        <button class="opt">The plan's name, and the type of migration chosen</button>
+        <button class="opt">The VM's size and the network map it was given</button>
+        <button class="opt" data-ok>Disk-kit image access, and the static IP option</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Permission to pull the disk-kit image, and the preserve static IPs option, which had to be switched off.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You can walk through a migration</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 6.</span></div>
+    <div><span class="label">Remember</span><p>A migration is a plan with four parts: the VMs, a network map, a storage map and a type, cold or warm. The toolkit validates the plan before anything moves, and the check catches setup gaps. A cold migration shuts the VM down for the copy. Succeeded means the VM was copied, and the customer's team still checks its address, DNS, guest agent, access rules and backup.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> What does a migration from VMware look like, and how long will it take?</p><p><b>A short answer:</b> Your team builds a plan in the console. It picks the VMs, says which cluster network and storage class each VMware network and datastore maps to, and chooses cold or warm. The toolkit checks the plan before anything moves, and then you click Start. In our run, a small 5 GiB VM migrated cold in about three minutes, and it was shut down for the copy. Your own times depend on disk sizes and the network, so we'd measure with a pilot migration first. When the plan succeeds, your team still sets the address and DNS and checks the guest agent, access rules and backup.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 37, <a href="../37-migrating-vms-with-mtv/">Migrate VMware vSphere VMs to ROVS with the MTV operator</a>, covers each step of this tour, the requirements and the troubleshooting.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

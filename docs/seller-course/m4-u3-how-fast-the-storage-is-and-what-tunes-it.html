@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How fast the storage is and what tunes it · ROVS seller course</title>
+<meta name="description" content="Seller course unit 4.3: why writes cost more than reads on ODF, what one lab run measured, which settings a customer can change, and how to measure its own storage.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m4-u3">
+<!-- course-unit sources="78-odf-storage-performance.md 102-add-expand-and-tune-vm-disks-with-odf.md 35-vm-storage-with-odf.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 4 · Storage</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 3 of Module 4</span>
+      <h1>How fast the storage is and what tunes it</h1>
+      <p class="lead">By the end of this unit you can say why a write costs more than a read, say what a customer can tune, and tell a customer how to measure its own storage.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>6 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <svg class="sketch" role="img" aria-label="Sketch: a question mark above a VM disk, and three arrows from the disk to three storage copies on three workers."
+        data-drawing='{"w":420,"h":230,"shapes":[{"text":"how fast is the disk?","at":[10,24],"hand":true,"tone":"muted"},
+          {"box":[10,36,120,60],"heavy":true,"tone":"mark","title":"VM disk"},
+          {"line":[134,56,210,40],"arrow":true,"tone":"mark"},
+          {"line":[134,66,210,100],"arrow":true,"tone":"mark"},
+          {"line":[134,76,210,160],"arrow":true,"tone":"mark"},
+          {"box":[214,16,190,46],"title":"copy 1","detail":"worker 1"},
+          {"box":[214,76,190,46],"title":"copy 2","detail":"worker 2"},
+          {"box":[214,136,190,46],"title":"copy 3","detail":"worker 3"}]}'></svg>
+      <p class="hand tilt">In this unit you're a seller talking to a customer's database team. The team wants one number before it moves: how fast is the disk? You'll see why the honest answer is a method, not a number.</p>
+    </div>
+  </div>
+  <p class="small">ROVS is Red Hat OpenShift Virtualization Service on IBM Cloud, and a worker is one bare metal server in the cluster. The facts in this unit come from tutorial chapter 78, which holds every figure here, with chapters 102 and 35. The figures are from one lab VM on one lab cluster.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · Reads and writes</span>
+  <h2>A write costs more than a read</h2>
+  <p class="lead">Every write to a VM disk is stored on three different drives before it counts as done. A read comes from one.</p>
+  <div class="cols">
+    <div style="display:grid;gap:12px">
+      <p><b>Writes.</b> The write isn't acknowledged until the first copy and at least one more have confirmed it. A 4 KB write from the guest becomes three 4 KB writes. That is called write amplification.</p>
+      <p><b>Reads.</b> A read is served by one drive, the one that holds the primary copy, so read latency is close to one access to an NVMe drive.</p>
+      <p><b>The network.</b> The copies travel between workers over the cluster's network, so each write also crosses the network. A customer can't change the worker network layout on ROVS, because IBM fixes the network settings.</p>
+    </div>
+    <div style="display:grid;gap:14px">
+<figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start"><img src="../images/35/vm-io-path.drawio.svg" alt="Architecture diagram of the path of one write from a VM down to a drive. The application in the VM writes to a virtual disk. A virtual disk driver passes the write to the program that runs the VM, which sends it through the storage client and the storage driver to a storage service in ODF. The storage service writes it to an NVMe drive. The VM&#x27;s own parts run together, and ODF runs on the workers." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> The path of one write, from the guest to the drive. From tutorial chapter 35.</figcaption>
+</figure>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A guest operating system does one 4 KB write to its disk. How much is written across the drives?</p>
+      <div class="opts">
+        <button class="opt">One 4 KB write, on the drive that holds the primary copy</button>
+        <button class="opt" data-ok>Three 4 KB writes, on different drives</button>
+        <button class="opt">One 12 KB write</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Three 4 KB writes, on different drives. The write is done once the first copy and at least one more have confirmed it.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · Three measured results</span>
+  <h2>What one lab run showed</h2>
+  <p class="lead">These three results come from one test VM on one lab cluster with other VMs running. They show how the settings behave. They aren't expected values for a customer's cluster.</p>
+  <div class="pair">
+    <div class="q">
+      <p>The same class had two 20 GiB disks, one in Block mode and one in Filesystem mode. Which gave more read operations a second on a small random test, over three runs each?</p>
+      <div class="opts">
+        <button class="opt">Block mode</button>
+        <button class="opt" data-ok>Filesystem mode</button>
+        <button class="opt">They gave the same</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Filesystem mode: 63,110 against 47,411. Its latency with one request at a time was slightly worse. Block mode is still the right choice for VM disks on this class, because it is the class default and the Block mode is what lets a VM live migrate, and not because it is faster.</p></details>
+    </div>
+    <div class="q">
+      <p>A 4-vCPU VM with four busy disks gave 65,053 operations a second in total. What did it give after the I/O thread setting was switched to automatic and the VM restarted?</p>
+      <div class="opts">
+        <button class="opt">About 65,000, the same</button>
+        <button class="opt" data-ok>About 97,000</button>
+        <button class="opt">About 40,000</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>About 97,000, over three runs, and the ranges didn't overlap. With one busy disk, the same change made no clear difference: 43,506 before and 47,039 after, and the ranges overlapped. By default a VM has no dedicated I/O thread.</p></details>
+    </div>
+    <div class="q">
+      <p>The same VM and disk were tested with the ODF resource profile, the setting for how much CPU and memory ODF reserves for storage, on Performance and then on Balanced. How did the slowest 1% of reads change on Balanced?</p>
+      <div class="opts">
+        <button class="opt" data-ok>They took about seven times longer</button>
+        <button class="opt">They were unchanged, because only reserved CPU differs</button>
+        <button class="opt">They took about half as long, because less was reserved</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>They took about seven times longer: 22.9 ms against 3.3 ms, with about 20% fewer read operations a second. With one request at a time nothing changed. The test didn't measure the storage processes' CPU, so it doesn't show why.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · Click through the console</span>
+  <h2>Change the ODF resource profile</h2>
+  <p class="lead">The resource profile sets how much CPU and memory ODF reserves for its storage processes. It doesn't change how ODF stores data. These screens come from a lab cluster with 24 storage processes, one for each drive. Click where you would click on the live console.</p>
+  <div class="tour">
+    <figure class="tstep" data-hot="39.4,27.1,46.7,7.6" data-width="360px">
+      <div class="shot"><img src="../images/78/course-actions-menu.jpg" alt="The Actions menu of the Data Foundation storage cluster page, open. It lists Add Capacity, Configure performance, Automatic capacity scaling, Attach Storage, Edit labels, Edit annotations, Edit Storage Cluster and Delete Storage Cluster." width="360" height="340"></div>
+      <figcaption>
+        <h3>You're on the Storage cluster page of Data Foundation, with the Actions menu open. Which entry changes the profile?</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. Configure performance. Red Hat names this route for a bare metal deployment, and it worked on the lab cluster.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="3.5,86.3,29.9,12.7" data-width="640px">
+      <div class="shot"><img src="../images/78/course-profile-list.jpg" alt="The Configure Performance dialog with the profile list open. Lean mode needs 56 CPUs and 135 GiB of memory. Balanced mode needs 72 CPUs and 177 GiB. Performance mode, which is ticked, needs 129 CPUs and 264 GiB." width="635" height="212"></div>
+      <figcaption>
+        <h3>Which profile needs the most CPU and memory for this cluster's 24 storage processes?</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. Performance mode needs 129 CPUs and 264 GiB. Balanced mode needs 72 CPUs and 177 GiB, and lean mode needs 56 CPUs and 135 GiB. The performance entry is ticked, so it is the profile in use. It is the profile that ROVS selects by default.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="3.1,84,58.3,14" data-width="640px">
+      <div class="shot"><img src="../images/78/course-balanced-saved.jpg" alt="The Configure Performance dialog after the change, with Balanced mode selected. The line below the drop-down reads: The aggregate resource requirements for balanced mode is 72 CPUs and 177 GiB RAM." width="635" height="130"></div>
+      <figcaption>
+        <h3>After the customer saves Balanced mode, which line shows what the profile needs?</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. The aggregate line, which reads 72 CPUs and 177 GiB RAM. Saving changed the storage cluster at once, and the storage processes restarted. On the lab cluster it read Ready about eight minutes after the save, with storage healthy. Every change restarts them.</p></details>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="small" style="padding-top:14px">IBM's ROVS page says the profile is chosen when the cluster is created and doesn't describe changing it afterwards. On the lab cluster the change from the console stayed in place for the eight minutes it was watched.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · What can be tuned</span>
+  <h2>Some settings are the customer's, some aren't</h2>
+  <p class="lead">A customer's admins will ask what they can change. The list is short.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn list of six settings and whether a ROVS customer can change them. Per-VM disk settings: yes. Which storage class a disk uses: yes, and there is one right answer. The ODF resource profile: yes, and each change restarts the storage processes. The storage services&#x27; own internal settings: no, because ROVS doesn&#x27;t provide the tool for them. The network layout: no. A per-disk limit on operations a second: no supported way was found."
+        data-drawing='{"w":640,"h":330,"shapes":[{"box":[10,10,300,44],"tone":"mark","title":"Per-VM disk settings","detail":"yes"},
+          {"box":[330,10,300,44],"tone":"mark","title":"Storage class of a disk","detail":"yes, one right answer"},
+          {"box":[10,64,300,44],"tone":"mark","title":"ODF resource profile","detail":"yes, each change restarts storage"},
+          {"box":[330,64,300,44],"dashed":true,"title":"Storage services’ own settings","detail":"no, no tool for them"},
+          {"box":[10,118,300,44],"dashed":true,"title":"Network layout","detail":"no, fixed by IBM"},
+          {"box":[330,118,300,44],"dashed":true,"title":"Limit on operations a second","detail":"no supported way found"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p><b>Per-VM settings.</b> These are the I/O thread setting, the disk type and the cache settings, which are fields in the customer's own VM definition. The I/O thread setting gave a clear gain with several busy disks in the test.</p>
+      <p><b>No per-disk limit.</b> A vSphere admin can cap a virtual disk's operations a second. No supported way was found on ROVS. The disk has no such field, and no Red Hat or IBM page says the ODF console sets one. To keep a noisy workload from its neighbors, the customer gives it its own disks or its own cluster, with capacity sized for it.</p>
+    </div>
+  </div>
+  <div style="padding-top:20px">
+<figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start"><img src="../images/78/odf-tuning-path.drawio.svg" alt="Architecture diagram of where disk performance can be tuned on a ROVS cluster. A VM that runs a test tool uses a data disk. The disk uses a storage class, and ODF on the workers serves it with its storage services. The per-VM settings can be changed. The storage class can be chosen. The storage services&#x27; own settings can&#x27;t be changed, because ROVS doesn&#x27;t provide the tool for them." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> Where a ROVS customer can and can't tune disk performance. From tutorial chapter 78.</figcaption>
+</figure>
+  </div>
+  <div style="padding-top:20px">
+    <div class="q">
+      <p>A customer's admin wants to cap a noisy VM's disk at 5,000 operations a second, as it can in vSphere. What can it do on ROVS?</p>
+      <div class="opts">
+        <button class="opt">Set an operations limit on the VM's disk definition</button>
+        <button class="opt">Set a per-disk cap in the ODF console's storage page</button>
+        <button class="opt" data-ok>Give that workload its own disks or cluster</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Give the workload its own disks or its own cluster. The VM's disk has no limit field, and no Red Hat or IBM page says the ODF console sets a per-disk limit.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 5 · Measuring</span>
+  <h2>Test the customer's own storage with four jobs</h2>
+  <p class="lead">IBM and Red Hat publish no expected figures. The customer compares its ROVS VM with its own vSphere VM, using the same four tests on both and changing only the disk.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn four boxes for four storage tests. Test 1, random reads and writes at a deep queue, answers how many operations a second. Test 2, one read at a time, answers read latency. Test 3, one write at a time, answers how long a database commit waits. Test 4, large sequential reads, answers throughput."
+        data-drawing='{"w":560,"h":230,"shapes":[{"box":[10,20,260,70],"title":"Test 1","detail":"how many operations a second"},
+          {"box":[290,20,260,70],"title":"Test 2","detail":"how long one read takes"},
+          {"box":[10,120,260,70],"title":"Test 3","detail":"how long a database commit waits"},
+          {"box":[290,120,260,70],"title":"Test 4","detail":"how much data a second"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p><b>The tests.</b> Test 1 uses small blocks, 32 requests in flight and 70% reads. Tests 2 and 3 send one request at a time, and measure latency, including the slowest 1%. Test 4 reads large blocks in sequence.</p>
+      <p><b>The rules.</b> The tool is called fio, and it runs inside the VM. Run each test three times, with the same block size, depth, runtime and disk size on both platforms. Write the whole disk once before the read tests.</p>
+      <p class="watch"><b>Watch for this.</b> The write tests destroy the data on the disk they run against. Use a new, empty data disk, never the root disk, and check the disk's name first.</p>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer's database team asks what operations a second a ROVS disk will give. What do you tell it?</p>
+      <div class="opts">
+        <button class="opt">About 47,000, from the lab run, as a starting figure</button>
+        <button class="opt">As many as the NVMe drives can deliver on their own</button>
+        <button class="opt" data-ok>None is published: test both platforms</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>No expected figure exists. The speed depends on the hardware, the ODF version and the workload. The customer runs the same four tests on a ROVS VM and on its own vSphere VM.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 6 · Check yourself</span>
+  <h2>Three questions</h2>
+  <p class="lead"></p>
+  <div>
+    <div class="q" data-check>
+      <p>Why does a write to a VM disk cost more than a read?</p>
+      <div class="opts">
+        <button class="opt">Writes go to a slower type of drive than reads do</button>
+        <button class="opt" data-ok>Each write is stored three times; a read uses one</button>
+        <button class="opt">Reads are cached in the VM and writes aren't cached</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Each write is stored on three different drives, and the first copy and one more have to confirm it. A read is served by the drive that holds the primary copy.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer's admin runs the write tests against a VM's root disk, to test the real thing. What happens?</p>
+      <div class="opts">
+        <button class="opt" data-ok>The data on the disk is destroyed</button>
+        <button class="opt">Nothing: the tests leave existing data alone</button>
+        <button class="opt">The test is refused until a snapshot exists</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The data is destroyed. The tests write to the raw disk, so they need a new, empty data disk.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer switches the ODF resource profile from Performance to Balanced to free CPU. What did the lab test show?</p>
+      <div class="opts">
+        <button class="opt">Nothing changed, because the profile only reserves CPU and memory for storage</button>
+        <button class="opt">Latency improved, because the storage processes had fewer cores reserved</button>
+        <button class="opt" data-ok>About 20% fewer reads a second, and the slowest 1% took seven times longer</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>About 20% fewer read operations a second, and the slowest 1% of reads took about seven times longer, from 3.3 ms to 22.9 ms. It's one VM and one disk, and each change restarts the storage processes.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You can answer the speed question</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 6.</span></div>
+    <div><span class="label">Remember</span><p>Every write is stored three times, so writes cost more than reads. The lab figures aren't expected values. The customer measures its own storage against its own vSphere VM with the same four tests, on an empty disk.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> What operations a second will my database get on ROVS storage?</p><p><b>A short answer:</b> Neither IBM nor Red Hat publishes an expected figure, because the speed depends on your hardware, your ODF version and your workload. Every write is stored three times, so writes cost more than reads. In one lab run, the speed changed with the I/O thread setting and with the ODF resource profile. Rather than rely on our figure, we run the same four tests on one of your vSphere VMs and on a ROVS VM, and compare them. We found no supported per-disk cap, so a noisy workload gets its own disks or its own cluster.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 78, <a href="../78-odf-storage-performance/">Measure and tune ODF storage performance for ROVS VM disks</a>, has the full procedure, every figure and what wasn't tested. Chapter 102, <a href="../102-add-expand-and-tune-vm-disks-with-odf/">Add, expand and tune VM disks with ODF on ROVS</a>, and chapter 35, <a href="../35-vm-storage-with-odf/">Choose ODF storage classes for VM disks on ROVS</a>, cover the rest.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

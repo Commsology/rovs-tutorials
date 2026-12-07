@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Discovery: the questions that qualify a ROVS deal · ROVS seller course</title>
+<meta name="description" content="Seller course unit 9.1: the questions to ask a customer on a first call, in order, and the answers that rule ROVS out or point to a ROKS cluster with OpenShift Virtualization instead.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m9-u1">
+<!-- course-unit sources="00-introduction.md 04-ordering-a-rovs-cluster.md 06-rovs-limits-and-when-not-to-use-it.md 37-migrating-vms-with-mtv.md 53-disaster-recovery.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 9 · Pre-sales engagement</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 1 of Module 9</span>
+      <h1>Discovery: the questions that qualify a ROVS deal</h1>
+      <p class="lead">By the end of this unit you can ask the questions that qualify a ROVS opportunity, in the right order, and name the answers that rule ROVS out.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>5 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+<svg class="sketch" role="img" aria-label="Sketch: three boxes in a row for the three groups of questions, licence, estate and platform, with arrows down to three possible results: ROVS fits, a ROKS cluster instead, or neither."
+        data-drawing="{&quot;w&quot;: 420, &quot;h&quot;: 230, &quot;shapes&quot;: [{&quot;box&quot;: [10, 16, 120, 46], &quot;title&quot;: &quot;1 · licence&quot;, &quot;tone&quot;: &quot;mark&quot;, &quot;heavy&quot;: true}, {&quot;box&quot;: [150, 16, 120, 46], &quot;title&quot;: &quot;2 · estate&quot;}, {&quot;box&quot;: [290, 16, 120, 46], &quot;title&quot;: &quot;3 · platform&quot;}, {&quot;line&quot;: [130, 39, 148, 39], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;line&quot;: [270, 39, 288, 39], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;line&quot;: [70, 66, 70, 128], &quot;arrow&quot;: true}, {&quot;line&quot;: [210, 66, 210, 128], &quot;arrow&quot;: true}, {&quot;line&quot;: [350, 66, 350, 128], &quot;arrow&quot;: true}, {&quot;box&quot;: [10, 132, 120, 46], &quot;title&quot;: &quot;ROVS fits&quot;, &quot;tone&quot;: &quot;mark&quot;}, {&quot;box&quot;: [150, 132, 120, 46], &quot;title&quot;: &quot;ROKS instead&quot;}, {&quot;box&quot;: [290, 132, 120, 46], &quot;title&quot;: &quot;neither&quot;, &quot;dashed&quot;: true}, {&quot;text&quot;: &quot;Ask the questions in this order.&quot;, &quot;at&quot;: [10, 214], &quot;hand&quot;: true, &quot;size&quot;: 16, &quot;tone&quot;: &quot;muted&quot;}]}"></svg>
+      <p class="hand tilt">In this unit you're a seller on a first call with the IT manager of a company that runs VMware today and wants to move its VMs to IBM Cloud. ROVS is Red Hat OpenShift Virtualization Service on IBM Cloud, IBM's managed way to run VMs on OpenShift.</p>
+    </div>
+  </div>
+  <p class="small">The facts in this unit come from tutorial chapters 00, 04, 06, 37 and 53.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · The licence question</span>
+  <h2>Ask the licence question first: will the customer also run container applications it builds?</h2>
+  <p class="lead">The answer decides between ROVS and a ROKS cluster where the customer installs OpenShift Virtualization itself, so ask it before anything else.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>The question.</b> Besides the VMs, will your own teams run container applications that they build on this platform, now or in the next year or two? ROKS is IBM's managed OpenShift on IBM Cloud, and ROVS is a ROKS cluster that IBM sets up for VMs.</p>
+      <p><b>If the answer is yes.</b> A standard ROKS cluster, where the customer installs OpenShift Virtualization from OperatorHub (the catalog of installable software in the console), fits better. Its OpenShift licence covers VMs and containers on one cluster. ROVS uses the OpenShift Virtualization Engine licence, called OVE, which covers VMs and the container-based infrastructure around them. It doesn't cover container applications the customer builds, CI/CD pipelines, serverless or service mesh.</p>
+      <p><b>If the customer already owns OpenShift entitlements.</b> ROVS takes no bring-your-own licence, so a customer that wants to use its own entitlement needs a standard cluster. IBM's own order page says that a ROVS cluster is designed for virtual machine workloads only.</p>
+      <p class="watch"><b>Watch for this.</b> Don't call the ROKS option "the virtualization add-on". That is IBM's name for the managed component inside ROVS. A customer who hears one name for both will think they're the same product.</p>
+    </div>
+    <div style="display:grid;gap:12px">
+    <div class="q">
+      <p>A customer will move 300 VMs now, and its developers plan to build container applications on the same platform next year. What do you propose?</p>
+      <div class="opts">
+        <button class="opt">ROVS, because its licence covers any container workload the customer adds to the cluster later</button>
+        <button class="opt" data-ok>ROKS with OpenShift Virtualization installed by the customer, whose licence covers both</button>
+        <button class="opt">ROVS, with the customer's own OpenShift entitlement added to cover the containers</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>ROKS with OpenShift Virtualization installed by the customer. A ROKS licence covers VMs and containers on one cluster. OVE doesn't cover container applications the customer builds, and ROVS doesn't accept a bring-your-own entitlement. Ask the question before the proposal, because the licence is hard to fix afterwards.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · Answers that rule ROVS out</span>
+  <h2>Four answers end a ROVS proposal for that workload, and two need someone else's word first</h2>
+  <p class="lead">Ask about each one on the first call. Each is in the ROVS limits chapter.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+<svg class="sketch" role="img" aria-label="Sketch: two columns. The left column lists four answers that end a ROVS proposal: a hypervisor inside a VM, production SAP, a shared-disk SQL Server cluster, and physical servers. The right column lists two answers that need someone else&#x27;s word first: a GPU, and Oracle."
+        data-drawing="{&quot;w&quot;: 640, &quot;h&quot;: 210, &quot;shapes&quot;: [{&quot;text&quot;: &quot;Ends the proposal&quot;, &quot;at&quot;: [14, 24], &quot;hand&quot;: true, &quot;size&quot;: 19, &quot;tone&quot;: &quot;mark&quot;}, {&quot;box&quot;: [10, 34, 300, 166], &quot;heavy&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;text&quot;: &quot;a hypervisor inside a VM&quot;, &quot;at&quot;: [24, 70], &quot;hand&quot;: true, &quot;size&quot;: 16}, {&quot;text&quot;: &quot;production SAP&quot;, &quot;at&quot;: [24, 104], &quot;hand&quot;: true, &quot;size&quot;: 16}, {&quot;text&quot;: &quot;a shared-disk SQL Server cluster&quot;, &quot;at&quot;: [24, 138], &quot;hand&quot;: true, &quot;size&quot;: 16}, {&quot;text&quot;: &quot;physical servers or non-VMware VMs&quot;, &quot;at&quot;: [24, 172], &quot;hand&quot;: true, &quot;size&quot;: 16}, {&quot;text&quot;: &quot;Someone else&#x27;s word first&quot;, &quot;at&quot;: [344, 24], &quot;hand&quot;: true, &quot;size&quot;: 19, &quot;tone&quot;: &quot;muted&quot;}, {&quot;box&quot;: [330, 34, 300, 166], &quot;heavy&quot;: true}, {&quot;text&quot;: &quot;a GPU: IBM, in writing&quot;, &quot;at&quot;: [344, 76], &quot;hand&quot;: true, &quot;size&quot;: 16}, {&quot;text&quot;: &quot;Oracle: the customer&#x27;s Oracle&quot;, &quot;at&quot;: [344, 126], &quot;hand&quot;: true, &quot;size&quot;: 16}, {&quot;text&quot;: &quot;account team&quot;, &quot;at&quot;: [344, 150], &quot;hand&quot;: true, &quot;size&quot;: 16}]}"></svg>
+      <p><b>Nested virtualization.</b> A VM that runs a hypervisor of its own, such as a developer's lab VM. IBM doesn't support it on ROVS, even though one ran in a test.</p>
+      <p><b>Production SAP.</b> SAP doesn't support SAP HANA or SAP business applications on OpenShift Virtualization, at any tier. IBM's alternatives are PowerVS, RISE with SAP on PowerVS, or VPC with SAP-certified profiles. Development and test SAP can run on ROVS, where Red Hat supports the platform and SAP doesn't support the workload.</p>
+      <p><b>Shared-disk SQL Server clusters.</b> Failover Cluster Instances that share a disk fail on ROVS. Always On Availability Groups work, and the customer licenses every replica.</p>
+      <p><b>Physical or non-VMware estates.</b> The Migration Toolkit for Virtualization, the tool that moves VMs off VMware, connects to vCenter (VMware's management server) and has no route for physical servers or other hypervisors. RackWare reaches those, but everything published about it lands the servers on VPC virtual servers.</p>
+      <p><b>GPUs.</b> IBM lists GPU passthrough and vGPU, which give a VM a graphics card or a share of one, as limited support with no detail. Get the exact flavor and configuration from IBM in writing before promising anything.</p>
+      <p><b>Oracle.</b> No OpenShift Virtualization certification is published. Whether Oracle supports the customer's databases is a commercial question for its Oracle account team.</p>
+    </div>
+    <div style="display:grid;gap:12px">
+    <div class="q">
+      <p>A customer's database team runs SQL Server on two VMs that share one disk as a failover cluster. What do you tell the customer?</p>
+      <div class="opts">
+        <button class="opt">It works if the shared disk is on the virtualization storage class and both VMs run on the same worker</button>
+        <button class="opt">It works on bare metal workers, because the two VMs can reach the same disk at the same time</button>
+        <button class="opt" data-ok>That design fails on ROVS. Always On Availability Groups work, with a licence for every replica</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>That design fails on ROVS. Failover Cluster Instances that share a disk don't work, so the customer either moves to Always On Availability Groups, which do work and are licensed for every replica, or keeps the cluster elsewhere.</p></details>
+    </div>
+    <div class="q">
+      <p>A customer wants a development SAP system on ROVS now and its production SAP system later. What do you say?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Development can run, with Red Hat supporting the platform and SAP not supporting the workload. Production needs PowerVS or VPC with SAP-certified profiles</button>
+        <button class="opt">Both can come, because ROVS runs on bare metal and SAP certifies bare metal</button>
+        <button class="opt">Neither can come, because SAP doesn't support any workload on OpenShift Virtualization</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Development and test SAP can run on ROVS, because Red Hat supports the platform. SAP doesn't support HANA or its business applications on OpenShift Virtualization at any tier, so production needs another platform: PowerVS, RISE with SAP on PowerVS, or VPC with SAP-certified profiles.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · Answers that point to ROKS</span>
+  <h2>Three more answers send the customer to a standard ROKS cluster or to VSI for VPC</h2>
+  <p class="lead">Each of these points to a different cluster type or service.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>Region.</b> ROVS orders are accepted in five regions: Dallas, Washington DC, Toronto, Montreal and Frankfurt. A ROVS order in London was refused, even though the flavors there, the hardware models of the workers, carried the ROVS tag.</p>
+      <p><b>Workers and software.</b> ROVS has bare metal workers only, with RHCOS (Red Hat's operating system for OpenShift workers), the OVN-Kubernetes network software and a storage choice of ODF or File Storage for VPC. ODF is OpenShift Data Foundation, the storage built from the workers' local drives. A customer that needs virtual server workers, Calico (another network plugin), RHEL workers or other storage needs a standard cluster.</p>
+      <p><b>Plain lift and shift.</b> IBM rates ROVS complexity as high, and the skills it asks for are Kubernetes and OpenShift. For a customer with ordinary VMs, ordinary networking and storage, and no Kubernetes skills, IBM points to VSI for VPC, its virtual server service.</p>
+    </div>
+    <div style="display:grid;gap:12px">
+    <div class="q">
+      <p>A customer with 20 small VMs says bare metal workers are too large for its estate, and it wants virtual server workers. What do you tell it?</p>
+      <div class="opts">
+        <button class="opt">ROVS can add virtual server workers in an added worker pool, but only after the cluster's first year</button>
+        <button class="opt" data-ok>ROVS can't: it has bare metal workers only, so a standard ROKS cluster or VSI for VPC fits better</button>
+        <button class="opt">ROVS can give it, if the customer chooses a smaller flavor and fewer workers per zone on the order form</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>ROVS has bare metal workers only, at any point in the cluster's life. A customer that needs virtual server workers orders a standard cluster, and for ordinary VMs with no Kubernetes skills, IBM points to VSI for VPC.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · Expectations</span>
+  <h2>Ask what the customer expects from failover, addresses and zones</h2>
+  <p class="lead">A customer from VMware arrives with expectations that ROVS doesn't meet by default. Hear them on the first call.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>Failure of a server.</b> On VMware, HA restarts a failed host's VMs by itself. Nothing on ROVS does that by default. A VM that is set to always run waits for its worker to return, or for the worker's entry to be removed. After a worker reboot, test VMs were back about three and a half minutes later.</p>
+      <p><b>Failure of a region.</b> ROVS gives no recovery point of zero and no automatic failover to another region. Regional DR copies the disks at intervals, IBM's documented example is five minutes, and a person starts the failover. It needs a second cluster in a second region.</p>
+      <p><b>Addresses.</b> A VM keeps its address through a migration only on a primary Layer 2 network, which replaces the cluster's default network. The toolkit also needs the source VM powered on, with VMware Tools running in it. On other designs the migrated VM gets a new address.</p>
+      <p><b>Zones.</b> A zone is an isolated part of an IBM Cloud region. Live migration, which moves a running VM between workers, works inside one zone only. Moving a VM to another zone needs a shutdown.</p>
+    </div>
+    <div style="display:grid;gap:12px">
+    <div class="q">
+      <p>A customer's VMware cluster restarts a VM on another host within minutes when a host fails. It expects the same by default on ROVS. What do you tell it?</p>
+      <div class="opts">
+        <button class="opt">That's the default: a VM set to always run restarts on another worker within a few minutes of a failure</button>
+        <button class="opt">It restarts on a spare worker that IBM holds for the customer in the same zone</button>
+        <button class="opt" data-ok>Not by default: a VM waits for its worker to return, or for the failed worker to be removed</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Not by default. A VM that is set to always run isn't moved by itself, and nothing removes a failed worker's entry automatically. After a worker reboot in the lab, the VM was back in about three and a half minutes. A worker that stays down wasn't reproduced, so don't promise a figure.</p></details>
+    </div>
+    <div class="q">
+      <p>A customer wants to keep every VM's address through the migration, on a primary Layer 2 network. Half of its VMs run with VMware Tools switched off. What happens to those VMs?</p>
+      <div class="opts">
+        <button class="opt" data-ok>They get new addresses: the toolkit needs VMware Tools running in a powered-on source VM</button>
+        <button class="opt">They keep their addresses, because a primary Layer 2 network keeps the address of every VM</button>
+        <button class="opt">They keep their addresses if the customer moves them in migration plans of around 100 VMs each</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>They get new addresses. The toolkit's Preserve static IPs option works only on a primary Layer 2 network, and only when the source VM is powered on with VMware Tools running. Without the tools the toolkit can't read the VM's addresses.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 5 · Check yourself</span>
+  <h2>Three questions</h2>
+  <p class="lead">Answer all three, then read the answer under each.</p>
+  <div>
+    <div class="q" data-check>
+      <p>Which question do you ask first on a discovery call, and why?</p>
+      <div class="opts">
+        <button class="opt">How many VMs it has and how big they are, because the count sets the price of the proposal</button>
+        <button class="opt">Which region it prefers, because only five regions take ROVS orders at all</button>
+        <button class="opt" data-ok>Whether it will also run container applications it builds, because the licence decides</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The container question. ROVS's OVE licence covers VMs, and a ROKS licence covers VMs and containers on one cluster, so the answer can end the ROVS proposal before anything else is asked. Region and size come next.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer's list has four items: a hypervisor inside a VM, a production SAP HANA system, a shared-disk SQL Server failover cluster, and 30 ordinary Linux web VMs. Which can you propose for ROVS?</p>
+      <div class="opts">
+        <button class="opt">All four, because the workers are bare metal</button>
+        <button class="opt" data-ok>Only the 30 Linux VMs</button>
+        <button class="opt">Only the three special ones, because bare metal suits heavy workloads</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Only the 30 Linux VMs. IBM doesn't support nested virtualization on ROVS, SAP doesn't support production HANA on OpenShift Virtualization, and shared-disk SQL Server clusters fail.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer runs Oracle databases in 60 of its VMs and asks whether ROVS supports them. What do you tell it?</p>
+      <div class="opts">
+        <button class="opt" data-ok>No certification is published, so it asks its Oracle account team before any migration</button>
+        <button class="opt">Yes, Oracle supports its databases on any bare metal platform, and ROVS runs on bare metal</button>
+        <button class="opt">Yes, but only on the ROKS option, because the ROKS licence covers Oracle databases</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>No certification is published, so whether Oracle supports the databases on OpenShift Virtualization is a commercial question for the customer's Oracle account team. It has to be answered before any migration, and the ROKS option doesn't change it.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You can qualify a deal</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 5.</span></div>
+    <div><span class="label">Remember</span><p>Ask the licence question first. Then check the estate for a hypervisor inside a VM, production SAP, shared-disk SQL Server clusters, physical servers and Oracle, and confirm GPUs with IBM in writing. Check the region, the worker type and the storage. Then ask what the customer expects from failover, addresses and zones.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> How do you decide whether ROVS is right for us?</p><p><b>A short answer:</b> We start with one question: besides your VMs, will your teams run container applications they build on the same platform? If they will, a ROKS cluster where you install OpenShift Virtualization fits better, because its licence covers VMs and containers, and ROVS's covers VMs only. If it's VMs only, we check your estate. Production SAP, shared-disk SQL Server clusters, a hypervisor inside a VM and physical servers don't fit ROVS, and for GPUs we get IBM's answer in writing. Then we check your region against the five that take ROVS orders, and what you expect from failover and IP addresses.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 06, <a href="../06-rovs-limits-and-when-not-to-use-it/">Check the limits of ROVS and when not to use it</a>, has every limit and IBM's guidance on when to use a standard cluster. Chapter 00, <a href="../00-introduction/">Understand ROKS and OpenShift Virtualization Service</a>, compares the two clusters.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

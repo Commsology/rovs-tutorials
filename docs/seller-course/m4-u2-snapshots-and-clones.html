@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snapshots and clones · ROVS seller course</title>
+<meta name="description" content="Seller course unit 4.2: what a VM snapshot holds and how it is restored, why it isn&#x27;t a backup, and how new VMs are cloned from a golden image.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m4-u2">
+<!-- course-unit sources="43-backup-and-snapshots.md 35-vm-storage-with-odf.md 39-golden-images-and-datasources.md 30-your-first-vm.md 53-disaster-recovery.md 103-use-file-storage-for-vpc-for-vm-disks.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 4 · Storage</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 2 of Module 4</span>
+      <h1>Snapshots and clones</h1>
+      <p class="lead">By the end of this unit you can say what a snapshot holds, what a restore needs, why a snapshot isn't a backup, and how new VMs are cloned from a golden image.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>6 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <svg class="sketch" role="img" aria-label="Sketch: a VM with its disk, an arrow to a snapshot box for rolling back, and an arrow to several new VMs made from one golden image."
+        data-drawing='{"w":420,"h":230,"shapes":[{"box":[10,20,110,70],"title":"VM","detail":"and its disks"},
+          {"line":[124,40,180,40],"arrow":true,"tone":"mark"},
+          {"box":[184,14,130,52],"title":"snapshot","detail":"roll back"},
+          {"box":[10,140,110,70],"heavy":true,"tone":"mark","title":"golden image"},
+          {"line":[124,175,180,175],"arrow":true,"tone":"mark"},
+          {"box":[184,130,100,40],"title":"new VM"},
+          {"box":[184,176,100,40],"title":"new VM"},
+          {"box":[296,130,100,40],"title":"new VM"},
+          {"box":[296,176,100,40],"title":"new VM"}]}'></svg>
+      <p class="hand tilt">In this unit you're a seller talking to a customer's VMware admin. The admin uses snapshots before every change and templates for every new VM, and wants to know what ROVS offers in their place.</p>
+    </div>
+  </div>
+  <p class="small">ROVS is Red Hat OpenShift Virtualization Service on IBM Cloud, and a worker is one bare metal server in the cluster. The facts in this unit come from tutorial chapter 43 on snapshots, chapters 39 and 30 on golden images and clones, and chapters 35, 53 and 103 for storage and disaster recovery. The timings are from lab runs.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · What a snapshot is</span>
+  <h2>A snapshot freezes a VM's disks at one moment</h2>
+  <p class="lead">A snapshot is a point-in-time copy of a VM's disks, made by the storage. A customer takes one before a change, such as a patch, so it can go back.</p>
+  <div class="cols">
+    <div style="display:grid;gap:12px">
+      <p><b>Disks, not memory.</b> A snapshot holds the VM's disks and not its memory, and a restore also returns the VM's settings. A restore doesn't bring back running programs, as a VMware snapshot with memory can.</p>
+      <p><b>Fast.</b> On a small, mostly empty test disk a snapshot was ready in 3.5 seconds, and a restore finished in 2.4 seconds. The time grows with the data written since the last checkpoint, so these figures are for one small disk with no other load, and a customer should time its own.</p>
+      <p><b>Consistent or not.</b> A snapshot is crash-consistent by default, like a power cut. If the guest agent runs inside the VM, the guest's file systems are frozen first, and the snapshot is application-consistent.</p>
+      <p><b>Limited by space.</b> IBM says snapshots are supported on ROVS but limited by storage capacity.</p>
+    </div>
+    <div style="display:grid;gap:14px">
+<figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start"><img src="../images/43/vm-snapshot-restore.drawio.svg" alt="Architecture diagram of a VM snapshot and restore in a ROVS cluster with ODF. A snapshot object captures the VM&#x27;s disks at one moment. A restore object writes the snapshot back to the VM, and the VM has to be stopped for the restore." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> A snapshot of a VM, and a restore from it. From tutorial chapter 43.</figcaption>
+</figure>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer's admin wants a snapshot of a VM before a patch. What does the snapshot hold?</p>
+      <div class="opts">
+        <button class="opt">The disks and memory, so the VM resumes mid-task</button>
+        <button class="opt">All the VMs in the project at once</button>
+        <button class="opt" data-ok>The VM's disks only, with no memory</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The VM's disks only. A snapshot has no memory state. If the guest agent runs inside the VM, the guest's file systems are frozen first, so the snapshot is consistent for applications.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · Restoring</span>
+  <h2>A restore needs the VM stopped</h2>
+  <p class="lead">Restoring puts the snapshot's disks back in place of the VM's current disks. It has two conditions, and it brings back more than the disks.</p>
+  <div class="cols">
+    <div style="display:grid;gap:12px">
+      <p><b>The VM has to be stopped.</b> A VMware admin can revert a running VM. A ROVS restore needs the VM stopped first.</p>
+      <p><b>Only an offline snapshot is a restore source.</b> Red Hat's 4.21 documentation says: "You can only restore from an offline VM snapshot." A snapshot taken while the VM ran isn't a restore source. The test restored a snapshot that was taken while the VM was stopped, and no test restored an online one. A backup routine that only snapshots running VMs produces snapshots it can't restore, and nothing says so until someone tries.</p>
+      <p><b>It restores everything.</b> In the test, a file was written, snapshotted, then deleted. After the restore it was back and its checksum matched. The VM's CPU, memory and network settings return to the snapshot's too.</p>
+    </div>
+    <div style="display:grid;gap:14px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn flow of the steps of a restore. Stop the VM. Restore the snapshot that was taken while the VM was stopped. Start the VM. A deleted file is back. A snapshot taken while the VM ran is shown crossed out as not a restore source."
+        data-drawing='{"w":420,"h":250,"shapes":[{"box":[10,10,400,46],"title":"1. Stop the VM"},
+          {"box":[10,66,400,46],"title":"2. Restore from the snapshot","detail":"taken while the VM was stopped"},
+          {"box":[10,122,400,46],"heavy":true,"tone":"mark","title":"3. Start the VM","detail":"the deleted file is back"},
+          {"box":[10,184,400,46],"dashed":true,"title":"A snapshot of a running VM","detail":"not a restore source"}]}'></svg>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer's admin snapshots its running VMs every night. One VM is damaged, and the admin tries to restore last night's snapshot. What does the admin find?</p>
+      <div class="opts">
+        <button class="opt">It restores, and the VM keeps running throughout</button>
+        <button class="opt">It restores, but only the boot disk and not the data disks</button>
+        <button class="opt" data-ok>Only a snapshot taken with the VM stopped can be restored</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Red Hat's documentation says only an offline snapshot can be restored. A routine of nightly snapshots of running VMs may leave nothing to restore from. The customer should stop the VM before the snapshot, or rely on a backup tool.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · Not a backup</span>
+  <h2>A snapshot lives on the same storage as the VM</h2>
+  <p class="lead">A customer may call its snapshots a backup. They aren't, and the reason is where they are stored.</p>
+  <div class="cols">
+    <div style="display:grid;gap:12px">
+      <p><b>Same storage.</b> A snapshot sits on the same ODF storage as the VM it protects, and ODF sits on the same workers. A failure that takes the storage takes the VM and its snapshots together. A snapshot is for rolling back a mistake.</p>
+      <p><b>Not a copy off the cluster.</b> Whatever a customer chooses, at least one copy has to leave the cluster, and leave the region. A backup in the same region doesn't survive the event that most disaster recovery plans are written for. Module 7 covers the tools and the design.</p>
+      <p><b>Three differences from VMware snapshots</b>, as an approximate comparison of our own. A VMware snapshot is a chain of difference files, and its performance drops as the chain grows. A ROVS snapshot is independent, so there is no chain. A VMware snapshot can include memory, and a ROVS snapshot can't. A VMware VM can be running during a revert, and a ROVS VM has to be stopped.</p>
+    </div>
+    <div style="display:grid;gap:14px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn picture of a VM and its snapshot, both inside the same ODF storage on the same workers. A failure of that storage takes both. A backup copy outside the cluster, in another region, survives."
+        data-drawing='{"w":420,"h":240,"shapes":[{"box":[10,10,260,200],"heavy":true,"title":"ODF storage on the workers"},
+          {"box":[26,66,110,50],"title":"VM disk"},
+          {"box":[146,66,110,50],"title":"snapshot"},
+          {"text":"both are lost together","at":[26,160],"hand":true,"size":17,"tone":"muted"},
+          {"box":[290,60,120,100],"tone":"mark","title":"backup","detail":"outside the cluster and the region"}]}'></svg>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer says its nightly snapshots are its backup. What is the main reason they aren't?</p>
+      <div class="opts">
+        <button class="opt">Snapshots capture memory too, so they are too large to keep</button>
+        <button class="opt" data-ok>They sit on the same ODF storage as the VM, so one loss takes both</button>
+        <button class="opt">Snapshots can't be made while a VM runs</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>A snapshot lives on the same storage as the VM, so it doesn't survive what a backup has to survive.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · Clones</span>
+  <h2>A new VM starts as a clone of a golden image</h2>
+  <p class="lead">A customer making many VMs from one prepared operating system image doesn't copy the image each time. ROVS clones it.</p>
+  <div class="cols">
+    <div style="display:grid;gap:12px">
+      <p><b>The golden image.</b> It is a sealed operating system disk that is imported once, and kept up to date from a container registry on a schedule. A pointer, called a data source, names the current version. It is roughly the equivalent of a content library in vCenter.</p>
+      <p><b>A private clone for each VM.</b> Every new VM gets its own copy of the golden disk, so changes inside one VM never reach another. On the virtualization storage class the clone is made by the storage, from a snapshot, and it is close to instant. In one test a 30 GiB boot disk was ready in 2 seconds, and a 30 GiB clone of a custom image took about 40 seconds.</p>
+      <p><b>Existing VMs aren't touched.</b> When the golden image is updated, VMs that already run keep their own clones. Only VMs created afterwards get the new image.</p>
+    </div>
+    <div style="display:grid;gap:14px">
+<figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start"><img src="../images/39/golden-image-pipeline.drawio.svg" alt="Architecture diagram of how a golden image becomes a running VM. A scheduled import watches a container registry and imports the image into a golden disk, built once. A data source points at that disk. For each new VM, a clone of the golden disk becomes that VM&#x27;s own disk, and the VM uses it. When the registry image changes, the import updates the golden disk and repoints the data source." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> From a registry image to a running VM. From tutorial chapter 39.</figcaption>
+</figure>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer creates ten VMs from one golden image, and later the image is updated. What happens to the ten running VMs?</p>
+      <div class="opts">
+        <button class="opt">All ten pick up the update at their next restart</button>
+        <button class="opt" data-ok>Nothing: they keep their own clones</button>
+        <button class="opt">All ten are shut down while the image is replaced</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Nothing happens to them. Each has its own clone. Only VMs created after the update start from the new image.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 5 · Where it differs</span>
+  <h2>File Storage for VPC, and disaster recovery</h2>
+  <p class="lead">Two cases change what a customer can expect from snapshots and clones.</p>
+  <div class="cols">
+    <div style="display:grid;gap:12px">
+      <p><b>If the customer chose File Storage for VPC instead of ODF.</b> IBM's pages disagree. One storage comparison says snapshots and cloning aren't supported. Another says support differs from ODF. On the lab cluster, a VM snapshot and restore worked, and so did a clone from one File Storage disk to another, once the storage driver had an extra IBM Cloud access role. IBM labels file snapshots beta. IBM also limits file snapshots to one a minute for each file share, which can delay making several VMs from the same boot disk at once.</p>
+      <p><b>If the customer plans disaster recovery between two regions.</b> A VM whose disk came from the golden-image clone can't be protected by ODF Regional DR until the clone is flattened into an independent disk. Module 7 covers the design.</p>
+    </div>
+    <div style="display:grid;gap:14px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn two boxes. The first says a clone made from a golden image can&#x27;t be mirrored to a second region until it is flattened. The second says on File Storage for VPC, snapshots and clones worked in the test with an extra access role, but IBM&#x27;s pages disagree and label them beta."
+        data-drawing='{"w":420,"h":240,"shapes":[{"box":[10,10,400,100],"title":"Regional DR","detail":"a clone of a golden image can’t be mirrored until it is flattened"},
+          {"box":[10,126,400,100],"dashed":true,"title":"File Storage for VPC","detail":"worked in the test with an extra role; IBM’s pages disagree"}]}'></svg>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer chooses File Storage for VPC instead of ODF, and it needs VM snapshots and clones. What do you tell it?</p>
+      <div class="opts">
+        <button class="opt" data-ok>IBM's pages disagree: get IBM's position in writing</button>
+        <button class="opt">Fully supported, the same as on ODF, with no extra steps</button>
+        <button class="opt">Not supported at all, so ODF is the only choice</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>IBM's pages disagree. Snapshots and clones worked in the lab test once the driver had the extra access role, and IBM labels file snapshots beta. A customer that depends on them gets the support position in writing, and checks it on its own cluster.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 6 · Check yourself</span>
+  <h2>Three questions</h2>
+  <p class="lead"></p>
+  <div>
+    <div class="q" data-check>
+      <p>How long did a snapshot and a restore take in the test, and what does that tell a customer?</p>
+      <div class="opts">
+        <button class="opt">Under a second, whatever the disk size</button>
+        <button class="opt">About 3.5 minutes, because the data is copied</button>
+        <button class="opt" data-ok>A few seconds on a small disk; time your own</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>3.5 seconds and 2.4 seconds, on one small, mostly empty disk. The time grows with the data written, so the customer times its own disks before it relies on a figure.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A restore finished on a test VM. What had it replaced?</p>
+      <div class="opts">
+        <button class="opt">Only the files that changed since the snapshot</button>
+        <button class="opt">Only the VM's settings, not its disks</button>
+        <button class="opt" data-ok>The whole disk, so a deleted file came back</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The whole disk contents, and the VM's settings too. The deleted file came back with a matching checksum.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>How does a new VM get its disk from a golden image on ODF?</p>
+      <div class="opts">
+        <button class="opt">It shares the golden disk and changes it</button>
+        <button class="opt" data-ok>It gets its own clone, which is made in seconds</button>
+        <button class="opt">It copies the whole image over the network, byte by byte</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>It gets its own clone, which the storage makes from a snapshot, so it is close to instant. A VM never changes the golden disk.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You can explain snapshots and clones</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 6.</span></div>
+    <div><span class="label">Remember</span><p>A snapshot holds a VM's disks and not its memory. A restore needs the VM stopped and an offline snapshot. A snapshot lives on the same storage as the VM, so it isn't a backup. New VMs start as private clones of a golden image.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> Can I take snapshots of my VMs and make new VMs from a template, as I do in vSphere?</p><p><b>A short answer:</b> Yes to both. A snapshot freezes a VM's disks in seconds, and you can restore it later, but the VM has to be stopped for the restore, and only a snapshot taken while the VM was stopped is a restore source. A snapshot lives on the same storage as the VM, so it is for rolling back a change, not for backup, and we plan real backups separately. For new VMs, you keep a golden image, and each new VM gets its own clone of it in seconds. VMs that already run aren't affected when you update the image.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 43, <a href="../43-backup-and-snapshots/">Protect ROVS VMs with snapshots and pick a backup tool</a>, covers snapshots. Chapter 39, <a href="../39-golden-images-and-datasources/">Build a golden image on ROVS and publish it as a DataSource</a>, covers clones. Chapter 103, <a href="../103-use-file-storage-for-vpc-for-vm-disks/">Use File Storage for VPC for VM disks on ROVS</a>, covers the File Storage case.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

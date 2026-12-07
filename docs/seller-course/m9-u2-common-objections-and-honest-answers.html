@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Common objections and how to answer them · ROVS seller course</title>
+<meta name="description" content="Seller course unit 9.2: six objections customers raise about ROVS, each answered with facts this course teaches, and the answers that say ROVS is not the right fit.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m9-u2">
+<!-- course-unit sources="00-introduction.md 04-ordering-a-rovs-cluster.md 06-rovs-limits-and-when-not-to-use-it.md 37-migrating-vms-with-mtv.md 105-oadp-backup-for-rovs-vms.md 35-vm-storage-with-odf.md 43-backup-and-snapshots.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 9 · Pre-sales engagement</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 2 of Module 9</span>
+      <h1>Common objections and how to answer them</h1>
+      <p class="lead">By the end of this unit you can answer six objections that customers raise about ROVS, using only facts this course teaches, and say plainly when ROVS is not the right fit.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>6 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+<svg class="sketch" role="img" aria-label="Sketch: an objection box on the left with a question mark, an arrow to a box that reads honest answer, and below it a dashed box that reads not the right fit, name the alternative."
+        data-drawing="{&quot;w&quot;: 420, &quot;h&quot;: 220, &quot;shapes&quot;: [{&quot;text&quot;: &quot;the customer pushes back&quot;, &quot;at&quot;: [10, 28], &quot;hand&quot;: true, &quot;tone&quot;: &quot;muted&quot;}, {&quot;box&quot;: [10, 38, 140, 70], &quot;heavy&quot;: true}, {&quot;text&quot;: &quot;?&quot;, &quot;at&quot;: [68, 92], &quot;hand&quot;: true, &quot;size&quot;: 44, &quot;tone&quot;: &quot;muted&quot;}, {&quot;line&quot;: [158, 73, 240, 73], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;box&quot;: [250, 38, 160, 70], &quot;heavy&quot;: true, &quot;tone&quot;: &quot;mark&quot;, &quot;title&quot;: &quot;honest answer&quot;, &quot;detail&quot;: &quot;facts only&quot;}, {&quot;line&quot;: [330, 112, 330, 142], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;muted&quot;}, {&quot;box&quot;: [190, 146, 220, 56], &quot;dashed&quot;: true, &quot;title&quot;: &quot;not the right fit&quot;, &quot;detail&quot;: &quot;name the alternative&quot;}]}"></svg>
+      <p class="hand tilt">In this unit you're a seller in the second meeting with a customer's IT manager and cloud team. They have read the first proposal and the cluster order page, and now they push back. ROVS is Red Hat OpenShift Virtualization Service on IBM Cloud.</p>
+    </div>
+  </div>
+  <p class="small">The facts in this unit come from tutorial chapters 00, 04, 06, 35, 37, 43 and 105.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · We need containers too</span>
+  <h2>"We need containers too": if the containers are the customer's own, ROVS isn't the right fit</h2>
+  <p class="lead">The answer names the alternative: a standard ROKS cluster where the customer installs OpenShift Virtualization itself.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>Where the line is.</b> ROVS uses the OpenShift Virtualization Engine licence, called OVE. It covers VMs and the container-based infrastructure around them. It doesn't cover container applications the customer builds, CI/CD pipelines, serverless, service mesh or tracing. The line shows up elsewhere too. The licence covers user workload monitoring, platform logging and OpenShift GitOps, which deploys from a Git repository, for VMs only.</p>
+      <p><b>What the alternative gives.</b> A standard ROKS cluster, IBM's managed OpenShift, carries an OpenShift licence for VMs and containers on one cluster. The customer installs OpenShift Virtualization from OperatorHub, the catalog of installable software in the console, and builds the host network configuration that ROVS has set up already. In return it can choose virtual server or bare metal workers, the network plugin and the storage.</p>
+      <p><b>What ROVS gives.</b> A cluster that IBM has configured for VMs, ready minutes after the cluster comes up, with fixed choices: bare metal workers, OVN-Kubernetes and a storage choice made once.</p>
+      <p class="watch"><b>Watch for this.</b> Call the alternative "ROKS with OpenShift Virtualization installed by the customer". The virtualization add-on is the managed component inside ROVS.</p>
+    </div>
+    <div style="display:grid;gap:12px">
+    <div class="q">
+      <p>A customer's CIO says: we run VMs on ROVS now and put our new container applications on the same cluster later, because it's all the same OpenShift licence. What's wrong with that plan?</p>
+      <div class="opts">
+        <button class="opt" data-ok>The licence covers VMs, not container applications the customer builds, so that plan needs a ROKS cluster</button>
+        <button class="opt">Nothing: OVE is a full OpenShift licence, so it covers any container application the customer builds on the cluster</button>
+        <button class="opt">The licence allows it, but only for the first quarter after the cluster is ordered</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>ROVS's licence covers VMs and container-based infrastructure workloads. It doesn't cover container applications the customer builds. A ROKS cluster with OpenShift Virtualization installed by the customer carries a licence that covers VMs and containers on one cluster, so the honest answer is that ROVS isn't the right fit for that plan.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · The estimate looks low</span>
+  <h2>"The estimate looks low": the order form's total is the platform price, not the whole bill</h2>
+  <p class="lead">The estimate on the order form leaves out several costs that a real proposal includes.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>What the estimate covers.</b> The order form's summary estimate covers the workers, the OVE licence fee and ODF, which is OpenShift Data Foundation, the storage built from the workers' local drives. It leaves out networking, bandwidth and every usage-based charge, including the logging, monitoring and protection switched on in the same form.</p>
+      <p><b>What comes on top.</b> IBM Cloud Monitoring is billed by time series, about 156 series for each VM in the measured case. A backup tool and its Object Storage bucket are extra, and Veeam Kasten needs an enterprise licence beyond five worker nodes. A second cluster for disaster recovery runs and bills all the time, and Red Hat Advanced Cluster Management, called ACM, which controls a failover, is licensed separately. The licences inside the VMs belong to the customer: Windows, and RHEL, because the OVE licence includes no RHEL guest subscriptions.</p>
+      <p><b>The size matters too.</b> A cluster of three workers is for development, testing and proofs of concept. IBM says a production cluster with three copies of the data starts with six workers, and the sizing method adds two spare workers.</p>
+      <p class="watch"><b>Watch for this.</b> This course lists no prices. The architect builds the full bill from the customer's estate.</p>
+    </div>
+    <div style="display:grid;gap:12px">
+    <div class="q">
+      <p>A customer compares the order form's total with its VMware renewal quote and says ROVS looks much cheaper. What do you tell it?</p>
+      <div class="opts">
+        <button class="opt">That's right: the total includes everything the customer pays IBM for the platform, except the licences inside its VMs</button>
+        <button class="opt" data-ok>It covers workers, the licence fee and ODF only. Networking, usage-based services and backup tools come on top</button>
+        <button class="opt">That's right for the first quarter, because IBM adds usage-based charges to the bill after the first quarter</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The total is the platform price. It leaves out networking, bandwidth and usage-based charges, and a real proposal adds a backup tool, monitoring, any second cluster for disaster recovery, ACM if the customer wants it, and the guest licences. The customer compares like with like only when the architect has built the full bill.</p></details>
+    </div>
+    <div class="q">
+      <p>A customer sized a production cluster at three workers to match the estimate it saw. What do you tell the architect?</p>
+      <div class="opts">
+        <button class="opt">Three workers is right for production, as long as the customer spreads them across three zones</button>
+        <button class="opt">Three is right, and the customer adds one spare worker for each ten workers it adds</button>
+        <button class="opt" data-ok>Three is for development and testing. Production starts with six workers, so redo the estimate</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>IBM says a three-worker cluster is only for development, testing or proofs of concept. With one worker in maintenance and one failure, storage stops serving the data it holds. Production starts with six workers, and the sizing method adds two spares, so the estimate has to be redone.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · Two requests ROVS can't meet</span>
+  <h2>"Can we turn on outbound traffic protection?" and "Can we change storage later?" the answer to both is no</h2>
+  <p class="lead">Say no plainly, say what the customer can do instead, and say when the answer means ROVS isn't the right fit.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>Outbound traffic protection.</b> This is a platform control that blocks traffic leaving the cluster unless it is allowed. IBM's limits page says it is disabled on ROVS and can't be enabled. That is the reverse of the default on standard ROKS clusters from OpenShift 4.15. The customer controls outbound traffic with VPC security groups, routing or a firewall appliance. If its security standard requires the platform's own control, ROVS isn't the right fit, and a standard ROKS cluster is the alternative.</p>
+      <p><b>Storage later.</b> The customer chooses ODF or File Storage for VPC once, at order time, and IBM documents no way to switch after the cluster is in service. A switch means a new cluster. The same goes for the zone layout, the pod and service networks and the size of a subnet. A disk's storage class can't be changed either: the customer creates a new disk and copies the data.</p>
+      <p><b>Help the customer choose.</b> ODF is the recommended storage. File Storage for VPC is labeled Beta, and IBM's pages disagree on whether it supports snapshots and clones. A customer that depends on them gets IBM's position in writing before it orders.</p>
+    </div>
+    <div style="display:grid;gap:12px">
+    <div class="q">
+      <p>A bank's security standard says outbound traffic from the cluster must be blocked unless it is allowed. The bank asks to turn on outbound traffic protection after the cluster is built. What do you tell the bank?</p>
+      <div class="opts">
+        <button class="opt">It's a switch on the cluster's page, so the bank can turn it on at any time after the cluster is built</button>
+        <button class="opt" data-ok>It can't be turned on for ROVS. If the standard needs the platform's own control, ROKS fits better</button>
+        <button class="opt">It can be turned on if IBM Support approves the request for the bank's account</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Outbound traffic protection is disabled on ROVS and can't be enabled. Security groups, routing or a firewall appliance control outbound traffic instead. If the bank's standard demands the platform's own control, ROVS isn't the right fit.</p></details>
+    </div>
+    <div class="q">
+      <p>A customer can't decide between ODF and File Storage for VPC, and wants to order now and decide after the pilot. What do you advise?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Settle it first: IBM documents no way to switch, so a change means a new cluster</button>
+        <button class="opt">Order now, and ask IBM Support to switch the storage after the pilot is complete</button>
+        <button class="opt">Order now, and switch the storage after the pilot from the add-ons settings in the console</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The storage choice is made at order time and stays. IBM documents no supported way to switch, so a change after the pilot means a new cluster. The customer settles it first, and for File Storage for VPC it gets IBM's position on snapshots in writing.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · Is a Completed backup safe?</span>
+  <h2>"Is a Completed backup safe?" Not until someone checks that the disk left the cluster</h2>
+  <p class="lead">A backup can report Completed while the VM's disk never left the cluster, unless snapshot data movement is turned on.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>What happens.</b> OADP is Red Hat's backup tool for OpenShift. The customer installs it, and it copies a project's VMs and disks to an Object Storage bucket. Snapshot data movement is a checkbox in the Create Backup form. When it is off, OADP takes a snapshot and leaves it in the cluster's own storage. The backup still shows Completed, with no error or warning. In the test, that bucket held 433 KB of metadata and no disk.</p>
+      <p><b>A second trap.</b> A backup in file-level mode skips a ROVS VM's disk, because the disk is a block volume. The backup showed Completed with warnings that only the logs list, and the restored VM came back Running with a blank disk.</p>
+      <p><b>What the test proved.</b> With data movement on, about 1 GB reached the bucket for a 5 GiB disk, and a restore into a deleted project on the same cluster brought the VM back and it booted. A restore onto a new cluster wasn't tested. A bucket in the same region as the cluster doesn't survive the loss of that region.</p>
+      <p><b>Other tools.</b> IBM documents Veeam Kasten for VM backup too. Whichever tool the customer picks, it checks the same things.</p>
+    </div>
+    <div style="display:grid;gap:12px">
+    <div class="q">
+      <p>A customer's nightly OADP backups all show Completed. What do you ask its team to check?</p>
+      <div class="opts">
+        <button class="opt">How many warnings the backups list shows next to each backup, and whether it is zero</button>
+        <button class="opt">Whether each backup's name matches the VM it protects, and the date of the last run</button>
+        <button class="opt" data-ok>Whether snapshot data movement is on and how much data reached the bucket</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Whether snapshot data movement is on, and how much data reached the bucket. The backups list gives no warning when the disk stays in the cluster. In the test, 433 KB meant metadata only, and about 1 GB meant the disk had moved.</p></details>
+    </div>
+    <div class="q">
+      <p>A customer's team restored a VM from a backup into a deleted project on the same cluster, from a bucket in the same region, and the VM booted. What has that test not shown?</p>
+      <div class="opts">
+        <button class="opt" data-ok>That the backup survives losing the region, or restores onto a new cluster</button>
+        <button class="opt">That the restored VM boots and reports its operating system from the restored disk</button>
+        <button class="opt">That the VM's disk contents came back from the bucket and not from a snapshot</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>It hasn't shown that the backup survives losing the region, because the bucket is in the same region, or that it restores onto a new cluster, which the course's test didn't cover either. The customer rehearses both before it relies on the backup.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 5 · How long will migration take?</span>
+  <h2>"How long will migration take?" A pilot gives the first real number</h2>
+  <p class="lead">No unit in this course can give a time for a customer's estate, and the answer says what the time depends on.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>What the numbers show.</b> The demo moved one 5 GiB VM, cold, in about three minutes. A cold migration of a 10 GiB VM took about 37 minutes without VMware's disk kit, and 3.5 to 4 minutes with it. Time depends on disk sizes, the network between VMware and the cluster, whether the disk kit is set up, and how many VMs run at once.</p>
+      <p><b>How a customer shortens it.</b> One plan holds up to 500 VMs or 500 disks, and IBM suggests around 100 VMs per plan. Several moderate plans can run at the same time, they finish faster than one large plan, and a failure affects fewer VMs. A warm migration keeps the VM running during the copy, and the console calls it minimal downtime, not zero.</p>
+      <p><b>What comes before and after.</b> IBM says a cluster takes 30 to 45 minutes to build, and one three-worker build took between two and seven hours. A Direct Link circuit can take 30 to 60 days. Before the first plan the customer sets up the network path to VMware, name lookup for the VMware hosts and the disk kit. After a migration it checks the VM's address, DNS and guest agent.</p>
+      <p class="watch"><b>Watch for this.</b> Give a date only after a pilot migration that uses the customer's real network and the disk kit.</p>
+    </div>
+    <div style="display:grid;gap:12px">
+    <div class="q">
+      <p>A customer wants to put all 400 of its VMs in one migration plan so progress is in one place. What does IBM suggest?</p>
+      <div class="opts">
+        <button class="opt">That's the best way, because a single plan runs every VM at the same time and is simpler to track</button>
+        <button class="opt">400 plans of one VM each, because a plan runs faster the fewer VMs it holds</button>
+        <button class="opt" data-ok>About four plans of around 100 VMs, which finish faster and fail in smaller groups</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>About four plans of around 100 VMs each. A plan can hold up to 500 VMs or 500 disks, but moderate plans can run at the same time, they finish faster than one large plan, and a failure affects fewer VMs.</p></details>
+    </div>
+    <div class="q">
+      <p>A customer asks you to commit to a go-live date for moving 400 VMs. Which answer is right?</p>
+      <div class="opts">
+        <button class="opt">A date follows from the demo: about three minutes for each VM, so around 20 hours of migration time in total</button>
+        <button class="opt" data-ok>Not yet: run a pilot with the real network and disk kit first, and add the build and Direct Link times</button>
+        <button class="opt">A date is safe if the customer picks a warm migration, because a warm migration has no downtime at all</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>A date waits for a pilot. The demo moved one small VM, so it says little about 400. The plan also holds the cluster build, which one run took between two and seven hours, and any Direct Link circuit, which IBM says can take 30 to 60 days. A warm migration has minimal downtime, not zero.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 6 · Check yourself</span>
+  <h2>Three questions</h2>
+  <p class="lead">Answer all three, then read the answer under each.</p>
+  <div>
+    <div class="q" data-check>
+      <p>A customer asks for ROVS and also wants its CI/CD pipelines to run on the same cluster. What do you tell it?</p>
+      <div class="opts">
+        <button class="opt" data-ok>ROVS doesn't cover CI/CD pipelines, so ROKS with OpenShift Virtualization installed by the customer fits</button>
+        <button class="opt">ROVS covers them, because the OVE licence covers every kind of workload that the customer runs on the cluster</button>
+        <button class="opt">ROVS covers them if the customer adds its own OpenShift entitlement to the order</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>A ROKS cluster with OpenShift Virtualization installed by the customer. OVE doesn't cover container applications the customer builds or CI/CD pipelines, and ROVS accepts no bring-your-own entitlement.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>Which of these customer requirements, if it is firm, means ROVS isn't the right fit?</p>
+      <div class="opts">
+        <button class="opt">Starting a production cluster with six workers, as IBM advises</button>
+        <button class="opt">Choosing File Storage for VPC at order time, which the form offers</button>
+        <button class="opt" data-ok>Turning on the platform's outbound traffic protection</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Outbound traffic protection. It is disabled on ROVS and can't be enabled, so a customer whose standard demands it needs a standard ROKS cluster. Six workers is IBM's advice for production, and File Storage for VPC is a choice the order form offers.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer's backup test brought a VM back from a bucket on the same cluster and in the same region. What can you tell the customer from that test?</p>
+      <div class="opts">
+        <button class="opt">The test shows that the customer's backups survive the loss of a whole region and restore onto any new cluster it builds afterwards</button>
+        <button class="opt" data-ok>The disk data reached the bucket and came back on that cluster. It should still rehearse a new-cluster restore</button>
+        <button class="opt">Nothing: the test can't tell whether the disk came from the bucket or from a snapshot</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The disk data reached the bucket, because the VM came back from a deleted project with its disk, and a restore on the same cluster works. A restore onto a new cluster and the loss of a region weren't tested, so the customer rehearses those.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You can answer the objections</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 6.</span></div>
+    <div><span class="label">Remember</span><p>When the containers are the customer's own, ROVS isn't the right fit. The order form's estimate is the platform price only. Outbound traffic protection can't be turned on, and storage can't be changed after the order. A Completed backup needs snapshot data movement to have moved the disk. A migration time comes from a pilot.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> Your backup status says Completed. Does that mean our VMs are safe?</p><p><b>A short answer:</b> Not by itself. With OADP, a backup can show Completed while the VM's disk stays only as a snapshot in the cluster's own storage, unless the snapshot data movement option is on. We check that the option is on and how much data reached the bucket. We also rehearse a restore, ideally onto a new cluster and from a bucket in another region, because our test restored only on the same cluster.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 105, <a href="../105-oadp-backup-for-rovs-vms/">Back up ROVS VMs with OADP and IBM Cloud Object Storage</a>, covers the backup trap. Chapter 06, <a href="../06-rovs-limits-and-when-not-to-use-it/">Check the limits of ROVS and when not to use it</a>, covers the limits behind the other answers.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

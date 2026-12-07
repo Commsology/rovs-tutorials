@@ -1,0 +1,15 @@
+region              = "eu-de"
+zone                = "eu-de-3"
+resource_group_name = "my-cluster-rg"
+name_prefix         = "flash"
+vpc_name            = "my-cluster-vpc"
+worker_subnet_name  = "my-cluster-workers"
+public_gateway_name = "my-cluster-pgw-eu-de-3"
+admin_cidr          = "203.0.113.10/32" # your public IP
+
+# A new /22 that overlaps nothing in the VPC or on its transit gateways
+fgt_prefix_cidr = "10.254.0.0/22"
+client_cidr     = "10.254.0.0/24"
+fgt_port1_cidr  = "10.254.1.0/24"
+fgt_port3_cidr  = "10.254.2.0/24"
+fgt_port4_cidr  = "10.254.3.0/24"

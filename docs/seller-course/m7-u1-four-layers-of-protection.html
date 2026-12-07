@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Four layers of protection · ROVS seller course</title>
+<meta name="description" content="Seller course unit 7.1: the four layers that protect VMs on ROVS, from high availability to a second region, and which failure each one covers.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m7-u1">
+<!-- course-unit sources="43-backup-and-snapshots.md 53-disaster-recovery.md 50-vm-high-availability.md 106-kasten-k10-backup-for-rovs-vms.md 107-ibm-cloud-backup-and-recovery-for-rovs-vms.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 7 · Backup and disaster recovery</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 1 of Module 7</span>
+      <h1>Four layers of protection</h1>
+      <p class="lead">By the end of this unit you can name the four layers of protection on ROVS, say which failure each one covers, and say what a snapshot can't do.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>6 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+<svg class="sketch" role="img" aria-label="Sketch: four stacked boxes, one for each layer of protection. From the bottom: keep VMs running, roll back, copy off the cluster, second region."
+        data-drawing='{"w":420,"h":230,"shapes":[
+          {"box": [10, 10, 400, 44], "title": "4 · A second cluster in another region", "tone": "mark"},
+          {"box": [10, 62, 400, 44], "title": "3 · A copy kept off the cluster"},
+          {"box": [10, 114, 400, 44], "title": "2 · A snapshot to roll back to"},
+          {"box": [10, 166, 400, 44], "title": "1 · VMs that keep running", "heavy": true}]}'></svg>
+      <p class="hand tilt">In this unit you're a seller on a call with a customer's infrastructure manager. They ask whether their VMs will be protected on ROVS, and they've been told that snapshots are enough.</p>
+    </div>
+  </div>
+  <p class="small">This unit has no screenshots. Unit 7.2 shows OADP in the console. Where it compares ROVS with VMware, the match is a rough one of our own.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · Four layers</span>
+  <h2>"Is our VM protected?" has four different answers</h2>
+  <p class="lead">On ROVS the things that go wrong are different in size: a worker fails, someone makes a bad change, the whole cluster is lost, or the region is. Each one needs a different protection.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn table of four layers and the failure each covers. 1 High availability covers a worker failing or being serviced. 2 A snapshot covers a bad change, for a quick rollback on the same cluster. 3 A backup copy kept off the cluster covers the loss of the cluster. 4 Regional disaster recovery, a second cluster in another region, covers the loss of a region."
+        data-drawing='{"w":640,"h":300,"shapes":[
+          {"box": [10, 8, 300, 62], "title": "1 · High availability", "detail": "a worker fails or is serviced", "tone": "mark"},
+          {"box": [330, 8, 300, 62], "title": "2 · Snapshot", "detail": "a bad change: roll back", "tone": "mark"},
+          {"box": [10, 84, 300, 62], "title": "3 · Backup off the cluster", "detail": "the cluster is lost", "tone": "mark", "heavy": true},
+          {"box": [330, 84, 300, 62], "title": "4 · Regional DR", "detail": "the region is lost", "tone": "mark", "heavy": true},
+          {"text": "Each layer covers a different failure. None of them covers the others.", "at": [10, 190], "hand": true, "size": 17},
+          {"text": "Layers 1 and 2 live inside the cluster, so they go down with it.", "at": [10, 228], "hand": true, "size": 15, "tone": "muted"},
+          {"text": "Layers 3 and 4 hold data somewhere else.", "at": [10, 258], "hand": true, "size": 15, "tone": "muted"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+    <div class="q">
+      <p>A customer says: ODF, the storage on the workers' local drives, keeps three copies of every disk, so we're covered if an administrator deletes a VM by mistake. Is that right?</p>
+      <div class="opts">
+        <button class="opt">Yes, one of the three copies can be restored after a deletion</button>
+        <button class="opt" data-ok>No, those copies cover a worker failing, not a deletion</button>
+        <button class="opt">Only if snapshots are switched on as well</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>No. ODF's copies are part of high availability, which covers a worker failing or being taken out for maintenance. It doesn't bring back a VM that was deleted. A snapshot or a backup taken earlier does.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · Layer 1</span>
+  <h2>High availability covers a worker failing, and nothing larger</h2>
+  <p class="lead">Layer 1 is what ROVS does for a VM when one server goes wrong. Tutorial chapter 53 calls it strong inside a cluster, and sets it beside disaster recovery in one table.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn comparison. High availability protects against a worker failing or being serviced, inside one cluster, and recovers in seconds to minutes with no one acting. Disaster recovery protects against a cluster, zone or region becoming unavailable, across clusters, and recovers in minutes to hours after a person decides."
+        data-drawing='{"w":640,"h":250,"shapes":[
+          {"text": "Layer 1: high availability", "at": [14, 24], "hand": true, "tone": "muted", "size": 19},
+          {"box": [10, 34, 300, 206], "heavy": true},
+          {"text": "A worker fails or is serviced", "at": [22, 72], "hand": true, "size": 15},
+          {"text": "Inside one cluster", "at": [22, 104], "hand": true, "size": 15},
+          {"text": "Seconds to minutes", "at": [22, 136], "hand": true, "size": 15},
+          {"text": "Automatic", "at": [22, 168], "hand": true, "size": 15},
+          {"text": "Layer 4: disaster recovery", "at": [344, 24], "hand": true, "tone": "mark", "size": 19},
+          {"box": [330, 34, 300, 206], "heavy": true, "tone": "mark"},
+          {"text": "A cluster or region is lost", "at": [342, 72], "hand": true, "tone": "mark", "size": 15},
+          {"text": "Across clusters, usually regions", "at": [342, 104], "hand": true, "tone": "mark", "size": 15},
+          {"text": "Minutes to hours", "at": [342, 136], "hand": true, "tone": "mark", "size": 15},
+          {"text": "A person decides", "at": [342, 168], "hand": true, "tone": "mark", "size": 15}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+    <div class="q">
+      <p>Which of these does high availability not cover?</p>
+      <div class="opts">
+        <button class="opt">A worker taken out for maintenance</button>
+        <button class="opt">A worker that fails while VMs are running on it</button>
+        <button class="opt" data-ok>The whole cluster becoming unavailable</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The whole cluster becoming unavailable. High availability works inside one cluster. Nothing inside a single ROVS cluster survives the loss of that cluster.</p></details>
+    </div>
+      <p class="watch"><b>Watch for this.</b> Spreading a cluster over several zones isn't disaster recovery either. IBM recommends single-zone deployments for virtualization, because storage copies across zones add delay to every VM write. A zone spread doesn't survive the loss of a region either.</p>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · Layer 2</span>
+  <h2>A snapshot is a quick way back from a bad change, and it isn't a backup</h2>
+  <p class="lead">A VM snapshot records a VM's disks at one moment so the VM can go back to it. A customer uses one before a patch or a configuration change.</p>
+  <div class="cols">
+    <div>
+      <p>A snapshot lives on the same storage cluster as the VM it protects. If that storage is lost, the snapshot goes with it. So it is for rolling back a change on the same cluster.</p>
+      <p>Red Hat's rule is: "You can only restore from an offline VM snapshot." A snapshot taken while the VM was running is not a restore source, and nothing warns the customer until the restore is tried. The VM must also be stopped for the restore.</p>
+      <p>In a test on one small disk, a snapshot took 3.5 seconds and a restore took 2.4 seconds, and a file deleted after the snapshot came back. Those times are for that disk only.</p>
+    </div>
+    <div style="display:grid;gap:12px">
+    <div class="q">
+      <p>A customer takes a snapshot of each running VM every night and calls it the backup. What's wrong?</p>
+      <div class="opts">
+        <button class="opt">Snapshots can't be taken while a VM runs</button>
+        <button class="opt">Snapshots take hours on a busy VM, and slow the VM while they run</button>
+        <button class="opt" data-ok>Online snapshots can't be restored, and share the VM's storage</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>A snapshot taken while the VM runs can't be used for a restore, and every snapshot sits on the same storage as the VM. It doesn't survive the failure a backup is for. Snapshots of running VMs can be taken, and the one timed test took seconds on a small disk.</p></details>
+    </div>
+    </div>
+  </div>
+  <div style="padding-top:20px">
+  <figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start"><img src="../images/43/vm-snapshot-restore.drawio.svg" alt="Architecture diagram inside a ROVS cluster that uses ODF. One snapshot object, my-snapshot, captures the VM my-vm. One restore object, my-vm-restore, writes the snapshot back to the VM. The VM must be stopped for the restore, and the snapshot must be one taken while the VM was stopped." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> A snapshot and a restore, from tutorial chapter 43.</figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · Layer 3</span>
+  <h2>A backup is a copy kept off the cluster, and it has to leave the region too</h2>
+  <p class="lead">ROVS has no backup service to switch on. IBM scopes backup and restore on ROVS to ODF and OpenShift Virtualization features, so the customer chooses and installs a tool.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn list of three ways to get a backup copy off the cluster. OADP is Red Hat&#x27;s backup tool, which the customer installs. Veeam Kasten is the product IBM documents for scheduled VM backup. IBM Cloud Backup and Recovery is IBM&#x27;s service, in preview for OpenShift Virtualization VMs."
+        data-drawing='{"w":420,"h":270,"shapes":[
+          {"box": [10, 8, 400, 76], "title": "OADP", "detail": "Red Hat’s backup tool, unit 7.2", "tone": "mark"},
+          {"box": [10, 94, 400, 76], "title": "Veeam Kasten", "detail": "IBM’s documented path, schedules", "tone": "mark"},
+          {"box": [10, 180, 400, 76], "title": "IBM Cloud Backup and Recovery", "detail": "a preview for these VMs", "tone": "mark", "heavy": true}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p><b>OADP</b> is Red Hat's backup component. Unit 7.2 shows it. <b>Veeam Kasten</b> is IBM's documented path for production VM protection: schedules, retention, a freeze of the guest's file systems, and export off the cluster. It needs an enterprise licence beyond five worker nodes.</p>
+      <p><b>IBM Cloud Backup and Recovery</b> is IBM's own service. IBM calls its OpenShift Virtualization backup a preview for testing, offered in the Sydney region only, and no IBM page names ROVS. It did back up and restore a VM on a ROVS cluster in Frankfurt, as a proof of concept.</p>
+    <div class="q">
+      <p>A customer keeps its backups in an Object Storage bucket in the same region as its cluster. That region goes down. What's the issue?</p>
+      <div class="opts">
+        <button class="opt" data-ok>The backups don't survive an event that takes the region down</button>
+        <button class="opt">Object Storage can't hold VM backups from a ROVS cluster at all</button>
+        <button class="opt">OADP backups only restore into the same cluster</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>A backup in the same region doesn't survive what most disaster recovery plans are written for. ODF, the storage, runs on the workers' local drives and fails with the workers. At least one copy has to leave the cluster and the region.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 5 · Layer 4</span>
+  <h2>Regional DR is a second cluster, and no layer gives zero data loss</h2>
+  <p class="lead">Regional DR is the layer for losing the cluster or the region without a long rebuild. It needs a second cluster in a second region, plus a small hub cluster that controls the failover. Unit 7.3 covers it.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn three clusters. A production cluster in one region and a recovery cluster in another region each run ODF, and ODF copies the VM disks between them at intervals. A third cluster, the hub, controls failover. A person starts the failover."
+        data-drawing='{"w":420,"h":250,"shapes":[
+          {"box": [10, 20, 170, 100], "title": "Production", "detail": "region 1, ODF", "heavy": true, "tone": "mark"},
+          {"box": [240, 20, 170, 100], "title": "Recovery", "detail": "region 2, ODF", "heavy": true},
+          {"line": [184, 70, 236, 70], "arrow": true, "tone": "mark"},
+          {"text": "disks copied at intervals", "at": [40, 148], "hand": true, "size": 15},
+          {"box": [125, 168, 170, 60], "title": "Hub", "detail": "controls failover"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p>ODF copies the VM disks to the second cluster at intervals. IBM's documented example is five minutes. A person starts the failover, and the recovery is crash-consistent, as if the power had been cut.</p>
+      <p>Two things no layer on ROVS gives: a recovery point of zero, because synchronous replication isn't available, and an automatic failover to another region.</p>
+    <div class="q">
+      <p>A customer wants no data loss at all if its region fails, and a failover that happens without anyone pressing a button. Can ROVS do that?</p>
+      <div class="opts">
+        <button class="opt">Yes, with Regional DR and a short enough copy interval</button>
+        <button class="opt" data-ok>No: it copies at intervals and a person starts failover</button>
+        <button class="opt">Yes, with a cluster stretched across two regions in one design</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>No. Regional DR is asynchronous, so writes since the last copy can be lost, and failover is a decision a person makes. Synchronous replication needs Metro DR or a stretched cluster, and neither is available on ROVS.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 6 · Check yourself</span>
+  <h2>Three questions</h2>
+  <div>
+    <div class="q" data-check>
+      <p>A customer can accept several hours of downtime after losing its cluster, and wants the lowest running cost. Which layer fits?</p>
+      <div class="opts">
+        <button class="opt">Regional DR, with a second cluster in another region, always running</button>
+        <button class="opt" data-ok>Backups copied to another region, restored into a new cluster</button>
+        <button class="opt">Snapshots on the same cluster</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Backups in another region. They cost Object Storage and a backup product licence, and recovery takes hours. Regional DR recovers faster and costs a second full cluster running all the time. Snapshots go down with the cluster.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>What can a snapshot be relied on for?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Rolling a VM back before a change, on the same cluster</button>
+        <button class="opt">Recovering after the whole cluster and its storage are lost</button>
+        <button class="opt">Recovering after a region is lost</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Rolling back before a change, on the same cluster. A snapshot sits on the VM's own storage, so it doesn't survive losing the cluster or the region.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>Which statement about Regional DR on ROVS is true?</p>
+      <div class="opts">
+        <button class="opt">Failover happens by itself</button>
+        <button class="opt">VMs keep their IP addresses after a failover</button>
+        <button class="opt" data-ok>It needs a second cluster in another region</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>It needs a second cluster in another region. Failover is a person's decision, and the VMs get new addresses because the second cluster has a different VPC and subnets.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You can say which layer covers which failure</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 6.</span></div>
+    <div><span class="label">Remember</span><p>High availability covers a worker failing. A snapshot is a rollback before a change, and it isn't a backup. A backup is a copy kept off the cluster, and it has to leave the region too. Regional DR needs a second cluster in another region. No layer gives zero data loss or an automatic failover to another region.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> We already have snapshots and ODF's three copies of each disk. Are our VMs protected?</p><p><b>A short answer:</b> Against some failures, yes. ODF's copies and live migration keep VMs running when a worker fails. Snapshots let you roll back a change on the same cluster, but they sit on the same storage as the VM, so they aren't a backup. To survive losing the cluster you also need a backup copy kept off the cluster and outside the region. To recover in minutes instead of hours you'd add Regional DR, which means a second cluster in another region and a person to start the failover.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 53, <a href="../53-disaster-recovery/">Choose a disaster recovery design for ROVS VMs</a>, compares the designs, and chapter 43, <a href="../43-backup-and-snapshots/">Protect ROVS VMs with snapshots and pick a backup tool</a>, covers snapshots and backup tools.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

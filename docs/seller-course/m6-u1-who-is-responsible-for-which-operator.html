@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who is responsible for which operator · ROVS seller course</title>
+<meta name="description" content="Seller course unit 6.1: which operators IBM installs and updates on a ROVS cluster, which ones the customer installs and owns, and how to tell them apart.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m6-u1">
+<!-- course-unit sources="05-the-virtualization-addon.md 37-migrating-vms-with-mtv.md 105-oadp-backup-for-rovs-vms.md 83-regional-dr-operations.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 6 · Operators and migration</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 1 of Module 6</span>
+      <h1>Who is responsible for which operator</h1>
+      <p class="lead">By the end of this unit you can tell a customer which operators on a ROVS cluster IBM installs and updates, which ones the customer installs and owns, and how the customer can check whose an operator is.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>6 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+<svg class="sketch" role="img" aria-label="Sketch: two boxes. The left box, which IBM installs and updates, holds three operators: virtualization, host network and maintenance. The right box, which the customer installs and owns, holds migration, backup and monitoring."
+        data-drawing='{"w":420,"h":220,"shapes":[
+          {"text": "IBM installs and updates", "at": [12, 30], "hand": true, "tone": "muted"},
+          {"box": [10, 38, 190, 150], "heavy": true},
+          {"box": [22, 52, 166, 38], "title": "Virtualization"},
+          {"box": [22, 98, 166, 38], "title": "Host network"},
+          {"box": [22, 144, 166, 38], "title": "Maintenance"},
+          {"text": "customer installs, owns", "at": [224, 30], "hand": true, "tone": "mark"},
+          {"box": [224, 38, 186, 150], "heavy": true, "tone": "mark"},
+          {"box": [236, 52, 162, 38], "title": "Migration", "tone": "mark"},
+          {"box": [236, 98, 162, 38], "title": "Backup", "tone": "mark"},
+          {"box": [236, 144, 162, 38], "title": "Monitoring", "tone": "mark"}]}'></svg>
+      <p class="hand tilt">In this unit you're a seller on a call with a customer's platform team. They've just seen a list of operators on a new ROVS cluster, and they want to know which of them IBM is responsible for.</p>
+    </div>
+  </div>
+  <p class="small">This unit has no screenshots. Where it compares ROVS with VMware, the match is a rough one of our own.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · What IBM installs</span>
+  <h2>IBM installs three operators, and the customer can't install them itself</h2>
+  <p class="lead">An operator is software that installs and runs one product inside an OpenShift cluster. On ROVS, the IBM-managed virtualization add-on installs three of them when the cluster is created.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn box for the virtualization add-on, which IBM manages. Inside it are three operators. OpenShift Virtualization runs the VMs. NMState sets up the network on the bare metal servers. Node Maintenance empties a server before work on it."
+        data-drawing='{"w":420,"h":300,"shapes":[
+          {"box": [10, 8, 400, 284], "title": "The virtualization add-on", "detail": "installed and updated by IBM", "heavy": true},
+          {"box": [26, 70, 368, 62], "title": "OpenShift Virtualization", "detail": "runs the VMs", "tone": "mark"},
+          {"box": [26, 140, 368, 62], "title": "NMState", "detail": "sets up the host network", "tone": "mark"},
+          {"box": [26, 210, 368, 62], "title": "Node Maintenance", "detail": "empties a worker before work on it", "tone": "mark"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p>OpenShift Virtualization is the part that runs the VMs. NMState sets up the network on the bare metal servers. Node Maintenance clears a server of running VMs before someone works on it.</p>
+      <p>The customer can't install these three from OperatorHub, the catalog of operators in the console. IBM blocks it, and a policy on the cluster refuses to create them unless they carry the add-on's label.</p>
+      <p class="hand tilt"><b>From vSphere:</b> OpenShift Virtualization is roughly the hypervisor, and Node Maintenance is roughly maintenance mode. It's a rough comparison of our own.</p>
+    </div>
+  </div>
+  <div style="padding-top:20px">
+  <figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start"><img src="../images/05/addon-ownership.drawio.svg" alt="Architecture diagram. One large box, the virtualization add-on, is managed by IBM, is always on and can&#x27;t be turned off. Inside it, a parent operator manages three operators: OpenShift Virtualization, NMState and Node Maintenance. They come from a copy of Red Hat&#x27;s operator catalog that IBM keeps for the cluster. A separate box below lists two products outside the add-on: OpenShift Data Foundation, which has its own add-on, and the Migration Toolkit for Virtualization, which the customer installs and owns." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> What the add-on contains, and what it leaves out, from tutorial chapter 05.</figcaption>
+</figure>
+  </div>
+  <div class="cols"><div>
+    <div class="q">
+      <p>A customer's platform engineer opens OperatorHub on a new ROVS cluster and tries to install OpenShift Virtualization. What happens?</p>
+      <div class="opts">
+        <button class="opt">It installs, and the customer owns its updates afterwards</button>
+        <button class="opt">It installs once IBM Support approves the request</button>
+        <button class="opt" data-ok>IBM blocks it, because the add-on already manages it</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>IBM blocks installing OpenShift Virtualization, NMState and Node Maintenance from OperatorHub on ROVS clusters. The add-on manages all three. Nothing is left for the customer to install.</p></details>
+    </div>
+  </div></div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · Always on</span>
+  <h2>The add-on is on from the start and has no settings</h2>
+  <p class="lead">Three facts about the add-on come up in customer questions: it's on from creation, it can't be turned off, and it has no settings.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn list of three facts about the add-on. It is turned on when the cluster is created. It can&#x27;t be turned off. It has no settings."
+        data-drawing='{"w":420,"h":250,"shapes":[
+          {"box": [10, 10, 400, 66], "title": "1 · Turned on at creation", "detail": "nothing for the customer to enable", "tone": "mark"},
+          {"box": [10, 92, 400, 66], "title": "2 · Can’t be turned off", "detail": "IBM doesn’t support disabling it", "tone": "mark"},
+          {"box": [10, 174, 400, 66], "title": "3 · No settings", "detail": "nothing for the customer to configure", "tone": "mark"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+    <div class="q">
+      <p>A customer wants to switch the virtualization add-on off on a cluster that will only run a monitoring tool. Can it?</p>
+      <div class="opts">
+        <button class="opt" data-ok>No, IBM doesn't support turning it off</button>
+        <button class="opt">Yes, from the cluster's add-ons page in the console</button>
+        <button class="opt">Yes, with a command, once IBM Support confirms</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>No. The console has no option to turn it off, and the command to do it returns an error. IBM's words are that disabling is "not supported on Virtualization Service clusters (Phase 1)", and IBM publishes nothing about a later phase. A customer who wants a cluster without the virtualization stack orders a standard OpenShift cluster instead.</p></details>
+    </div>
+      <p class="watch"><b>Watch for this.</b> The add-on has no settings at all. If a customer's checklist says "configure the add-on", there is nothing to configure.</p>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · Updates</span>
+  <h2>Patch updates arrive on their own, and version upgrades are the customer's to start</h2>
+  <p class="lead">The add-on updates in two different ways, and customers often assume only one.</p>
+<div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn two columns. A patch update, for example 4.21.1 to 4.21.2, is applied automatically after at least a week&#x27;s notice. A minor version upgrade, for example 4.20 to 4.21, is the customer&#x27;s decision: cluster first, then the add-on."
+        data-drawing='{"w":640,"h":250,"shapes":[
+          {"text": "Patch update (4.21.1 to 4.21.2)", "at": [14, 24], "hand": true, "tone": "muted", "size": 19},
+          {"box": [10, 34, 300, 206], "heavy": true},
+          {"text": "Applied automatically", "at": [24, 76], "hand": true},
+          {"text": "IBM warns at least a week ahead", "at": [24, 110], "hand": true},
+          {"text": "The customer can’t approve it", "at": [24, 144], "hand": true},
+          {"text": "or put it off for good", "at": [24, 178], "hand": true},
+          {"text": "Minor upgrade (4.20 to 4.21)", "at": [344, 24], "hand": true, "tone": "mark", "size": 19},
+          {"box": [330, 34, 300, 206], "heavy": true, "tone": "mark"},
+          {"text": "The customer’s decision", "at": [344, 76], "hand": true, "tone": "mark"},
+          {"text": "1 · Upgrade the cluster", "at": [344, 118], "hand": true, "tone": "mark"},
+          {"text": "2 · Then update the add-on", "at": [344, 152], "hand": true, "tone": "mark"},
+          {"text": "Add-on n fits clusters n and n+1", "at": [344, 204], "hand": true, "tone": "mark"}]}'></svg>
+    </div>
+    <div>
+    <div class="q">
+      <p>IBM is about to roll a patch update of the add-on out to production. What does the customer do?</p>
+      <div class="opts">
+        <button class="opt">Approves it in the console before the rollout date</button>
+        <button class="opt" data-ok>Nothing: it applies by itself after the notice</button>
+        <button class="opt">Pauses it until its next maintenance window</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Nothing. The add-on's operators update automatically, so the customer doesn't approve a patch and can't put it off for good. IBM tells the customer at least one week before it rolls a patch out to production.</p></details>
+    </div>
+    <div class="q">
+      <p>A customer upgrades its cluster from OpenShift 4.21 to 4.22. In what order do the cluster and the add-on go?</p>
+      <div class="opts">
+        <button class="opt">The add-on first, so it is ready when the cluster moves</button>
+        <button class="opt">Both together, from one button</button>
+        <button class="opt" data-ok>The cluster first, then the add-on</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The cluster first. An add-on at version n works with clusters at versions n and n+1, so a cluster that's one version ahead is still inside the supported range while the add-on catches up. IBM recommends bringing the add-on version up to match the cluster.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · The customer's operators</span>
+  <h2>Every other operator installs normally, and the customer owns it</h2>
+  <p class="lead">Only the three add-on operators are blocked. Anything else a customer installs from OperatorHub is theirs: they install it, update it, watch it and repair it.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn three groups. The virtualization add-on: three operators IBM installs and updates. OpenShift Data Foundation, the storage: its own IBM add-on, chosen when the cluster is ordered. The customer&#x27;s operators: Migration Toolkit for Virtualization, OADP backup, Veeam Kasten, and monitoring and logging operators."
+        data-drawing='{"w":420,"h":330,"shapes":[
+          {"box": [10, 8, 400, 78], "title": "The virtualization add-on", "detail": "3 operators, IBM installs and updates", "heavy": true},
+          {"box": [10, 96, 400, 78], "title": "Storage (ODF)", "detail": "its own add-on, chosen when you order", "heavy": true},
+          {"box": [10, 184, 400, 138], "heavy": true, "tone": "mark"},
+          {"text": "Everything else: the customer’s", "at": [24, 212], "hand": true, "tone": "mark"},
+          {"text": "Migration Toolkit, OADP backup,", "at": [24, 248], "hand": true, "tone": "mark"},
+          {"text": "Veeam Kasten, monitoring, logging", "at": [24, 282], "hand": true, "tone": "mark"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p>That includes the Migration Toolkit for Virtualization, which unit 6.2 covers. IBM doesn't install it, and its own subscription can upgrade it later, so the customer is responsible for it from the day it's installed.</p>
+      <p>OADP and Veeam Kasten, the backup tools in module 7, are the same. The storage, OpenShift Data Foundation, is neither group. It comes with its own IBM add-on, and the customer chooses it when ordering the cluster.</p>
+    <div class="q">
+      <p>After a cluster update, the Migration Toolkit for Virtualization on a customer's cluster shows an error. Whose job is it to fix?</p>
+      <div class="opts">
+        <button class="opt" data-ok>The customer's, because the customer installed it</button>
+        <button class="opt">IBM's, because the cluster runs on IBM Cloud</button>
+        <button class="opt">IBM's, because it came with the virtualization add-on</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The customer's. The Migration Toolkit isn't one of the add-on's three operators, so it didn't come with the add-on. The customer installed it from the normal catalog and owns its lifecycle.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 5 · Whose is it?</span>
+  <h2>A label on the operator says who installed it</h2>
+  <p class="lead">A customer's team that finds an unfamiliar operator can settle whose it is in a minute, without asking IBM.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn comparison of two subscriptions. The one the add-on created carries a label that names the add-on and its catalog is IBM&#x27;s mirror. The one a person installed has no label and comes from Red Hat&#x27;s own catalog."
+        data-drawing='{"w":420,"h":250,"shapes":[
+          {"box": [10, 10, 400, 100], "title": "Installed by the add-on", "detail": "label names the add-on, IBM’s catalog", "tone": "mark", "heavy": true},
+          {"box": [10, 130, 400, 100], "title": "Installed by a person", "detail": "no label, Red Hat’s own catalog", "heavy": true}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p>Every operator the add-on installs carries a label that names the add-on. An operator without that label was installed by a person, so it's the customer's. The customer's administrator can list the labels on the cluster.</p>
+    <div class="q">
+      <p>A customer finds an operator on its cluster and asks whether IBM looks after it. How does the customer's team find out?</p>
+      <div class="opts">
+        <button class="opt">By checking the operator's version number</button>
+        <button class="opt" data-ok>By looking for the label that names the add-on</button>
+        <button class="opt">By checking whether it appears in the installed list</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>By the label. An operator the add-on installed carries a label naming the add-on, and the operators it installed came from IBM's own catalog. One with no label is the customer's. The installed list shows both kinds, so it can't settle the question.</p></details>
+    </div>
+      <p class="watch"><b>Watch for this.</b> The disaster recovery operators are the customer's too. IBM's runbook for Regional DR, the two-region design in unit 7.3, lists OADP and others as optional operators, and says: "You are responsible for managing these operators, including but not limited to updating, monitoring, recovery, and re-installation."</p>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 6 · Check yourself</span>
+  <h2>Three questions</h2>
+  <div>
+    <div class="q" data-check>
+      <p>A customer's checklist says: configure the virtualization add-on, then install NMState from OperatorHub. What do you tell them?</p>
+      <div class="opts">
+        <button class="opt">Both steps are right, and they should be done in that order</button>
+        <button class="opt">Configure the add-on, but skip the install</button>
+        <button class="opt" data-ok>Neither: it has no settings and installs NMState itself</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Neither. The add-on has no settings, and it installs NMState itself. IBM blocks installing NMState from OperatorHub on ROVS.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>Which of these does IBM install and update for a ROVS customer?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Node Maintenance</button>
+        <button class="opt">The Migration Toolkit for Virtualization</button>
+        <button class="opt">The OADP backup operator</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Node Maintenance. It's one of the add-on's three operators. The Migration Toolkit and OADP install normally from OperatorHub, and the customer owns them.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>IBM's Regional DR runbook lists OADP as an optional operator. Who is responsible for updating, monitoring and reinstalling it?</p>
+      <div class="opts">
+        <button class="opt">IBM, because the runbook is IBM's</button>
+        <button class="opt">Red Hat, because it publishes the operator</button>
+        <button class="opt" data-ok>The customer, as the runbook states</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The customer. The runbook says "You are responsible for managing these operators, including but not limited to updating, monitoring, recovery, and re-installation."</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You can say who is responsible for each operator</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 6.</span></div>
+    <div><span class="label">Remember</span><p>IBM's add-on installs and updates three operators: OpenShift Virtualization, NMState and Node Maintenance. They can't be installed from OperatorHub or turned off. Patch updates apply by themselves after a week's notice, and a minor upgrade goes cluster first, then add-on. Every other operator, including the Migration Toolkit for Virtualization, OADP and Veeam Kasten, is the customer's. A label on the operator shows whether the add-on installed it.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> Which operators do you update for us, and which do we have to look after ourselves?</p><p><b>A short answer:</b> IBM's virtualization add-on installs and updates three operators: OpenShift Virtualization, NMState for the host network, and Node Maintenance. Patch updates apply on their own after at least a week's notice. A minor version upgrade is yours to start: the cluster first, then the add-on. Every other operator you install, such as the Migration Toolkit for Virtualization or a backup operator, is yours to update and repair. The storage, ODF, has its own IBM add-on that you choose when you order.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 05, <a href="../05-the-virtualization-addon/">Understand what the virtualization add-on does on ROVS</a>, covers the add-on, its updates and how to check what it owns.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

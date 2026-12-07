@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What you need before you order · ROVS seller course</title>
+<meta name="description" content="Seller course unit 2.1: what a customer must have in place before it orders a ROVS cluster, and which choices it can&#x27;t change afterwards.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m2-u1">
+<!-- course-unit sources="04-ordering-a-rovs-cluster.md 06-rovs-limits-and-when-not-to-use-it.md 00-introduction.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 2 · Deployment</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 1 of Module 2</span>
+      <h1>What you need before you order</h1>
+      <p class="lead">By the end of this unit you can list what a customer must have in place before it orders a ROVS cluster, and which of those choices it can't change afterwards.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>4 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <svg class="sketch" role="img" aria-label="Sketch: a checklist with three ticked boxes beside an arrow pointing at a cluster."
+        data-drawing='{"w":420,"h":220,"shapes":[
+          {"box":[10,30,160,40],"title":"permissions"},
+          {"box":[10,80,160,40],"title":"VPC and subnets"},
+          {"box":[10,130,160,40],"title":"flavor"},
+          {"line":[190,100,250,100],"arrow":true,"tone":"mark"},
+          {"box":[262,60,146,80],"heavy":true,"tone":"mark","title":"order"}]}'></svg>
+      <p class="hand tilt">In this unit you're a technical account manager helping a customer's cloud team get ready to order its first ROVS cluster. The cloud team will ask what to prepare, and which of those choices it can't take back.</p>
+    </div>
+  </div>
+  <p class="small">The facts in this unit come from tutorial chapter 04, the ordering chapter, and chapter 06, the limits chapter.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · Permissions and region</span>
+  <h2>Who can order, and where</h2>
+  <p class="lead">A customer needs two IBM Cloud permissions and one of five regions before anything else.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn row of five boxes, the only regions that take ROVS orders: Dallas us-south, Washington DC us-east, Toronto ca-tor, Montreal ca-mon and Frankfurt eu-de."
+        data-drawing='{"w":640,"h":120,"shapes":[
+          {"text":"ROVS orders are accepted in five regions","at":[10,22],"hand":true,"tone":"mark"},
+          {"box":[10,36,118,70],"title":"Dallas","detail":"us-south"},
+          {"box":[136,36,118,70],"title":"Washington DC","detail":"us-east"},
+          {"box":[262,36,118,70],"title":"Toronto","detail":"ca-tor"},
+          {"box":[388,36,118,70],"title":"Montreal","detail":"ca-mon"},
+          {"box":[514,36,118,70],"title":"Frankfurt","detail":"eu-de"}]}'></svg>
+      <p><b>The permissions.</b> The customer needs the Operator role on Kubernetes Service, and the Editor or Administrator role on VPC Infrastructure Services. It needs both, whether it orders in the console, with the CLI or with Terraform. For the console it needs only a browser.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>A customer's cloud team checks the bare metal flavors in London and sees ROVS flavors tagged <code>openshift-vs</code>. Can it order ROVS there?</p>
+      <div class="opts">
+        <button class="opt">Yes, the tag means the region takes ROVS orders</button>
+        <button class="opt" data-ok>No: London isn't one of the five regions, and the tag doesn't change that</button>
+        <button class="opt">Yes, but only with Terraform</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>No. A ROVS order in London was refused about a minute into the create. The VPC, keys and storage built before it had to be removed by hand, and a Terraform plan doesn't catch it. The five regions are the list IBM enforces, so check it and not the flavor tag.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · One zone or three</span>
+  <h2>The zone layout is a choice the customer makes once</h2>
+  <p class="lead">The customer chooses one zone or three when it orders, and that choice fixes how the storage is laid out for the life of the cluster.</p>
+  <div class="cols">
+    <div style="display:grid;gap:12px">
+      <p><b>One zone.</b> IBM recommends it for virtualization workloads. Live migration can go to any worker, networking with VNIs is simple, storage write latency is lowest, and the customer can add one worker at a time. If the zone fails, the cluster is down, and recovery needs a second cluster.</p>
+      <p><b>Three zones.</b> IBM recommends it on the ordering page for high availability. IBM gives both recommendations, and they answer different questions. If a zone fails, two of three storage copies remain. Live migration stays inside one zone, each VNI belongs to one zone, every storage write crosses zones, and the customer adds workers in multiples of three.</p>
+      <p class="watch"><b>Watch for this.</b> Three workers is the minimum. For a production cluster that uses ODF with three copies, IBM says to start with six. With three, the customer can survive a failure or a maintenance window, but not both at once, and the VMs then hang until a copy comes back.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>A customer wants to live migrate VMs to any worker, and to use VNIs. Which layout?</p>
+      <div class="opts">
+        <button class="opt" data-ok>One zone</button>
+        <button class="opt">Three zones</button>
+        <button class="opt">It makes no difference</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>One zone. In a single zone, live migration can go to any worker and VNI networking is simple. In three zones, live migration stays inside one zone and each VNI is tied to one zone.</p></details>
+    </div>
+    <div class="q">
+      <p>A customer wants to save money by starting a production cluster with three workers. What do you tell them?</p>
+      <div class="opts">
+        <button class="opt">Three is fine for production</button>
+        <button class="opt" data-ok>IBM says production clusters running three-copy ODF start with six workers; three suits development, testing and proofs of concept</button>
+        <button class="opt">Three is fine if it's in three zones</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>IBM's wording is that a 3-node cluster is only for development, testing or proofs of concept, where downtime and data loss are acceptable. With one worker in maintenance and one unexpected failure, ODF's default stops serving the affected data rather than risk it, and VMs with data there hang.</p></details>
+    </div>
+    </div>
+  </div>
+  <div style="padding-top:20px">
+<figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start" style="max-width:760px"><img src="../images/06/zones-and-limits.drawio.svg" alt="Architecture diagram of two availability zones in one region. Each zone has bare metal worker nodes and its own VNI, because a VNI belongs to one zone. A solid arrow shows a VM live-migrating between two workers in the same zone. A dashed arrow shows a move to the other zone, which needs the VM shut down first. The diagram also shows that the workers are bare metal, with no VSI workers." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> Why the zone choice matters: live migration stays inside one zone, and each VNI belongs to one zone. From tutorial chapter 06.</figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · What to prepare</span>
+  <h2>What the customer has ready in IBM Cloud</h2>
+  <p class="lead">The customer's cloud team prepares these before the order.</p>
+  <div class="cols">
+    <div style="display:grid;gap:12px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn checklist of what the customer has ready before ordering: the right IBM Cloud permissions, a VPC with a subnet in each zone, address ranges that avoid the reserved ones, a public gateway if the workers need to reach public endpoints, an Object Storage instance for the internal registry, an optional encryption key, and a worker flavor that is tagged for ROVS with capacity in the zone."
+        data-drawing='{"w":640,"h":240,"shapes":[
+          {"box":[10,8,300,46],"title":"Permissions","detail":"Kubernetes Service and VPC roles"},
+          {"box":[330,8,300,46],"title":"A VPC and a subnet per zone","tone":"mark"},
+          {"box":[10,64,300,46],"title":"Address ranges","detail":"clear of the reserved ones","tone":"mark"},
+          {"box":[330,64,300,46],"title":"A public gateway","detail":"if workers reach public sites"},
+          {"box":[10,120,300,46],"title":"An Object Storage instance","detail":"for the internal registry","tone":"mark"},
+          {"box":[330,120,300,46],"title":"An encryption key","detail":"optional"},
+          {"box":[10,176,300,46],"title":"A worker flavor","detail":"tagged for ROVS","tone":"mark"},
+          {"box":[330,176,300,46],"title":"Free capacity in the zone","detail":"not guaranteed"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p><b>VPC and subnets.</b> One subnet in each zone where there will be workers. IBM recommends 256 addresses per subnet, and a subnet's size can't be changed after it's created.</p>
+      <p><b>Address ranges.</b> Worker subnets must avoid four ranges the cluster reserves: <code>172.16.0.0/16</code>, <code>172.18.0.0/16</code>, <code>172.19.0.0/16</code> and <code>172.20.0.0/16</code>. The pod and service networks are set at order time and can't be changed afterwards.</p>
+      <p><b>Registry storage.</b> The customer gives the order an IBM Cloud Object Storage instance for the cluster's internal registry, and the cluster creates the bucket.</p>
+      <p class="watch"><b>Watch for this.</b> A flavor that's listed isn't free capacity. In one order the flavor was listed for the zone, the order was accepted, and all three workers failed with <code>Insufficient capacity within the selected zone</code>. Nothing shows capacity in advance.</p>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer plans to connect its new cluster to its own data center over Direct Link or a VPN. What does it check before ordering?</p>
+      <div class="opts">
+        <button class="opt">Nothing, the networks can be changed later</button>
+        <button class="opt" data-ok>That the cluster's pod and service networks don't collide with its own address plan, because neither can be changed after creation</button>
+        <button class="opt">Only the public gateway</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The pod and service networks. Both are set at order time and can't be changed. Overlapping an on-premises range the customer later needs to reach means a rebuild.</p></details>
+    </div>
+    <div class="q">
+      <p>The flavor name is <code>bx2d.metal.96x384</code>. A customer asks how many cores it has. Is it 96?</p>
+      <div class="opts">
+        <button class="opt">Yes, 96 cores</button>
+        <button class="opt" data-ok>No: it has 48 physical cores and 96 vCPUs; the 96 in the name counts hardware threads</button>
+        <button class="opt">No: it has 384 cores</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>48 physical cores and 96 vCPUs. The number in the name counts threads.  A flavor family ending in <code>d</code> includes the local NVMe disks that ODF needs.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · Check yourself</span>
+  <h2>Three questions</h2>
+  <div>
+    <div class="q" data-check>
+      <p>IBM says a ROVS cluster takes 30 to 45 minutes to build. What do you tell a customer planning a maintenance window?</p>
+      <div class="opts">
+        <button class="opt">Plan for 45 minutes</button>
+        <button class="opt" data-ok>Plan for much longer: one three-worker build was still provisioning workers two hours after the create returned</button>
+        <button class="opt">Plan for 45 minutes, and treat anything longer as a failure</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Plan for more. That build reached normal some time between two and seven hours. The master was ready within the first hour, and bare metal worker provisioning was the long part. Nothing failed and no error appeared.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>Which of these can't be changed after the cluster is ordered?</p>
+      <div class="opts">
+        <button class="opt">The number of workers</button>
+        <button class="opt" data-ok>The pod and service networks</button>
+        <button class="opt">The rules inside a security group</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The pod and service networks. The customer can change the number of workers, the number of worker pools, the zones it adds, the cluster version and the rules inside its security groups.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>Which flavors can back ODF on ROVS?</p>
+      <div class="opts">
+        <button class="opt">Any bare metal flavor tagged for ROVS</button>
+        <button class="opt" data-ok>Flavors whose family ends in d, which include local NVMe disks</button>
+        <button class="opt">Only VSI flavors</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Flavors ending in d. A flavor without the d may still carry the ROVS tag, but it has no additional storage and can't back ODF. ROVS has no VSI workers at all.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You know what to have ready</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 4.</span></div>
+    <div><span class="label">Remember</span><p>Two permissions, one of five regions, a VPC with a subnet in each zone, address ranges that avoid the reserved ones, an Object Storage instance and a flavor with capacity. The storage layout that the zone choice sets, the pod and service networks and the subnet size can't be changed afterwards.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> What do we need to have ready before we order a ROVS cluster?</p><p><b>A short answer:</b> You need the Operator role on Kubernetes Service and the Editor or Administrator role on VPC Infrastructure Services, and one of the five regions: Dallas, Washington DC, Toronto, Montreal or Frankfurt. In your VPC you need a subnet in each zone you'll use, address ranges that avoid the four reserved ones, and an Object Storage instance for the internal registry. You also choose a bare metal flavor tagged for ROVS. Decide the zone layout, the pod and service networks and the subnet size carefully. The zone choice sets the storage layout, and the pod and service networks and the subnet size can't be changed after the order. Plan for the build to take longer than IBM's 30 to 45 minutes.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 04, <a href="../04-ordering-a-rovs-cluster/">Order a ROVS cluster from the console, CLI or Terraform</a>, covers every step. Chapter 06, <a href="../06-rovs-limits-and-when-not-to-use-it/">Check the limits of ROVS and when not to use it</a>, covers the limits.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to check a new cluster is healthy · ROVS seller course</title>
+<meta name="description" content="Seller course unit 2.3: what a healthy new ROVS cluster looks like in the console, and what is missing on purpose rather than broken.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m2-u3">
+<!-- course-unit sources="02-exploring-your-cluster.md 02a-check-storage-templates-and-health-of-a-rovs-cluster.md 04-ordering-a-rovs-cluster.md 05-the-virtualization-addon.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 2 · Deployment</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 3 of Module 2</span>
+      <h1>How to check a new cluster is healthy</h1>
+      <p class="lead">By the end of this unit you can say what a healthy new ROVS cluster looks like in the console, and tell what's missing on purpose from what's broken.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>4 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <svg class="sketch" role="img" aria-label="Sketch: a console window with three ticks beside a cluster."
+        data-drawing='{"w":420,"h":220,"shapes":[
+          {"box":[10,30,200,150],"heavy":true,"title":"console"},
+          {"box":[26,66,168,28],"title":"workers Ready"},
+          {"box":[26,102,168,28],"title":"master Ready"},
+          {"box":[26,138,168,28],"title":"add-ons healthy"},
+          {"line":[226,105,290,105],"arrow":true,"tone":"mark"},
+          {"box":[300,70,108,70],"heavy":true,"tone":"mark","title":"cluster"}]}'></svg>
+      <p class="hand tilt">In this unit you're a customer success manager on a call. A customer's cluster has just finished building, and its admin shares their screen and asks whether it looks right.</p>
+    </div>
+  </div>
+  <p class="small">Every screenshot in this unit comes from a real cluster. Some names are shortened.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · Click through the console</span>
+  <h2>Three screens to know</h2>
+  <p class="lead">These are real screens. Click where you'd click on a live console. After two misses, the page marks the right place.</p>
+  <div class="tour">
+    <figure class="tstep" data-hot="3.6,36.6,34.3,14.2" data-width="640px">
+      <div class="shot"><img src="../images/02/perspective-switcher.jpg" alt="The console&#x27;s perspective switcher open in the top-left corner, showing exactly two options: Core platform and Virtualization." width="700" height="268"></div>
+      <figcaption>
+        <h3>Older material tells a customer's admin to switch to the Administrator perspective. Which entry holds the VM views?</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. Virtualization. On OpenShift 4.21 there's no Administrator perspective. The switcher offers exactly two entries, Core platform and Virtualization. A cluster administrator can also reach the VM pages from the Core platform menu.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="20.3,71.3,11.6,6.9">
+      <div class="shot"><img src="../images/02/cluster-overview.jpg" alt="The OpenShift console Overview page. The Details card gives the Cluster API address, the Cluster ID, Infrastructure provider IBMCloud, OpenShift version 4.21.35 and Update channel Not available. The Status card shows Cluster, Dynamic Plugins, Operators, Storage and OpenShift Virtualization green. The left menu runs from Home to Administration and includes Virtualization and Migration for Virtualization." width="1563" height="722"></div>
+      <figcaption>
+        <h3>On a self-managed cluster this field names the update stream the customer chose. Which field reads differently on ROVS?</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. Update channel reads Not available, because IBM looks after the upgrade path. The customer doesn't pick a channel.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="82.1,36.6,10.4,6.5">
+      <div class="shot"><img src="../images/02/nodes-list.jpg" alt="The console&#x27;s Nodes list. Three nodes, all Ready, all with the role worker and the instance type mx3d.metal.64x512. No control-plane node appears. Memory reads 503.6 GiB per node and CPU 64 cores per node." width="1264" height="465"></div>
+      <figcaption>
+        <h3>Which column tells you the server flavor?</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. Instance type. It reads <code>mx3d.metal.64x512</code>, which is a bare metal flavor. All three nodes have the role worker, and there's no control-plane node.</p></details>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · What healthy looks like</span>
+  <h2>What a healthy new cluster shows</h2>
+  <p class="lead">The cluster has just finished building and a customer's admin shares their screen. This is what you expect to see.</p>
+  <div class="cols">
+    <div style="display:grid;gap:12px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn checklist of what a healthy new ROVS cluster shows. In the IBM Cloud console the cluster state is Normal and the master status is healthy: Ready in the cluster details and Normal on the overview card. In the OpenShift console all the worker nodes are Ready and the version is 4.21 or later, the Virtualization pages open without asking to install anything, and, if the customer chose ODF, Data Foundation reports Healthy."
+        data-drawing='{"w":640,"h":280,"shapes":[
+          {"text":"IBM Cloud console","at":[14,24],"hand":true,"tone":"muted","size":19},
+          {"box":[10,34,300,170],"heavy":true},
+          {"box":[24,48,272,40],"title":"Cluster state: Normal"},
+          {"box":[24,98,272,44],"title":"Master status: Ready / Normal"},
+          {"box":[24,152,272,40],"title":"Add-ons: healthy"},
+          {"text":"OpenShift console","at":[344,24],"hand":true,"tone":"mark","size":19},
+          {"box":[330,34,300,236],"heavy":true,"tone":"mark"},
+          {"box":[344,48,272,40],"title":"Workers: all Ready","tone":"mark"},
+          {"box":[344,98,272,40],"title":"Version: 4.21 or later","tone":"mark"},
+          {"box":[344,148,272,52],"title":"Virtualization pages open","detail":"no prompt to install anything","tone":"mark"},
+          {"box":[344,208,272,52],"title":"ODF: Healthy","detail":"if the customer chose ODF","tone":"mark"}]}'></svg>
+      <p>The IBM Cloud console lists a ROVS cluster under Infrastructure, OpenShift virtualization. It doesn't appear under OpenShift, Clusters. The cluster's overview page shows four status cards: worker nodes, add-ons, master and ingress.</p>
+    </div>
+    <div style="display:grid;gap:14px">
+      <figure style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start"><img src="../images/04/cluster-overview-offering.jpg" alt="The cluster overview page of a healthy ROVS cluster. Four status cards read Worker node status 3 of 3 Healthy, Add-on status 4 of 4 Healthy, Master status Normal and Ingress status Healthy. Cluster details give the version, VPC Gen2 infrastructure, the master location Frankfurt, the worker zone, the network plugin OVN and the Offering Red Hat OpenShift Virtualization Service." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small">The overview page of a healthy cluster: all four status cards are healthy.</figcaption>
+</figure>
+    <div class="q">
+      <p>A customer's admin looks for the cluster under OpenShift, Clusters in the IBM Cloud console and finds none. What do you tell them?</p>
+      <div class="opts">
+        <button class="opt">The cluster wasn't created</button>
+        <button class="opt" data-ok>A ROVS cluster is listed under Infrastructure, OpenShift virtualization</button>
+        <button class="opt">It shows only after the first VM is running</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Infrastructure, OpenShift virtualization. On one account the OpenShift, Clusters page showed no clusters at all while the CLI listed them, and Infrastructure, OpenShift virtualization is the only place a ROVS cluster appears in the console.</p></details>
+    </div>
+    </div>
+  </div>
+  <div style="padding-top:20px">
+  <figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start" style="max-width:760px"><img src="../images/02/cluster-readiness.drawio.svg" alt="Architecture diagram of what a readiness check covers. The customer&#x27;s workstation, running oc and the console, reaches the OpenShift control plane, which runs in IBM&#x27;s account. The cluster has bare metal worker nodes and three operators installed by the add-on: kubevirt-hyperconverged-operator, which manages OpenShift Virtualization, kubernetes-nmstate-operator, which manages host network configuration, and node-maintenance-operator, which drains and evacuates a node before maintenance." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> What a health check covers, from tutorial chapter 02. The control plane is in IBM's account, so it isn't a node the customer can list.</figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · Missing on purpose, or broken?</span>
+  <h2>Four things that look wrong</h2>
+  <p class="lead">A customer's admin will point at each of these. Decide whether it's a fault, then read why.</p>
+  <div class="pair">
+    <figure style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start"><img src="../images/02/virtualization-overview-no-metrics.jpg" alt="The Virtualization Overview tab with Project set to All Projects. Four cards read 0 VirtualMachines, 0 vCPU usage, 0 Memory and 0 Storage, and each card says No data available underneath." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small">The Virtualization Overview tab, with one VM running.</figcaption>
+</figure>
+    <figure style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start"><img src="../images/02/virtualmachines-list.jpg" alt="The console&#x27;s VirtualMachines list. The Summary reads Virtual Machines (1) with 1 Running, and the table lists one VM in one namespace, Running, condition LiveMigratable=True." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small">The VirtualMachines list, at the same time.</figcaption>
+</figure>
+  </div>
+  <div class="pair">
+    <div class="q">
+      <p>The Overview says 0 VirtualMachines, and the list says 1 Running. Which one is right?</p>
+      <div class="opts">
+        <button class="opt">The Overview: the VM isn't really running</button>
+        <button class="opt" data-ok>The list: it reads the cluster directly, and the Overview cards read metrics that returned nothing</button>
+        <button class="opt">Neither: the cluster is broken</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Trust the list. A command-line check agreed with it. Nothing was collecting the VM metrics that the Overview cards show, because no ServiceMonitor selected the service that publishes them, so the cards read No data. When the customer wants to know what's running, it uses the VirtualMachines list.</p></details>
+    </div>
+    <div class="q">
+      <p>A customer lists the nodes and sees three workers and no control-plane node. It also can't find an authentication operator. Is that a fault?</p>
+      <div class="opts">
+        <button class="opt">Yes, something failed to install</button>
+        <button class="opt" data-ok>No: IBM runs those parts in its own account, so they aren't objects the customer can see</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>No. The control plane and the OAuth server run in IBM's account. Three other platform components (machine-api, machine-config and etcd) are absent for the same reason. The customer checks the control plane with Master status in the IBM Cloud console.</p></details>
+    </div>
+  </div>
+  <div class="pair">
+    <div class="q">
+      <p>A cluster ordered with the CLI shows Normal everywhere, but the customer can't create a VM disk. What do you check?</p>
+      <div class="opts">
+        <button class="opt">The version number</button>
+        <button class="opt" data-ok>Whether a storage option was added, because the CLI can build a healthy-looking cluster that has no storage</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Storage. In one run the cluster looked healthy and had no storage classes, and enabling the ODF or File Storage for VPC add-on afterwards fixed it. A customer that chose ODF can also check Data Foundation for a Resiliency of Healthy.</p></details>
+    </div>
+    <div class="q">
+      <p>The add-ons report healthy, but a customer's ODF has less storage than it paid for. What's a known cause?</p>
+      <div class="opts">
+        <button class="opt">Nothing: ODF always uses half the disks</button>
+        <button class="opt" data-ok>Some NVMe drives didn't mount after provisioning, which IBM documents as a known issue, and nothing fails loudly</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>IBM documents a known issue where some NVMe drives on bare metal workers don't mount after provisioning. Nothing fails loudly: ODF comes up with less capacity than the customer paid for. The customer counts the disks on each worker against the flavor's Additional Storage line.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · Check yourself</span>
+  <h2>Three questions</h2>
+  <div>
+    <div class="q" data-check>
+      <p><span class="kicker">Review question from Unit 1.1.</span> Where does a customer check whether the control plane is healthy?</p>
+      <div class="opts">
+        <button class="opt">The ROLES column of the node list</button>
+        <button class="opt" data-ok>Master status, from the IBM Cloud side</button>
+        <button class="opt">The etcd cluster operator</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>From the IBM Cloud side. The node list doesn't report master health. It shows as Master status in the IBM Cloud console.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>The cluster overview shows Update channel: Not available. Is that a fault?</p>
+      <div class="opts">
+        <button class="opt">Yes, the cluster can't be updated</button>
+        <button class="opt" data-ok>No: IBM owns the upgrade path, so the customer doesn't pick a channel</button>
+        <button class="opt">Yes, the add-on is missing</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>No. On a self-managed cluster the update channel names the update stream the customer chose. On ROVS IBM looks after the upgrade path.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>The Virtualization Overview says 0 VirtualMachines, and the VirtualMachines list shows one running. What do you tell the customer?</p>
+      <div class="opts">
+        <button class="opt">The VM stopped, so trust the Overview</button>
+        <button class="opt" data-ok>Trust the list: the Overview cards read metrics that returned no data</button>
+        <button class="opt">Raise a support case straight away</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Trust the list. The Overview cards read metrics, and nothing was collecting them. The list reads the cluster directly.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You can read a new cluster's health</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 4.</span></div>
+    <div><span class="label">Remember</span><p>Missing doesn't mean broken. There are no masters in the node list and no authentication operator, and that's by design. Trust the VirtualMachines list over the Overview. A cluster ordered with the CLI can look healthy and have no storage.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> How do we know our new cluster is healthy?</p><p><b>A short answer:</b> In the IBM Cloud console the cluster state is Normal and the master status is healthy: Ready in the cluster details and Normal on the overview card. The add-ons report healthy. In the OpenShift console every worker is Ready, the version is 4.21 or later, and the Virtualization pages open without asking you to install anything. If you chose ODF, Data Foundation reports Healthy. Don't worry that the node list shows no control-plane node: IBM runs it in its own account. And if you ordered with the CLI or Terraform, check that storage is there, because a cluster can look healthy and have none.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 02, <a href="../02-exploring-your-cluster/">Check the nodes and operators of a ROVS cluster</a>, and <a href="../02a-check-storage-templates-and-health-of-a-rovs-cluster/">Check storage, templates and health of a ROVS cluster</a> run every check this unit shows.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

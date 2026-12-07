@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What ROVS is, and who is responsible for what · ROVS seller course</title>
+<meta name="description" content="Seller course unit 1.1: what ROVS is, which parts IBM is responsible for and which are the customer&#x27;s. No cluster needed.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m1-u1">
+<!-- course-unit sources="00-introduction.md 02-exploring-your-cluster.md 04-ordering-a-rovs-cluster.md 05-the-virtualization-addon.md 06-rovs-limits-and-when-not-to-use-it.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 1 · Positioning</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 1 of Module 1</span>
+      <h1>What ROVS is, and who is responsible for what</h1>
+      <p class="lead">By the end of this unit you can say what ROVS is, which parts IBM is responsible for and which belong to the customer, and name the three operators a customer can't install.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>4 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <svg class="sketch" role="img" aria-label="Sketch: a box for IBM with the control plane and the add-on inside, and a box for the customer with VMs inside."
+        data-drawing='{"w":420,"h":220,"shapes":[
+          {"text":"IBM is responsible for","at":[12,32],"hand":true,"tone":"muted"},
+          {"box":[10,40,180,140],"heavy":true},
+          {"box":[24,56,152,40],"title":"control plane"},
+          {"box":[24,110,152,40],"title":"the add-on"},
+          {"text":"the customer","at":[246,32],"hand":true,"tone":"mark"},
+          {"box":[234,40,176,140],"heavy":true,"tone":"mark"},
+          {"grid":[250,60,3,3,34,24,46,34],"tone":"mark"}]}'></svg>
+      <p class="hand tilt">In this unit you're a seller getting ready for a call with a customer's IT manager. The customer runs VMware today and wants to know what ROVS is and what it would still have to look after itself. The screens in this unit are real.</p>
+    </div>
+  </div>
+  <p class="small">Every screenshot in this unit comes from a real cluster. The comparisons to VMware are rough matches of our own.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · The stack</span>
+  <h2>Six layers, bottom to top</h2>
+  <p class="lead">ROVS is Red Hat OpenShift Virtualization Service on IBM Cloud. It's built on ROKS, which is IBM Cloud's managed OpenShift, and it comes pre-configured for VMs.</p>
+  <div class="cols">
+    <div>
+      <svg class="sketch" role="img" aria-label="Hand-drawn diagram of six stacked layers. From the bottom: 1 IBM Cloud VPC, 2 bare metal worker nodes, 3 OVN-Kubernetes networking, 4 storage, 5 OpenShift Virtualization, 6 the customer&#x27;s VMs. A bracket beside layers 2 to 5 says IBM provisions or installs these when the cluster is ordered."
+        data-drawing='{"w":600,"h":360,"shapes":[
+          {"box":[10,8,400,52],"title":"6 · The customer’s VMs","detail":"VirtualMachine and VirtualMachineInstance","tone":"mark","heavy":true},
+          {"box":[10,66,400,52],"title":"5 · OpenShift Virtualization","detail":"virt-controller, virt-handler, virt-launcher"},
+          {"box":[10,124,400,52],"title":"4 · Storage","detail":"ODF on local NVMe, or File Storage for VPC"},
+          {"box":[10,182,400,52],"title":"3 · OVN-Kubernetes networking","detail":"Geneve overlay, CUDNs, localnet, NMState"},
+          {"box":[10,240,400,52],"title":"2 · Bare metal worker nodes","detail":"RHCOS, managed by IBM, attached to the VPC"},
+          {"box":[10,298,400,52],"title":"1 · IBM Cloud VPC","detail":"Subnets, security groups, gateways, VNIs"},
+          {"line":[428,70,428,288],"tone":"mark"},
+          {"text":"IBM provisions or","at":[442,150],"hand":true,"tone":"mark"},
+          {"text":"installs these when","at":[442,174],"hand":true,"tone":"mark"},
+          {"text":"the cluster is ordered","at":[442,198],"hand":true,"tone":"mark"},
+          {"text":"the customer’s VPC","at":[442,332],"hand":true,"tone":"muted"},
+          {"text":"the customer’s VMs","at":[442,38],"hand":true,"tone":"muted"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:14px">
+      <p>The key word is <b>pre-configured</b>. When IBM creates the cluster, it installs and wires up the virtualization stack, the host network configuration and the storage backend. The customer doesn't install the virtualization operators. The add-on installs three, and installing those three from OperatorHub is blocked.</p>
+      <p class="hand tilt"><b>From vSphere:</b> with ODF, Ceph on the workers' local NVMe does the job that VMFS datastores and vSAN did. The Geneve overlay between nodes is roughly what NSX does between transport nodes. These are rough comparisons of our own, and IBM doesn't describe it this way.</p>
+      <p class="watch"><b>Watch for this.</b> This isn't the same as installing OpenShift Virtualization yourself on a standard ROKS cluster. That's a different product experience, with different licensing and more to set up by hand. Unit 1.3 compares the two.</p>
+    </div>
+  </div>
+  <div style="padding-top:20px">
+  <figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start" style="max-width:760px"><img src="../images/00/rovs-layers.drawio.svg" alt="Architecture diagram of the ROVS stack as six nested layers, numbered from the bottom. Layer 1 is the IBM Cloud VPC, with subnets, security groups, the public gateway, floating IPs, load balancers and VNIs. Layer 2 is the bare metal worker nodes, which run RHCOS and are managed by IBM inside the VPC. Layer 3 is OVN-Kubernetes networking: the Geneve overlay, CUDNs, localnet and NMState. Layer 4 is storage, either ODF (Ceph on local NVMe) or File Storage for VPC. Layer 5 is the OpenShift Virtualization layer: virt-controller, virt-handler and virt-launcher. Layer 6 is the VMs, the VirtualMachine and VirtualMachineInstance resources." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> The same six layers, drawn as IBM's architecture diagram from tutorial chapter 00.</figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · Who is responsible</span>
+  <h2>Who is responsible for each part</h2>
+  <p class="lead">A customer's IT manager asks about this first, so know the split. The add-on is the part of ROVS that IBM installs and owns. It installs exactly three operators.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn diagram in two columns. IBM is responsible for the control plane, which runs in IBM&#x27;s account, the add-on with its three operators, and the bare metal workers, which are in IBM&#x27;s account and attached to the customer&#x27;s VPC. The customer is responsible for the VMs and the licences inside them, any operator it adds such as the Migration Toolkit for Virtualization, OADP or Veeam Kasten, and the timing of worker updates."
+        data-drawing='{"w":640,"h":300,"shapes":[
+          {"text":"IBM is responsible for","at":[14,26],"hand":true,"tone":"muted"},
+          {"box":[10,36,300,250],"heavy":true},
+          {"box":[24,52,272,66],"title":"The control plane","detail":"masters, in IBM’s account"},
+          {"box":[24,128,272,66],"title":"The add-on","detail":"three operators, always on"},
+          {"box":[24,204,272,66],"title":"The bare metal workers","detail":"attached to the customer’s VPC"},
+          {"text":"the customer is responsible for","at":[344,26],"hand":true,"tone":"mark"},
+          {"box":[330,36,300,250],"heavy":true,"tone":"mark"},
+          {"box":[344,52,272,66],"title":"The VMs","detail":"and the licences inside them","tone":"mark"},
+          {"box":[344,128,272,66],"title":"Operators it adds","detail":"MTV, OADP, Veeam Kasten","tone":"mark"},
+          {"box":[344,204,272,66],"title":"When workers update","detail":"customer sets the timing","tone":"mark"}]}'></svg>
+      <p class="hand tilt"><b>From vSphere:</b> the add-on is roughly a set of VIBs that VMware installs on every host and reserves the right to patch.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>The customer's IT manager asks who installs and updates the Migration Toolkit for Virtualization (MTV), the operator that moves VMs off vSphere. Who is responsible?</p>
+      <div class="opts">
+        <button class="opt">IBM, as part of the add-on</button>
+        <button class="opt" data-ok>The customer, because MTV isn't part of ROVS</button>
+        <button class="opt">IBM, but only after the customer opens a support case</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The customer. MTV isn't installed with ROVS. It comes from the stock Red Hat catalog, and the cluster gives it no owner label, because a person installed it. The customer updates it and removes it. OADP and Veeam Kasten install normally too, and the customer is responsible for licensing, installing and running them.</p></details>
+    </div>
+    <div class="q">
+      <p>A customer plans to move its Windows VMs. Does the ROVS licence, called OpenShift Virtualization Engine (OVE), cover the Windows licences inside them?</p>
+      <div class="opts">
+        <button class="opt">Yes, OVE covers guest operating systems</button>
+        <button class="opt" data-ok>No, the customer provides and manages the licences for everything inside its VMs, including Windows</button>
+        <button class="opt">Only for RHEL guests</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>No. Nothing in the ROVS licence covers guest operating systems. The OVE licence doesn't include RHEL guest subscriptions either, so every RHEL guest on a ROVS cluster needs its own subscription.</p></details>
+    </div>
+    </div>
+  </div>
+  <div style="padding-top:20px">
+  <figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start" style="max-width:760px"><img src="../images/05/addon-ownership.drawio.svg" alt="Architecture diagram of the virtualization add-on. One large box is the add-on, which is IBM-managed, always on, cannot be disabled and has no options. Inside it, a parent operator in the namespace ibm-openshift-virt-operator reconciles three child operators: OpenShift Virtualization (HyperConverged) in openshift-cnv, NMState in openshift-nmstate and Node Maintenance in openshift-operators. The three child operators are installed from a mirrored catalog, custom-redhat-operators-openshiftvirt, in openshift-marketplace. A separate box underneath lists two things that are not part of the add-on: OpenShift Data Foundation, which has its own add-on, and the Migration Toolkit for Virtualization, which the customer installs and owns." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> IBM's add-on and what sits outside it, from tutorial chapter 05.</figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · Click through the console</span>
+  <h2>Two things the console tells you</h2>
+  <p class="lead">These are real screens. Click where you'd click on a live console. After two misses, the page marks the right place.</p>
+  <div class="tour">
+    <figure class="tstep" data-hot="78.6,88.5,16.1,6.9">
+      <div class="shot"><img src="../images/04/cluster-overview-offering.jpg" alt="The cluster overview page. Four status cards read Worker node status 3 of 3 Healthy, Add-on status 4 of 4 Healthy, Master status Normal and Ingress status Healthy. Cluster details give the version, VPC Gen2 infrastructure, the master location Frankfurt, the worker zone, the network plugin OVN and the Offering Red Hat OpenShift Virtualization Service." width="1563" height="582"></div>
+      <figcaption>
+        <h3>Which line shows that this is a ROVS cluster rather than an ordinary OpenShift cluster?</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. The Offering line says Red Hat OpenShift Virtualization Service. A standard OpenShift cluster doesn't have that line.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="88,56.9,8.3,4.8">
+      <div class="shot"><img src="../images/05/addons-installed.jpg" alt="The cluster&#x27;s Add-ons panel. Four add-ons are Installed and all Normal: OpenShift Data Foundation, File Storage for VPC marked Beta, IBM Storage Operator and OpenShift Virtualization operator. The first three each show a three-dot options menu beside their Docs link. The OpenShift Virtualization row shows only Docs." width="1568" height="580"></div>
+      <figcaption>
+        <h3>Three add-ons have an options menu. Click the place where the fourth would have one.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. The OpenShift Virtualization row only has a Docs link. The add-on can't be disabled and has no options, so there's no menu. The three storage add-ons have a menu.</p></details>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · Check yourself</span>
+  <h2>Three questions</h2>
+  <div>
+    <div class="q" data-check>
+      <p>Which of these can a customer install from OperatorHub on a ROVS cluster?</p>
+      <div class="opts">
+        <button class="opt">NMState</button>
+        <button class="opt">Node Maintenance</button>
+        <button class="opt" data-ok>The Migration Toolkit for Virtualization</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>MTV. Only OpenShift Virtualization, NMState and Node Maintenance are blocked. Every other operator installs normally, and looking after it is the customer's job.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer's admin wants to switch the virtualization add-on off to save resources. What do you tell them?</p>
+      <div class="opts">
+        <button class="opt">It works from the CLI but not from the console</button>
+        <button class="opt" data-ok>It isn't supported: the console has no option and the CLI returns an error</button>
+        <button class="opt">It switches off after the next restart</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>It isn't supported. The add-on is a core part of a ROVS cluster and can't be removed. If the customer needs a cluster without the virtualization stack, it orders a standard OpenShift cluster instead.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer lists the nodes in its new cluster and sees three workers and no masters. What does that mean?</p>
+      <div class="opts">
+        <button class="opt">The cluster is broken</button>
+        <button class="opt" data-ok>IBM is responsible for the control plane and it runs outside the cluster; the customer checks it with Master status in the IBM Cloud console</button>
+        <button class="opt">The add-on hides the masters</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>IBM runs the control plane in its own account, so it isn't a node the customer can list. This is the ordinary ROKS split: IBM runs the masters and the customer gets the workers.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You know who is responsible for what</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 4.</span></div>
+    <div><span class="label">Remember</span><p>IBM is responsible for the control plane, the bare metal workers and the add-on's three operators. The VMs, the licences inside them and any operator the customer adds are the customer's. The customer checks the masters from the IBM Cloud side.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> If IBM runs ROVS, what are we still responsible for?</p><p><b>A short answer:</b> IBM runs the control plane and the virtualization add-on, which installs and updates three operators: OpenShift Virtualization, NMState and Node Maintenance. You are responsible for your VMs and the licences inside them, including Windows. You are also responsible for any other operator you add, such as the Migration Toolkit for Virtualization to move VMs off vSphere, or a backup tool such as OADP or Veeam Kasten (backup operators that install on ROVS like any other). You choose when the workers update. IBM publishes the updates.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 00, <a href="../00-introduction/">Understand ROKS and OpenShift Virtualization Service</a>, covers the stack. Chapter 05, <a href="../05-the-virtualization-addon/">Understand what the virtualization add-on does on ROVS</a>, covers the add-on.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

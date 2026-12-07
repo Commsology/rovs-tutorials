@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Node maintenance and updates · ROVS seller course</title>
+<meta name="description" content="Seller course unit 3.3: who updates what on ROVS, how a worker is reloaded safely, and what a drain does to each kind of VM.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m3-u3">
+<!-- course-unit sources="46-updates-and-maintenance.md 41-live-migration.md 50-vm-high-availability.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 3 · Compute</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 3 of Module 3</span>
+      <h1>Node maintenance and updates</h1>
+      <p class="lead">By the end of this unit you can say who updates which part of a ROVS cluster, describe how a worker is reloaded safely, and say what happens to VMs when a worker is drained or fails.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>6 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <svg class="sketch" role="img" aria-label="Sketch: a row of four steps for one worker: move its VMs off, reload it, wait for storage to be healthy, then the next worker."
+        data-drawing='{"w":420,"h":200,"shapes":[{"box":[10,20,90,60],"title":"drain"},
+          {"line":[104,50,128,50],"arrow":true,"tone":"mark"},
+          {"box":[130,20,90,60],"title":"reload"},
+          {"line":[224,50,248,50],"arrow":true,"tone":"mark"},
+          {"box":[250,20,150,60],"title":"storage healthy"},
+          {"line":[325,84,325,120],"arrow":true,"tone":"mark"},
+          {"box":[250,124,150,56],"heavy":true,"tone":"mark","title":"next worker"}]}'></svg>
+      <p class="hand tilt">In this unit you're a technical account manager. A customer is planning its first maintenance window, and its admins want to know what IBM does, what they do, and what happens to their VMs.</p>
+    </div>
+  </div>
+  <p class="small">ROVS is Red Hat OpenShift Virtualization Service on IBM Cloud, and a worker is one bare metal server in the cluster. The facts in this unit come from tutorial chapter 46, the updates chapter, chapter 41 for live migration and chapter 50 for failed workers. The times and counts are from lab runs.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · Who updates what</span>
+  <h2>IBM updates some parts, and the customer updates the rest</h2>
+  <p class="lead">ROVS runs on IBM's managed OpenShift service, so IBM looks after more of the updates than on a cluster the customer runs itself.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn list of five parts of a ROVS cluster and who updates each. IBM updates the control plane automatically. IBM applies patch updates to the virtualization add-on automatically, with at least a week&#x27;s notice. IBM publishes fix packs for the workers, and the customer chooses when each worker is reloaded. The customer updates ODF, the storage. The customer patches the guest operating systems inside the VMs."
+        data-drawing='{"w":640,"h":200,"shapes":[{"box":[10,10,300,50],"tone":"mark","title":"Control plane","detail":"IBM, automatically"},
+          {"box":[330,10,300,50],"tone":"mark","title":"Virtualization add-on patches","detail":"IBM, a week’s notice"},
+          {"box":[10,72,300,50],"title":"Worker fix packs","detail":"IBM publishes, you schedule"},
+          {"box":[330,72,300,50],"title":"ODF storage","detail":"you update it"},
+          {"box":[10,134,300,50],"title":"Guest operating systems","detail":"you patch them"},
+          {"text":"marked boxes: IBM does it","at":[340,166],"hand":true,"tone":"mark","size":17}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p><b>The control plane.</b> IBM updates the API server, the cluster's database and the controllers on a regular schedule. The control plane is highly available, and VMs run on the workers, so a control plane update doesn't affect running VMs.</p>
+      <p><b>The virtualization add-on.</b> The add-on is IBM's managed component that installs and updates the virtualization operators. IBM applies patch updates automatically, with at least a week's notice. The customer doesn't approve them. A minor upgrade is a command against the add-on, and the cluster is upgraded first.</p>
+      <p><b>The guests.</b> The customer patches the operating systems inside its VMs, as it patches a VMware guest.</p>
+      <p><b>The workers.</b> IBM publishes fix packs. The customer chooses when each worker is reloaded. ODF is separate, and a customer updates it as an add-on, which restarts the storage processes, so plan it like a worker reload.</p>
+      <p>An approximate comparison of our own: IBM does the work of vCenter upgrades and ESXi patching, and the customer schedules the host reloads.</p>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>IBM announces a patch update for the virtualization components of a customer's ROVS cluster. What does the customer do?</p>
+      <div class="opts">
+        <button class="opt">Approves the update in the console's operator list</button>
+        <button class="opt">Starts the update with an IBM Cloud command</button>
+        <button class="opt" data-ok>Nothing: IBM applies it and gives a week's notice</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Nothing. The add-on owns those operators, and patch updates apply on their own. Editing their subscriptions or approving updates by hand doesn't help, and can fight the add-on. A minor upgrade is the case that needs a command.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · A reload isn't a reboot</span>
+  <h2>Reload workers one at a time</h2>
+  <p class="lead">To apply a fix pack to a bare metal worker, the customer reloads it. IBM's description is that a reload deletes the data, reimages the worker and reinstalls Kubernetes with the latest patch version.</p>
+  <div class="cols">
+    <div style="display:grid;gap:12px">
+      <p><b>What happened to the storage.</b> In three measured reloads, the worker's NVMe drives kept their data. But the storage processes on that worker were offline for 26 to 70 minutes, and the data ran on two copies instead of three for that time.</p>
+      <p><b>Why one at a time.</b> If a second worker goes down while the first is still out, only one copy is left, and storage stops serving the data it holds. Two reloads at once on a three-worker cluster leaves one copy.</p>
+      <p><b>Nothing paces the reloads.</b> A self-managed OpenShift cluster has a setting that limits how many workers update at once. ROVS doesn't use it. The customer reloads one worker, waits for storage to report healthy, and then reloads the next.</p>
+    </div>
+    <div style="display:grid;gap:14px">
+<figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start"><img src="../images/46/worker-reload-sequence.drawio.svg" alt="Architecture diagram of a worker update. For each worker in turn: the worker is marked so that no new VMs start on it, then drained so that its VMs move off, then reloaded with the new image, then it rejoins the cluster, and then storage is checked for health. An arrow returns to the first step for the next worker." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> The five steps to repeat for each worker. From tutorial chapter 46.</figcaption>
+</figure>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer's three-worker test cluster is due for a fix pack, and its admin plans to reload two workers together to save time. What happens to the data?</p>
+      <div class="opts">
+        <button class="opt">Each VM keeps two of its three copies, so nothing changes</button>
+        <button class="opt">Storage slows down, but all the data stays available</button>
+        <button class="opt" data-ok>Only one copy is left, and storage stops serving it</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Only one copy is left, and storage stops serving it, so VMs with data there hang. ROVS has no setting that limits how many workers reload at once, so the customer paces the reloads.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · Drain first</span>
+  <h2>A reload doesn't wait for live migrations</h2>
+  <p class="lead">To move a worker's VMs off before the reload, the customer drains the worker. A drain tells the worker's VMs to move or stop, and the worker takes no new ones. The reload itself doesn't do this.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn comparison of two ways to update a worker. Reloading without a drain, a worker with nine VMs that could live migrate stopped all nine, and no migration finished. Draining first, seven running VMs moved off a worker in 54 seconds, every migration succeeded, and no VM stopped."
+        data-drawing='{"w":420,"h":250,"shapes":[{"box":[10,14,400,100],"dashed":true,"title":"Reload without a drain","detail":"all 9 VMs stopped with the worker"},
+          {"box":[10,130,400,100],"heavy":true,"tone":"mark","title":"Drain first","detail":"7 VMs moved in 54 seconds, none stopped"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p><b>The undrained run.</b> In one measured run, a fix-pack reload of a worker that ran nine VMs, all able to live migrate, stopped all nine VMs with the worker, and no migration completed. A VM protected by disaster recovery replication, used in the test, was down for 32 minutes, until IBM brought the worker back.</p>
+      <p><b>The drained runs.</b> A drain moved seven running VMs off a worker in 54 seconds, and every migration succeeded. On a worker with 13 VMs, a drain took 3 minutes 23 seconds. Twelve VMs moved by live migration, and one that was set to be shut down was recreated.</p>
+      <p><b>Check afterwards.</b> After a drain, the customer checks that no VM is left on the worker, then reloads it.</p>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer starts a fix-pack reload on a worker that runs nine live-migratable VMs, and doesn't drain it. What did the measured run show?</p>
+      <div class="opts">
+        <button class="opt">Every VM migrated away before the worker stopped, as with a drain</button>
+        <button class="opt" data-ok>All nine VMs stopped with the worker; no migration finished</button>
+        <button class="opt">The reload refused to start until the worker was drained</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>All nine VMs stopped with the worker. The reload doesn't wait for migrations, so the drain has to come first.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · What a drain does to each VM</span>
+  <h2>It depends on each VM's own setting</h2>
+  <p class="lead">Each VM has a setting for what happens when its worker is drained. The result also depends on whether its disks are shared.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn list of four kinds of VM and what a drain does to each. A VM set to migrate, with shared disks, live migrates with no downtime. A VM set to shut down is shut down and restarts on another worker if its run setting says so. A VM set to migrate, with a disk that isn&#x27;t shared, is not moved and not stopped, and the drain stalls. A VM set to migrate if possible, with a disk that isn&#x27;t shared, is shut down, and the drain finishes."
+        data-drawing='{"w":640,"h":290,"shapes":[{"box":[10,10,620,60],"tone":"mark","title":"Set to migrate, disks shared","detail":"moves by live migration, no downtime"},
+          {"box":[10,80,620,60],"title":"Set to shut down","detail":"stops, then restarts elsewhere if its run setting says so"},
+          {"box":[10,150,620,60],"dashed":true,"title":"Set to migrate, a disk isn’t shared","detail":"not moved and not stopped, so the drain stalls"},
+          {"box":[10,220,620,60],"title":"Set to migrate if possible, a disk isn’t shared","detail":"stops and restarts, and the drain finishes"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p><b>The trade.</b> A VM that is set to migrate but can't blocks the drain, and the worker stays closed to new VMs until the customer steps in. The test used one eviction call on a test VM, not a full drain of a worker, so the stall follows from the refusal. The migrate-if-possible setting lets the drain finish, and the VMs that can't move take an outage.</p>
+      <p><b>A VM that sets nothing</b> follows the cluster-wide setting. One lab cluster read migrate, because someone had set it. A second, untouched cluster read shut down, and draining it recreated the VM with no migration. The product's own documentation says the default is to migrate with several workers, so the value isn't the same everywhere. Read it on each cluster.</p>
+      <p><b>A VM set to be started only by hand</b> is shut down and stays stopped until someone starts it.</p>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer's VM doesn't set what happens at a drain. What will a drain do to it?</p>
+      <div class="opts">
+        <button class="opt" data-ok>It follows the cluster-wide setting, so read that setting first</button>
+        <button class="opt">It always live migrates, as a VM would in vSphere</button>
+        <button class="opt">It is always shut down and restarted</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>It follows the cluster-wide setting. That setting read migrate on one lab cluster and shut down on another. A customer that wants to decide for itself sets the behavior on each VM.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 5 · A worker that fails</span>
+  <h2>VMware HA has no default equivalent</h2>
+  <p class="lead">A customer asks what happens to its VMs if a worker fails at 02:00, with no one doing maintenance.</p>
+  <div class="cols">
+    <div style="display:grid;gap:12px">
+      <p><b>A reboot.</b> When one worker was rebooted twice, a VM set to always run went down for 213 and 229 seconds, about three and a half minutes. It restarted after the worker came back.</p>
+      <p><b>A worker that stays down.</b> A VM set to always run isn't moved to another worker by itself. It stays down until the failed worker's entry is removed from the cluster, and nothing removes it automatically by default. Then it restarts on a healthy worker and boots from its disk, and it hangs if storage has lost copies. The customer can do this by hand, or add automatic node health tooling. That tooling wasn't shown to restart a VM after a worker that stays down.</p>
+      <p><b>Not tested.</b> IBM gives a ROVS customer no way to power a worker off, so a worker that stays down couldn't be reproduced.</p>
+      <p>As a comparison, VMware HA, the feature that restarts the VMs of a failed host, does it by itself, and nothing on ROVS does that by default.</p>
+    </div>
+    <div style="display:grid;gap:14px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn timeline for a VM on a worker that is rebooted. The VM is down for about 213 to 229 seconds. A second row shows a worker that stays down: the VM stays down until the worker&#x27;s entry is removed from the cluster."
+        data-drawing='{"w":420,"h":220,"shapes":[{"text":"worker reboots","at":[10,22],"hand":true,"tone":"muted"},
+          {"box":[10,32,400,60],"tone":"mark","title":"VM down about 213 to 229 seconds","detail":"back after the worker returns"},
+          {"text":"worker stays down","at":[10,122],"hand":true,"tone":"muted"},
+          {"box":[10,132,400,60],"dashed":true,"title":"VM stays down","detail":"until the worker’s entry is removed"}]}'></svg>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A worker fails at 02:00, and a customer's VM that runs on it is set to always run. What does the VM do by default?</p>
+      <div class="opts">
+        <button class="opt">It restarts on another worker within seconds, as it would with vSphere HA</button>
+        <button class="opt">It restarts on a spare worker that IBM holds for the customer</button>
+        <button class="opt" data-ok>It waits for the worker to return, or for its entry to be removed</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>It waits. A VM set to always run isn't moved by itself, and nothing removes a failed worker's entry by default. A worker that stays down wasn't reproduced in the lab, and in the reboot test the VM was back about 3.5 minutes after the outage began.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 6 · Check yourself</span>
+  <h2>Three questions</h2>
+  <p class="lead"></p>
+  <div>
+    <div class="q" data-check>
+      <p>A customer asks who patches the API server and controllers of its cluster, and whether its running VMs are affected.</p>
+      <div class="opts">
+        <button class="opt">The customer does it in a window, and its VMs are restarted</button>
+        <button class="opt" data-ok>IBM does it automatically; running VMs aren't affected</button>
+        <button class="opt">IBM does it, and every VM has a short outage</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>IBM does it, and running VMs aren't affected. The control plane is highly available, and VMs run on the workers.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>Why does a customer reload one worker at a time and wait for storage to be healthy before the next?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Its storage is out 26 to 70 minutes; a second reload could leave one copy</button>
+        <button class="opt">A reload takes only a few minutes, so a second one is low risk</button>
+        <button class="opt">A reload swaps the worker for a new server, so storage has to be rebuilt from scratch</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>While a worker is out, its data runs on two copies. A second worker out at the same time leaves one copy, and storage stops serving it. ROVS has no setting that paces reloads, so the customer does.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>IBM drains a worker that runs a VM which is set to migrate, but has a disk that isn't shared. What happens to the drain?</p>
+      <div class="opts">
+        <button class="opt">The VM is shut down, and the drain finishes</button>
+        <button class="opt">The VM migrates anyway</button>
+        <button class="opt" data-ok>The move is refused and the drain stalls</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>In the test the move was refused, so the drain stalls. The VM stays on its worker, and the worker stays closed to new VMs until someone steps in. The migrate-if-possible setting avoids the stall, and the VM then takes an outage.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You can plan a worker update</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 6.</span></div>
+    <div><span class="label">Remember</span><p>IBM updates the control plane and the virtualization add-on. The customer reloads workers one at a time, drains each first, waits for storage to be healthy, and updates ODF. A VM that can't migrate stalls the drain, and nothing restarts the VMs of a worker that stays down.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> Who does the updates on ROVS, and will my VMs go down while workers are updated?</p><p><b>A short answer:</b> IBM updates the control plane and the virtualization components, and your running VMs aren't affected by that. You choose when each worker is reloaded. You drain a worker first, so that its VMs live migrate away, and you reload one worker at a time and wait for storage to be healthy before the next. A VM that can't migrate, for example because one of its disks isn't shared, stalls the drain or takes an outage, so we check for those VMs before the window. Guest operating systems and ODF are yours to update.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 46, <a href="../46-updates-and-maintenance/">Update and maintain a ROVS cluster: workers, add-on, drains</a>, has every result. Chapter 41, <a href="../41-live-migration/">Live migrate a running VM between ROVS worker nodes</a>, covers the eviction settings, and chapter 50, <a href="../50-vm-high-availability/">Keep ROVS VMs running through node failure and maintenance</a>, covers a failed worker.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

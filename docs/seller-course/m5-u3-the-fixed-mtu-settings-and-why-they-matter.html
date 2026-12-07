@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The fixed MTU settings and why they matter · ROVS seller course</title>
+<meta name="description" content="Seller course unit 5.3: the two fixed packet sizes on a ROVS cluster, which VM networks get which, and how to answer a customer who asks to change them.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m5-u3">
+<!-- course-unit sources="06-rovs-limits-and-when-not-to-use-it.md 20-ovn-kubernetes-overview.md 24-cudn-layer2-networking.md 31-vm-on-localnet.md 37-migrating-vms-with-mtv.md 102-add-expand-and-tune-vm-disks-with-odf.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 5 · Networking</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 3 of Module 5</span>
+      <h1>The fixed MTU settings and why they matter</h1>
+      <p class="lead">By the end of this unit you can say what MTU is, state the two fixed values on a ROVS cluster, and answer a customer who asks to change them.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>6 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <svg class="sketch" role="img" aria-label="Sketch: two stacked layers. The top layer is labeled 9000 and the lower layer 8900, with a short bracket between them."
+        data-drawing="{&quot;w&quot;: 420, &quot;h&quot;: 200, &quot;shapes&quot;: [{&quot;box&quot;: [10, 30, 260, 60], &quot;heavy&quot;: true, &quot;title&quot;: &quot;workers&quot;, &quot;detail&quot;: &quot;9000&quot;}, {&quot;box&quot;: [10, 110, 260, 60], &quot;tone&quot;: &quot;mark&quot;, &quot;title&quot;: &quot;VM overlay&quot;, &quot;detail&quot;: &quot;8900&quot;}, {&quot;line&quot;: [292, 60, 292, 140], &quot;tone&quot;: &quot;muted&quot;}, {&quot;text&quot;: &quot;100&quot;, &quot;at&quot;: [308, 106], &quot;hand&quot;: true, &quot;tone&quot;: &quot;mark&quot;}]}"></svg>
+      <p class="hand tilt">In this unit you're a seller on a call with a customer's network engineer. The engineer asks what the MTU is on ROVS, IBM's Red Hat OpenShift Virtualization Service, and whether the customer can set it.</p>
+    </div>
+  </div>
+  <p class="small">The facts in this unit come from tutorial chapters 6, 20, 24, 31, 37 and 102.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · The two numbers</span>
+  <h2>A ROVS cluster has two packet sizes, 9000 and 8900</h2>
+  <p class="lead">MTU, the maximum transmission unit, is the largest packet an interface carries, counted in bytes. Many networks use 1500. ROVS uses much larger packets.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+<svg class="sketch" role="img" aria-label="Hand-drawn stack of two layers. The worker&#x27;s network cards carry packets of up to 9000 bytes. The cluster&#x27;s overlay carries up to 8900 bytes. The 100-byte difference is the tunnel header."
+        data-drawing="{&quot;w&quot;: 560, &quot;h&quot;: 200, &quot;shapes&quot;: [{&quot;box&quot;: [10, 20, 300, 56], &quot;heavy&quot;: true, &quot;title&quot;: &quot;worker network cards&quot;, &quot;detail&quot;: &quot;9000 bytes&quot;}, {&quot;box&quot;: [10, 96, 300, 56], &quot;tone&quot;: &quot;mark&quot;, &quot;title&quot;: &quot;cluster overlay&quot;, &quot;detail&quot;: &quot;8900 bytes&quot;}, {&quot;line&quot;: [330, 48, 330, 124], &quot;tone&quot;: &quot;muted&quot;}, {&quot;text&quot;: &quot;100 bytes&quot;, &quot;at&quot;: [348, 92], &quot;hand&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;text&quot;: &quot;the tunnel header&quot;, &quot;at&quot;: [348, 116], &quot;hand&quot;: true, &quot;tone&quot;: &quot;muted&quot;}]}"></svg>
+      <p><b>Workers: 9000.</b> A worker is a server in the cluster. Its network interfaces carry packets up to 9000 bytes.</p>
+      <p><b>Overlay: 8900.</b> The overlay is a virtual network that runs on top of the workers' real network. The cluster's network software, OVN, uses it for the default network and for Layer 2 networks (private segments that span the workers), at 8900. The overlay wraps every packet in a tunnel header called Geneve, and the header takes the 100-byte difference. A VM on the overlay sees 8900, not 9000.</p>
+      <p><b>Same on both clusters the tutorial checked.</b> Two ROVS clusters built independently showed the same two numbers.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>What packet size does a VM on a Layer 2 overlay network get on ROVS?</p>
+      <div class="opts">
+        <button class="opt">1500, the usual size</button>
+        <button class="opt" data-ok>8900</button>
+        <button class="opt">9000, the same as the worker's network cards</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>8900. A VM on the overlay gets the cluster's OVN value, and the guest comes up with it unasked. In the tutorial's test, the largest packet that crossed between two such VMs carried 8872 bytes of data, which is 8900 minus 28 bytes of headers.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · Which interface gets which</span>
+  <h2>Localnet keeps the full 9000, the overlay gets 8900</h2>
+  <p class="lead">Different VM networks sit on different paths, so a VM with two interfaces can show two different values.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+<svg class="sketch" role="img" aria-label="Hand-drawn comparison of three networks and their packet sizes. The default network: 8900. A secondary Layer 2 network: 8900. A localnet network: 9000."
+        data-drawing="{&quot;w&quot;: 560, &quot;h&quot;: 190, &quot;shapes&quot;: [{&quot;box&quot;: [10, 20, 170, 70], &quot;title&quot;: &quot;default network&quot;, &quot;detail&quot;: &quot;8900&quot;}, {&quot;box&quot;: [195, 20, 170, 70], &quot;title&quot;: &quot;Layer 2 overlay&quot;, &quot;detail&quot;: &quot;8900&quot;}, {&quot;box&quot;: [380, 20, 170, 70], &quot;tone&quot;: &quot;mark&quot;, &quot;title&quot;: &quot;localnet&quot;, &quot;detail&quot;: &quot;9000&quot;}, {&quot;text&quot;: &quot;tunnel header&quot;, &quot;at&quot;: [40, 128], &quot;hand&quot;: true, &quot;tone&quot;: &quot;muted&quot;}, {&quot;text&quot;: &quot;tunnel header&quot;, &quot;at&quot;: [225, 128], &quot;hand&quot;: true, &quot;tone&quot;: &quot;muted&quot;}, {&quot;text&quot;: &quot;no tunnel&quot;, &quot;at&quot;: [420, 128], &quot;hand&quot;: true, &quot;tone&quot;: &quot;mark&quot;}]}"></svg>
+      <p><b>Localnet: 9000.</b> A localnet network attaches a VM to a VPC subnet. It joins the worker's 9000-byte network directly with no tunnel, so it doesn't lose the 100 bytes. The network definition names 9000, and a localnet VM's interface read 9000.</p>
+      <p><b>Layer 2 overlay: 8900.</b> Its definition names no size, and the interface takes the cluster's value, 8900.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>A VM has one interface on a localnet network and one on a Layer 2 overlay. A customer's engineer sees 9000 on one and 8900 on the other, and reports a misconfiguration. What do you tell the engineer?</p>
+      <div class="opts">
+        <button class="opt">It's a fault: both should read 9000, so the customer should raise the overlay's value</button>
+        <button class="opt">It's expected, but the customer should lower the localnet value to 8900 so they match</button>
+        <button class="opt" data-ok>It's expected: localnet has no tunnel, and the overlay pays 100 bytes for its header</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>It's expected. The two networks take different paths. Neither value should be changed.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · Can it change</span>
+  <h2>The customer can't change either number</h2>
+  <p class="lead">IBM sets both values when it builds the cluster and says they must not be changed.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>At the cluster.</b> IBM's limits page lists the MTU with the other fixed settings: the only network plug-in (the cluster's networking software) is OVN-Kubernetes, and the MTU is pre-set. IBM's page says it must not be changed.</p>
+      <p><b>Inside the guest.</b> Guides written for standard clusters often set a VM's MTU to 1400. That number belongs to a cluster with a standard-size underlay, the real network beneath the overlay. ROVS's underlay isn't 1500 bytes, so the chapter advises against forcing a smaller value inside guests.</p>
+      <p><b>As a tuning lever.</b> Likewise, advice for Ceph, the storage system under ODF (OpenShift Data Foundation), to separate its public and cluster networks doesn't apply. On ROVS, network layout, including the MTU, isn't something the customer tunes to speed up storage.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>A customer's network team has a guide that sets a VM's MTU to 1400 on overlay networks. They ask whether to apply it on ROVS. What's the answer?</p>
+      <div class="opts">
+        <button class="opt" data-ok>No. 1400 suits a standard-size underlay. ROVS is fixed at 9000 and 8900, and IBM says not to change them</button>
+        <button class="opt">Yes, 1400 is the safe value on any overlay network, so the customer should apply it everywhere</button>
+        <button class="opt">Yes, but only on VMs that use the overlay, not on localnet VMs that already keep 9000</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>No. The chapter says a 1400-byte guest MTU belongs to a standard-MTU cluster, and that IBM fixes the ROVS value and states it must not be changed, at the cluster level or in the guest.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · In a customer conversation</span>
+  <h2>Where the fixed MTU shows up in a conversation</h2>
+  <p class="lead">Two places come up in real projects: moving VMs from VMware, and a speed claim that doesn't follow.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>Migration from VMware.</b> The migration tool, the Migration Toolkit for Virtualization, has a setting for the network that carries the VM data. The MTU of the VMware migration network has to match the MTU of the cluster's transfer network. The cluster's value can't change, so any adjustment is made on the VMware side.</p>
+      <p><b>Speed.</b> A larger packet size isn't the same as higher throughput. In one test, between two pods on the same worker, the default network carried 58.3 Gbit/s and a Layer 2 secondary network about 20 Gbit/s. That was one cluster, one worker and one network connection, so treat it as a direction and measure the customer's own workload.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>During migration planning, a customer's VMware team finds that its migration network and the ROVS transfer network use different MTUs. Which side changes?</p>
+      <div class="opts">
+        <button class="opt" data-ok>The VMware migration network, because the ROVS value is fixed</button>
+        <button class="opt">The ROVS side: the customer asks for the cluster's MTU to be changed</button>
+        <button class="opt">Neither: the migration tool adjusts packet size by itself</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The VMware side. The chapter says the two have to match, and that on ROVS the value is fixed and must not be changed, so the adjustment is on the VMware side.</p></details>
+    </div>
+    <div class="q">
+      <p>A customer's engineer reads that overlay networks on ROVS carry 8900-byte packets and concludes that an overlay network is as fast as the default network. Is that right?</p>
+      <div class="opts">
+        <button class="opt">Yes: with large packets the overlay costs nothing, so both run at the same speed</button>
+        <button class="opt">Yes, as long as both VMs run on the same worker, where nothing crosses the network</button>
+        <button class="opt" data-ok>No: packet size isn't speed. In one test a Layer 2 overlay carried about a third of the default's</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>No. MTU is packet size, not speed. On one worker, between two pods, the default network carried 58.3 Gbit/s and a Layer 2 secondary network about 20 Gbit/s. It was one cluster and one flow, so it isn't a figure to quote as a guarantee.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 5 · In a proposal</span>
+  <h2>What to write in a proposal, and what to ask</h2>
+  <p class="lead">A proposal states the two values as fixed. It doesn't promise a size the customer can pick.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>One thing to ask.</b> This course has no measured result for how packet size behaves on a path through a VPN or Direct Link (a private circuit to a data center) to the customer's own network. Ask IBM before promising a customer that large packets cross that path unchanged.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>Which sentence belongs in a proposal to a customer that is moving VMs from VMware?</p>
+      <div class="opts">
+        <button class="opt">The customer picks the packet size on the order form, and can raise it later if its network supports jumbo frames (packets larger than 1500 bytes)</button>
+        <button class="opt" data-ok>ROVS fixes the packet size at 9000 on the workers and 8900 on the overlay, and IBM doesn't allow a change</button>
+        <button class="opt">ROVS uses the standard 1500-byte packet size, so the customer's existing guest settings carry over unchanged</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The sentence that fixes the sizes at 9000 and 8900. It states the two values and that they're fixed. The order form has no packet size setting, and ROVS doesn't use 1500.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 6 · Check yourself</span>
+  <h2>Three questions</h2>
+  <p class="lead">Answer all three, then read the answer under each.</p>
+  <div>
+    <div class="q" data-check>
+      <p>What accounts for the 100-byte difference between 9000 and 8900?</p>
+      <div class="opts">
+        <button class="opt">A reserve that IBM keeps for its own management traffic</button>
+        <button class="opt">The 100 bytes that VPC security groups add to each packet</button>
+        <button class="opt" data-ok>The Geneve header that wraps every packet on the overlay</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The Geneve header. The overlay wraps each packet in a tunnel header, and the header comes out of the 9000-byte budget.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>Which VM network keeps the full 9000-byte size?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Localnet</button>
+        <button class="opt">The Layer 2 overlay</button>
+        <button class="opt">The default network</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Localnet. It joins the worker's 9000-byte network without a tunnel. The default network and the Layer 2 overlay both read 8900.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer asks whether it can tune the MTU to speed up storage traffic. What's the answer?</p>
+      <div class="opts">
+        <button class="opt">Yes: raising the overlay MTU to 9000 speeds up storage traffic</button>
+        <button class="opt" data-ok>No. Network layout, including MTU, isn't a tuning lever here</button>
+        <button class="opt">Yes, but only while the cluster is being built, at order time</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>No. The MTU is pre-set and must not be changed, and the customer doesn't tune network layout to speed up the storage.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You can answer the MTU question</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 6.</span></div>
+    <div><span class="label">Remember</span><p>ROVS fixes the worker interfaces at 9000 bytes and the cluster overlay at 8900. The 100 bytes are the tunnel header. Localnet VMs keep 9000, and overlay VMs get 8900. IBM says neither value may change, in the cluster or in the guest. A migration from VMware adjusts its own side to match.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> What MTU does ROVS use, and can we change it?</p><p><b>A short answer:</b> The worker network interfaces use 9000 bytes. Traffic on the cluster's overlay, including the default network, uses 8900, because the tunnel header takes 100 bytes. A VM on a localnet network keeps 9000. IBM sets these when it builds the cluster and says they must not be changed, so we plan around them. If you're migrating from VMware, the migration network on the VMware side is the one to match to the cluster. We haven't measured packet size on a path through a VPN or Direct Link, so I'd confirm that with IBM before we promise anything about it.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 20, <a href="../20-ovn-kubernetes-overview/">Understand OVN-Kubernetes networking on a ROVS cluster</a>, has the MTU values interface by interface. Chapter 6, <a href="../06-rovs-limits-and-when-not-to-use-it/">Check the limits of ROVS and when not to use it</a>, lists the other fixed settings.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

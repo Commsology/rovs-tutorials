@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>vSphere words and ROVS words · ROVS seller course</title>
+<meta name="description" content="Seller course unit 1.2: match the vSphere words a customer uses to their ROVS words, and tell ROKS, ROVS and the add-on apart.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m1-u2">
+<!-- course-unit sources="00-introduction.md 03-vmware-to-openshift-concept-map.md 05-the-virtualization-addon.md 06-rovs-limits-and-when-not-to-use-it.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 1 · Positioning</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 2 of Module 1</span>
+      <h1>vSphere words and ROVS words</h1>
+      <p class="lead">By the end of this unit you can match the vSphere words a customer uses to their ROVS words, and tell ROKS, ROVS, the add-on and OpenShift Virtualization apart.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>4 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <svg class="sketch" role="img" aria-label="Sketch: the word vCenter on the left, an arrow, and the words API server on the right."
+        data-drawing='{"w":420,"h":220,"shapes":[
+          {"box":[10,70,150,60],"heavy":true,"title":"vCenter"},
+          {"line":[178,100,240,100],"arrow":true,"tone":"mark"},
+          {"box":[258,70,150,60],"heavy":true,"tone":"mark","title":"API server"},
+          {"text":"same job, new word","at":[150,176],"hand":true,"size":18,"tone":"mark"}]}'></svg>
+      <p class="hand tilt">In this unit you're a seller on a call with a customer's VMware admin. The admin uses vSphere words, and you need the ROVS word for each one. Every match is a rough one.</p>
+    </div>
+  </div>
+  <p class="small">Every comparison in this unit is a rough match so you can orient yourself. IBM doesn't describe the products this way.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · Match the words</span>
+  <h2>Ten matches for the words a VMware admin already uses</h2>
+  <p class="lead">Each vSphere word on the left has a close ROVS word on the right. Most of the matches are close rather than exact.</p>
+  <div class="cols">
+    <svg class="sketch" role="img" aria-label="Hand-drawn two-column diagram. vCenter Server matches API server and console. ESXi host matches bare metal worker node. Resource pool and VM folder match namespace. Datastore matches StorageClass. VMDK matches PVC. vSAN matches ODF. VM matches VirtualMachine. VMware Tools matches QEMU Guest Agent. vMotion matches live migration. Maintenance mode matches node maintenance."
+        data-drawing='{"w":600,"h":386,"shapes":[
+          {"box":[10,6,250,34],"title":"vCenter Server"},
+          {"line":[270,23,330,23],"arrow":true,"tone":"mark"},
+          {"box":[340,6,250,34],"title":"API server + console","tone":"mark"},
+          {"box":[10,44,250,34],"title":"ESXi host"},
+          {"line":[270,61,330,61],"arrow":true,"tone":"mark"},
+          {"box":[340,44,250,34],"title":"Bare metal worker node","tone":"mark"},
+          {"box":[10,82,250,34],"title":"Resource pool / VM folder"},
+          {"line":[270,99,330,99],"arrow":true,"tone":"mark"},
+          {"box":[340,82,250,34],"title":"Namespace","tone":"mark"},
+          {"box":[10,120,250,34],"title":"Datastore"},
+          {"line":[270,137,330,137],"arrow":true,"tone":"mark"},
+          {"box":[340,120,250,34],"title":"StorageClass","tone":"mark"},
+          {"box":[10,158,250,34],"title":"VMDK"},
+          {"line":[270,175,330,175],"arrow":true,"tone":"mark"},
+          {"box":[340,158,250,34],"title":"PVC","tone":"mark"},
+          {"box":[10,196,250,34],"title":"vSAN"},
+          {"line":[270,213,330,213],"arrow":true,"tone":"mark"},
+          {"box":[340,196,250,34],"title":"ODF","tone":"mark"},
+          {"box":[10,234,250,34],"title":"VM"},
+          {"line":[270,251,330,251],"arrow":true,"tone":"mark"},
+          {"box":[340,234,250,34],"title":"VirtualMachine","tone":"mark"},
+          {"box":[10,272,250,34],"title":"VMware Tools"},
+          {"line":[270,289,330,289],"arrow":true,"tone":"mark"},
+          {"box":[340,272,250,34],"title":"QEMU Guest Agent","tone":"mark"},
+          {"box":[10,310,250,34],"title":"vMotion"},
+          {"line":[270,327,330,327],"arrow":true,"tone":"mark"},
+          {"box":[340,310,250,34],"title":"Live migration","tone":"mark"},
+          {"box":[10,348,250,34],"title":"Maintenance mode"},
+          {"line":[270,365,330,365],"arrow":true,"tone":"mark"},
+          {"box":[340,348,250,34],"title":"Node maintenance","tone":"mark"}]}'></svg>
+    <div style="display:grid;gap:14px">
+      <p>A <b>PVC</b> is a PersistentVolumeClaim, which is a request for storage from a StorageClass. Each VM disk is backed by one. A <b>namespace</b> groups resources.</p>
+      <p class="hand tilt"><b>From vSphere:</b> there's no single vCenter VM. The API server is the control point, and the web console gives the GUI.</p>
+      <p class="watch"><b>Watch for this.</b> Host Profile has no match on ROVS. The workers are IBM's, so there's no MachineConfigPool, which is what self-managed OpenShift uses for host settings. IBM looks after the host configuration.</p>
+    </div>
+  </div>
+  <div style="padding-top:20px">
+  <figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start" style="max-width:620px"><img src="../images/03/concept-map.drawio.svg" alt="Architecture diagram with five rows, each pairing a VMware concept on the left with its ROVS equivalent on the right, as an approximate mapping for orientation and not an IBM statement. vCenter Server maps to the OpenShift API Server and Console. ESXi Host maps to a Bare Metal Worker Node. Virtual Machine maps to the VirtualMachine (VM) custom resource. vSAN maps to ODF (OpenShift Data Foundation). vDS Port Group maps to ClusterUserDefinedNetwork (CUDN)." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> Five of these matches as drawn in tutorial chapter 03. The chapter marks them as approximate mappings, not IBM statements.</figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · Tell the names apart</span>
+  <h2>Four names that get mixed up</h2>
+  <p class="lead">ROKS, ROVS, the add-on and OpenShift Virtualization are four different things.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn nested boxes. The outer box is ROKS, IBM Cloud&#x27;s managed OpenShift. Inside it is ROVS, a ROKS cluster ordered with the openshift-vs offering. Inside ROVS is the add-on, IBM&#x27;s managed component that installs the virtualization stack. A separate box beside them is OpenShift Virtualization, the Red Hat product that the add-on installs and that a customer can also install itself on a standard ROKS cluster."
+        data-drawing='{"w":640,"h":270,"shapes":[
+          {"text":"ROKS: managed OpenShift on IBM Cloud","at":[14,26],"hand":true,"tone":"muted"},
+          {"box":[10,36,330,226],"heavy":true},
+          {"text":"ROVS: ordered as openshift-vs","at":[26,66],"hand":true,"tone":"mark"},
+          {"box":[24,76,302,170],"heavy":true,"tone":"mark"},
+          {"box":[40,96,270,56],"title":"The add-on","detail":"IBM-managed, inside ROVS","tone":"mark"},
+          {"text":"installs and owns the stack","at":[56,190],"hand":true,"tone":"mark"},
+          {"line":[342,150,380,150],"arrow":true,"tone":"mark"},
+          {"box":[386,96,240,76],"title":"OpenShift Virtualization","detail":"Red Hat product, on KubeVirt"},
+          {"text":"a customer can also install","at":[392,196],"hand":true,"tone":"muted"},
+          {"text":"it on a standard ROKS cluster","at":[392,218],"hand":true,"tone":"muted"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p><b>ROKS</b> is Red Hat OpenShift on IBM Cloud. IBM runs the control plane. <b>ROVS</b> is a ROKS cluster ordered with the <code>openshift-vs</code> offering, and it's pre-configured for VMs.</p>
+      <p><b>The add-on</b> is IBM's <code>openshift-virtualization</code> add-on. It installs and owns the virtualization stack inside ROVS, it can't be disabled and it has no options. <b>OpenShift Virtualization</b> is the Red Hat product underneath. <b>OVE</b> is the licence ROVS uses.</p>
+    <div class="q">
+      <p>A customer says: &ldquo;We'll use the virtualization add-on on our own ROKS cluster.&rdquo; What's wrong with that sentence?</p>
+      <div class="opts">
+        <button class="opt">Nothing, the add-on is available on every ROKS cluster</button>
+        <button class="opt" data-ok>The add-on is IBM's managed component inside ROVS. On a standard ROKS cluster the customer installs OpenShift Virtualization itself</button>
+        <button class="opt">The add-on is the name of the licence</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The add-on only exists inside ROVS, where IBM installs it. On a standard ROKS cluster the customer installs OpenShift Virtualization from OperatorHub and builds the host networking configuration that ROVS has pre-configured. Unit 1.3 compares the two.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · Answer the admin</span>
+  <h2>Four questions a VMware admin is likely to ask</h2>
+  <p class="lead">Pick the answer you'd give, then read the reveal.</p>
+  <div>
+    <div class="q">
+      <p>The admin asks where vCenter is on ROVS. What do you tell them?</p>
+      <div class="opts">
+        <button class="opt">A vCenter VM runs on the first worker</button>
+        <button class="opt" data-ok>There isn't one: the API server is the control point and the web console gives the GUI</button>
+        <button class="opt">IBM hosts a vCenter for each customer</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>There's no single management VM. The API server is the control point for every operation, and the web console is the GUI. IBM runs the control plane outside the customer's cluster.</p></details>
+    </div>
+    <div class="q">
+      <p>The admin asks what replaces vMotion. What is it, and is there a limit?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Live migration, and on ROVS it works within a single zone only</button>
+        <button class="opt">Live migration, between any two zones</button>
+        <button class="opt">There's no live move; VMs always restart</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Live migration. It moves a running VM from one node to another. On ROVS it works within a single zone only, and moving a VM to another zone means shutting it down first.</p></details>
+    </div>
+    <div class="q">
+      <p>The admin asks what replaces VMware Tools.</p>
+      <div class="opts">
+        <button class="opt" data-ok>The QEMU Guest Agent, installed inside the guest</button>
+        <button class="opt">A VIB that IBM installs on every worker</button>
+        <button class="opt">Nothing; it isn't needed</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The QEMU Guest Agent. It's installed inside the guest operating system. It reports the IP addresses, hostname and OS details to the platform, allows a graceful shutdown and supports filesystem quiescing.</p></details>
+    </div>
+    <div class="q">
+      <p>The admin wants to rebuild NSX distributed firewall rules as Kubernetes network policies. What's the honest answer?</p>
+      <div class="opts">
+        <button class="opt">It's a like-for-like swap</button>
+        <button class="opt" data-ok>Network policies exist, but they aren't like-for-like, and IBM says only that they are supported with some limitations</button>
+        <button class="opt">Network policies don't exist on ROVS</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>IBM states that network policies are supported with some limitations, and doesn't say which. One limit is that a standard network policy applies to a VM's primary network and does nothing on a secondary network, which is where most VM topologies in the tutorial series put their VMs. Get IBM's answer in writing before promising microsegmentation.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · Check yourself</span>
+  <h2>Three questions</h2>
+  <div>
+    <div class="q" data-check>
+      <p><span class="kicker">Review question from Unit 1.1.</span> Which of these can a customer install from OperatorHub on a ROVS cluster?</p>
+      <div class="opts">
+        <button class="opt">NMState</button>
+        <button class="opt">Node Maintenance</button>
+        <button class="opt" data-ok>The Migration Toolkit for Virtualization</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>MTV. Only OpenShift Virtualization, NMState and Node Maintenance are blocked. Every other operator installs normally, and looking after it is the customer's job.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>Which vSphere idea is a namespace closest to?</p>
+      <div class="opts">
+        <button class="opt">A datastore</button>
+        <button class="opt" data-ok>A resource pool and a VM folder together</button>
+        <button class="opt">A vDS port group</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>A resource pool and a VM folder together. A namespace groups related resources, and resource quotas cap its CPU, memory and storage. The nearest thing to a port group is a CUDN, which a later module covers.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>What backs a VM disk on ROVS, in the place of a VMDK?</p>
+      <div class="opts">
+        <button class="opt">A StorageClass</button>
+        <button class="opt" data-ok>A PersistentVolumeClaim, which requests storage from a StorageClass</button>
+        <button class="opt">A container image</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>A PVC. Each VM disk is backed by one. A StorageClass is the type of storage the PVC asks for, so it's closer to a datastore.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You speak the new words</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 4.</span></div>
+    <div><span class="label">Remember</span><p>Most vSphere words have a close ROVS word. Host Profile has none, and network policies aren't a like-for-like swap for NSX firewall rules. The add-on is IBM's component inside ROVS, so it isn't the name for OpenShift Virtualization on a standard ROKS cluster.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> We know vSphere well. Is there anything on ROVS that has no VMware match?</p><p><b>A short answer:</b> A few things. Host Profile has no match, because the workers are IBM's and IBM looks after their configuration. Firewalling isn't like-for-like either: a Kubernetes network policy enforces on a VM's primary network and does nothing on a secondary network. IBM says network policies are supported with some limitations and doesn't say which, so we'd confirm the design with IBM before you rely on it to replace NSX firewall rules.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 03, <a href="../03-vmware-to-openshift-concept-map/">Map VMware concepts to OpenShift Virtualization on ROVS</a>, has the full side-by-side table. Keep it open as a lookup.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

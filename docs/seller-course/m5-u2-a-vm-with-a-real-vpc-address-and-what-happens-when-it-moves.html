@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A VM with a real VPC address, and what happens when it moves · ROVS seller course</title>
+<meta name="description" content="Seller course unit 5.2: what a customer sets up to give a VM an address on its VPC subnet, and what happens to that address when the VM moves.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m5-u2">
+<!-- course-unit sources="10-vpc-networking-overview.md 14-vni-and-vlan-attachments.md 18-transit-gateway-and-direct-link.md 21-understanding-cudn-and-udn.md 31-vm-on-localnet.md 37-migrating-vms-with-mtv.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 5 · Networking</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 2 of Module 5</span>
+      <h1>A VM with a real VPC address, and what happens when it moves</h1>
+      <p class="lead">By the end of this unit you can describe what a customer sets up to give a VM an address on its VPC subnet, and say what happens to that address when the VM moves between workers, between zones, or from VMware.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>6 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <svg class="sketch" role="img" aria-label="Sketch: a VPC subnet on the left, an arrow to a worker, and a VM on the worker that keeps its address."
+        data-drawing="{&quot;w&quot;: 420, &quot;h&quot;: 220, &quot;shapes&quot;: [{&quot;text&quot;: &quot;VPC subnet&quot;, &quot;at&quot;: [22, 32], &quot;hand&quot;: true, &quot;tone&quot;: &quot;muted&quot;}, {&quot;box&quot;: [10, 40, 130, 140], &quot;heavy&quot;: true}, {&quot;line&quot;: [150, 110, 230, 110], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;text&quot;: &quot;worker&quot;, &quot;at&quot;: [250, 32], &quot;hand&quot;: true, &quot;tone&quot;: &quot;muted&quot;}, {&quot;box&quot;: [240, 40, 170, 140], &quot;heavy&quot;: true}, {&quot;box&quot;: [270, 86, 110, 48], &quot;fill&quot;: &quot;hatch&quot;, &quot;tone&quot;: &quot;mark&quot;, &quot;title&quot;: &quot;VM&quot;}]}"></svg>
+      <p class="hand tilt">In this unit you're a technical account manager on a call with a customer's cloud team. The team wants migrated VMs on its own VPC subnets (ranges of addresses in its private network in IBM Cloud) on ROVS, IBM's Red Hat OpenShift Virtualization Service, and asks what "the address stays with the VM" means.</p>
+    </div>
+  </div>
+  <p class="small">The facts in this unit come from tutorial chapters 10, 14, 18, 21, 31 and 37.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · The chain</span>
+  <h2>What the customer creates, and what IBM already built</h2>
+  <p class="lead">A VM gets a VPC address through a short chain. The customer creates the VPC end and the cluster-side network, called a localnet network, which attaches the VM to the subnet. IBM builds the part in between.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+<svg class="sketch" role="img" aria-label="Hand-drawn chain from a VPC subnet to a VM. In the customer&#x27;s VPC: a subnet, a virtual network interface and a VLAN attachment. On the worker, the parts IBM builds: a carrier interface and a virtual switch. Then the network the customer defines on the cluster, and the VM&#x27;s own interface."
+        data-drawing="{&quot;w&quot;: 720, &quot;h&quot;: 270, &quot;shapes&quot;: [{&quot;text&quot;: &quot;in the VPC: the customer creates these&quot;, &quot;at&quot;: [10, 22], &quot;hand&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;box&quot;: [10, 34, 210, 62], &quot;tone&quot;: &quot;mark&quot;, &quot;title&quot;: &quot;subnet&quot;, &quot;detail&quot;: &quot;10.240.1.0/24&quot;}, {&quot;line&quot;: [224, 65, 246, 65], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;box&quot;: [250, 34, 210, 62], &quot;tone&quot;: &quot;mark&quot;, &quot;title&quot;: &quot;VNI&quot;, &quot;detail&quot;: &quot;holds the address&quot;}, {&quot;line&quot;: [464, 65, 486, 65], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;box&quot;: [490, 34, 220, 62], &quot;tone&quot;: &quot;mark&quot;, &quot;title&quot;: &quot;VLAN attachment&quot;, &quot;detail&quot;: &quot;VLAN 250&quot;}, {&quot;line&quot;: [600, 98, 600, 128], &quot;tone&quot;: &quot;mark&quot;}, {&quot;line&quot;: [600, 128, 90, 128], &quot;tone&quot;: &quot;mark&quot;}, {&quot;line&quot;: [90, 128, 90, 176], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;text&quot;: &quot;on the worker: dashed boxes are IBM&#x27;s&quot;, &quot;at&quot;: [10, 162], &quot;hand&quot;: true, &quot;tone&quot;: &quot;muted&quot;}, {&quot;box&quot;: [10, 180, 160, 62], &quot;dashed&quot;: true, &quot;title&quot;: &quot;carrier interface&quot;}, {&quot;line&quot;: [174, 211, 196, 211], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;box&quot;: [200, 180, 160, 62], &quot;dashed&quot;: true, &quot;title&quot;: &quot;virtual switch&quot;}, {&quot;line&quot;: [364, 211, 386, 211], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;box&quot;: [390, 180, 160, 62], &quot;tone&quot;: &quot;mark&quot;, &quot;title&quot;: &quot;localnet network&quot;, &quot;detail&quot;: &quot;VLAN 250&quot;}, {&quot;line&quot;: [554, 211, 576, 211], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;box&quot;: [580, 180, 130, 62], &quot;title&quot;: &quot;VM&quot;, &quot;detail&quot;: &quot;its interface&quot;}]}"></svg>
+    </div>
+    <div>
+      <p><b>VNI.</b> A virtual network interface is the VPC-side identity of the VM's interface. It lives on a subnet and holds a private address, a MAC address (the interface's hardware address) and security groups (sets of allow rules).</p>
+      <p><b>VLAN attachment.</b> It connects the VNI to the cluster on a VLAN ID, a number that tags this network's traffic. The localnet network on the cluster side must use the same number.</p>
+      <p><b>IBM's part.</b> When IBM builds a worker, a server in the cluster, it creates two VNIs on it, and the virtualization add-on builds the virtual switch that carries VM traffic. The customer reads them and leaves them alone. IBM says any change to those two VNIs is unsupported and can break the cluster's connectivity.</p>
+      <p><b>Reserved address.</b> The customer can hold an address on the subnet before the VM exists, so it knows the VM's address in advance.</p>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer's network engineer asks who builds the virtual switch on each worker that carries VM traffic to the VPC. What's the answer?</p>
+      <div class="opts">
+        <button class="opt">The customer's administrator, by hand, before it creates the first VM</button>
+        <button class="opt" data-ok>IBM builds it with the cluster; the customer leaves it alone</button>
+        <button class="opt">The VPC, when the customer creates the subnet</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>IBM does. On ROVS the virtual switch and the bridge mapping, which hands the VLAN to the cluster's network, are created for the customer. A standard OpenShift cluster needs an administrator to build them. On ROVS the customer reads the names off the cluster and doesn't rebuild the switch.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · Click through the console</span>
+  <h2>Attach the VNI, then see the VM's interface</h2>
+  <p class="lead">These are real screens. Click where you'd click on the live console. After two misses, the page marks the right place.</p>
+  <div class="tour">
+    <figure class="tstep" data-hot="1.5,39.2,12,5">
+      <div class="shot"><img src="../images/14/vni-attachments-tab.jpg" alt="The VNI attachments tab of a cluster in the IBM Cloud console. Two attachments are listed, with the columns VNI name, Worker node, Can float, Subnet, VLAN ID and Primary IP. An Attach VNIs button sits at the top right of the table." width="1560" height="694"></div>
+      <figcaption>
+        <h3>The customer opens its cluster in the IBM Cloud console. Which entry in the left menu lists the VNIs attached to the cluster?</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. VNI attachments. The Attach VNIs button at the top right adds one.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="28.7,24.1,34.3,5.5">
+      <div class="shot"><img src="../images/14/attach-vni-form.jpg" alt="The Attach virtual network interfaces panel before a subnet is chosen. The text says to select a subnet to see the available VNIs, then select one or more VNIs and give a VLAN ID from 1 to 500, and that VLAN IDs cannot be repeated on different subnets. The Subnet and VLAN ID fields are empty and the Attach button is disabled." width="1560" height="694"></div>
+      <figcaption>
+        <h3>The list of VNIs in the panel is empty. What does the customer choose first?</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. The subnet. The panel then lists the VNIs on that subnet.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="64,24.1,34.3,5.5">
+      <div class="shot"><img src="../images/14/attach-vni-form.jpg" alt="The Attach virtual network interfaces panel before a subnet is chosen. The text says to select a subnet to see the available VNIs, then select one or more VNIs and give a VLAN ID from 1 to 500, and that VLAN IDs cannot be repeated on different subnets. The Subnet and VLAN ID fields are empty and the Attach button is disabled." width="1560" height="694"></div>
+      <figcaption>
+        <h3>Which field has to hold the same number as the VLAN on the cluster's localnet network?</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. VLAN ID. The console accepts 1 to 500, and the panel says VLAN IDs can't repeat on different subnets. IBM's localnet page narrows the range to 2 to 500.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="45.5,80.5,10,16" data-width="760px">
+      <div class="shot"><img src="../images/31/vm-network-interface.jpg" alt="The virtual machine&#x27;s Network interfaces tab. One row: name localnet-net, model virtio, Network my-project/vlan250, a green connected icon, Type Bridge, and a MAC address." width="1568" height="379"></div>
+      <figcaption>
+        <h3>On the VM's own Network tab, which column shows the localnet network it's on?</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. The Network column reads <code>my-project/vlan250</code>: the project and the name of the network. The Type is Bridge, which puts the VM on the subnet as itself, with no address translation.</p></details>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · Two choices</span>
+  <h2>Two choices decide whether it works</h2>
+  <p class="lead">A VM that gets its address can still be cut off. These two settings can cut a VM off.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>Floating or pinned.</b> A pinned attachment ties the VNI to one worker. A floating attachment belongs to the whole cluster and follows the VM between workers in the same zone (an isolated part of an IBM Cloud region). With a pinned attachment, a VM that moves loses its VNI. Neither kind moves between zones.</p>
+      <p><b>Security group rules.</b> A new VPC security group starts empty. A group with no rules drops all traffic in both directions. The VM boots and takes its address, and then it can't reach its own subnet gateway.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>A VM on a localnet network may be live-migrated to another worker in the same zone. How should the customer attach its VNI?</p>
+      <div class="opts">
+        <button class="opt">Pinned to the worker the VM starts on, so its address can't change</button>
+        <button class="opt">It makes no difference inside one zone</button>
+        <button class="opt" data-ok>Floating, so the VNI follows the VM to whichever worker runs it</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Floating. With a pinned attachment the VM loses its VNI when it moves. A floating attachment follows it, within one zone.</p></details>
+    </div>
+    <div class="q">
+      <p>A VM boots with its reserved address, but it can't reach its subnet gateway. The VLAN IDs match, and its VPC security group was created a few minutes ago and hasn't been edited. What's the likely cause?</p>
+      <div class="opts">
+        <button class="opt" data-ok>The group has no rules, so it drops all traffic</button>
+        <button class="opt">The VM needs a public gateway on its subnet before it can reach anything</button>
+        <button class="opt">The VNI should be pinned to one worker, not floating, for the VM to start</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The empty security group. A group with no rules denies all traffic in both directions, so the VM boots and takes its address but can't ping its own subnet gateway. A public gateway is for reaching the internet, and doesn't affect the local gateway.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · When it moves</span>
+  <h2>Three kinds of move, and one of them changes the address</h2>
+  <p class="lead">"The address stays with the VM" is true for some moves and false for others.</p>
+<svg class="sketch" role="img" aria-label="Hand-drawn comparison of three moves. A live migration to another worker in the same zone keeps the address if the VNI is floating. A move to another zone needs the VM shut down first. A migration from VMware onto a localnet network gives the VM a new address."
+        data-drawing="{&quot;w&quot;: 640, &quot;h&quot;: 190, &quot;shapes&quot;: [{&quot;box&quot;: [10, 14, 200, 80], &quot;tone&quot;: &quot;mark&quot;, &quot;title&quot;: &quot;same zone&quot;, &quot;detail&quot;: &quot;another worker&quot;}, {&quot;text&quot;: &quot;address stays&quot;, &quot;at&quot;: [20, 124], &quot;hand&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;text&quot;: &quot;if the VNI floats&quot;, &quot;at&quot;: [20, 150], &quot;hand&quot;: true, &quot;tone&quot;: &quot;muted&quot;}, {&quot;box&quot;: [222, 14, 200, 80], &quot;title&quot;: &quot;another zone&quot;, &quot;detail&quot;: &quot;VM shut down first&quot;}, {&quot;text&quot;: &quot;a VNI can&#x27;t move&quot;, &quot;at&quot;: [232, 124], &quot;hand&quot;: true}, {&quot;text&quot;: &quot;between zones&quot;, &quot;at&quot;: [232, 150], &quot;hand&quot;: true, &quot;tone&quot;: &quot;muted&quot;}, {&quot;box&quot;: [434, 14, 200, 80], &quot;title&quot;: &quot;from VMware&quot;, &quot;detail&quot;: &quot;onto localnet&quot;}, {&quot;text&quot;: &quot;new address&quot;, &quot;at&quot;: [444, 124], &quot;hand&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;text&quot;: &quot;for every VM&quot;, &quot;at&quot;: [444, 150], &quot;hand&quot;: true, &quot;tone&quot;: &quot;muted&quot;}]}"></svg>
+  <p class="watch"><b>Watch for this.</b> A new address means the customer updates DNS, firewall rules, licence bindings and anything else with a hard-coded address. Plan that work before the migration, and size it for every VM.</p>
+  <div>
+    <div class="q">
+      <p>A seller's proposal says: "VMs migrated from VMware onto your VPC subnets keep their IP addresses." What's wrong with that sentence?</p>
+      <div class="opts">
+        <button class="opt" data-ok>On localnet each migrated VM gets a new address; only primary Layer 2 keeps it</button>
+        <button class="opt">Nothing is wrong: the migration tool keeps a VM's address on every network ROVS offers</button>
+        <button class="opt">The address is kept, but only if the customer migrates one zone at a time and in order</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>On localnet the migration tool, the Migration Toolkit for Virtualization, doesn't keep addresses, so each VM gets a new one. Preserve static IPs works only on a primary Layer 2 network (one that replaces the cluster's default network), and only when the source VM is powered on and runs the VMware guest tools. A customer that must keep addresses and also wants VPC addresses has to choose, or split the estate.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 5 · Who can reach it</span>
+  <h2>Who can reach a localnet VM</h2>
+  <p class="lead">The VM's address is a VPC address, so most of the reachability comes from the VPC and not from the cluster.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>Inside the VPC.</b> Other VPC resources reach the VM directly, subject to the security group on its VNI.</p>
+      <p><b>From the data center.</b> Connecting a VPC to a Transit Gateway, IBM's router between networks, announces all of the VPC's address ranges, called prefixes. The VM's address sits inside one, so the customer adds no route for it. When a data center must reach several VPCs, the usual design binds the Direct Link gateway, the entry point of a private circuit from the data center, to a Transit Gateway.</p>
+      <p><b>From the internet.</b> Through a floating IP (a public address) on the VNI, or a public gateway on the subnet for outbound traffic.</p>
+      <p class="watch"><b>Watch for this.</b> A connection also advertises address prefixes that have no subnet in them. The customer audits its VPC's prefixes before connecting, because an unused prefix can collide with a range on-premises.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>A customer's data center is joined to IBM Cloud with Direct Link. Its network team asks whether it must add a route for each localnet VM's address. What's the answer?</p>
+      <div class="opts">
+        <button class="opt">Yes, one route per VM, added to the Direct Link gateway by the customer's network team</button>
+        <button class="opt">No. The cluster sends each VM's address to Direct Link when the VM starts</button>
+        <button class="opt" data-ok>No. Connecting the VPC advertises its address prefixes, and the VM's address is inside one</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>A localnet VM is just another address on a VPC subnet, so reachability comes once the VPC connection is attached. A VM on a Layer 2 network is different: its range exists only inside the cluster, and the VPC needs a custom route in the right routing table before Transit Gateway learns it.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 6 · Check yourself</span>
+  <h2>Three questions</h2>
+  <p class="lead">Answer all three, then read the answer under each.</p>
+  <div>
+    <div class="q" data-check>
+      <p>A localnet VM boots and shows its reserved address. The customer's administrator says that proves the network path works. Is that right?</p>
+      <div class="opts">
+        <button class="opt">Yes: the address came from the VPC, so the whole path from VM to VPC must be working</button>
+        <button class="opt" data-ok>No: VPC DHCP can answer even if the VLAN IDs differ, so test with traffic</button>
+        <button class="opt">Yes, but only for a floating attachment</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>No. An address on its own proves nothing. VPC DHCP can still answer when the VLAN numbers on the two sides differ. A ping to the subnet gateway proves the chain.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A localnet VM must move to a worker in another zone. What happens?</p>
+      <div class="opts">
+        <button class="opt">Live migration works, because the floating VNI follows the VM</button>
+        <button class="opt">The VM live-migrates and takes a new address from the other zone's subnet</button>
+        <button class="opt" data-ok>The VM has to be shut down first: a VNI can't move between zones</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>It has to be shut down. A floating VNI follows the VM only within one zone, and a VNI can't move between zones.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>How does a localnet VM get its address?</p>
+      <div class="opts">
+        <button class="opt" data-ok>VPC DHCP, using the VNI's MAC address, or the guest is set to the address</button>
+        <button class="opt">The cluster hands it out from a pool the customer defines on the network</button>
+        <button class="opt">The migration tool copies it across from the VMware VM's own settings</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>From the VPC. The localnet network hands out nothing itself. The VM asks by DHCP, the standard address-request service, with the VNI's MAC address, or the guest is configured with the reserved address.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You know what happens to the address</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 6.</span></div>
+    <div><span class="label">Remember</span><p>The customer creates a subnet, a VNI, a VLAN attachment and a localnet network, and the VLAN ID must match on both sides. Attach the VNI as floating if the VM will live-migrate. The address follows the VM between workers in one zone, not between zones, and a VM migrated from VMware onto localnet gets a new address. An empty security group drops all traffic.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> If we put a VM on our VPC subnet, does its address stay with it?</p><p><b>A short answer:</b> It does when the VM moves between workers in the same zone, as long as the VM's VNI is attached as floating. It doesn't move between zones: that needs a shutdown. For VMs you migrate from VMware onto a VPC subnet, each one gets a new address, because the migration tool keeps a VMware address only on a primary Layer 2 network, with the source VM powered on and VMware guest tools running. So plan the work of updating DNS, firewall rules and licence bindings. Your data center reaches the VM through Transit Gateway without a route for each VM.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 31, <a href="../31-vm-on-localnet/">Connect a ROVS VM to a VPC subnet with a localnet network</a>, builds this end to end, and chapter 14, <a href="../14-vni-and-vlan-attachments/">Attach a VNI to a ROVS cluster with a VLAN attachment</a>, covers the VNI.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

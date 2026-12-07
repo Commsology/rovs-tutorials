@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three ways to connect VMs · ROVS seller course</title>
+<meta name="description" content="Seller course unit 5.1: the three networks a VM can use on ROVS, what each gives a customer and takes away, and how to pick one.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m5-u1">
+<!-- course-unit sources="10-vpc-networking-overview.md 20-ovn-kubernetes-overview.md 21-understanding-cudn-and-udn.md 24-cudn-layer2-networking.md 32-vm-on-layer2.md 37-migrating-vms-with-mtv.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 5 · Networking</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 1 of Module 5</span>
+      <h1>Three ways to connect VMs</h1>
+      <p class="lead">By the end of this unit you can name the three networks a VM can use on ROVS, say what each gives a customer and takes away, and pick one from what the customer needs.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>6 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <svg class="sketch" role="img" aria-label="Sketch: one virtual machine with three arrows. One arrow leads to a network that gives it an address on a VPC subnet. One leads to a private network that spans the workers. One leads to a network that replaces the default network and supports network rules."
+        data-drawing="{&quot;w&quot;: 420, &quot;h&quot;: 220, &quot;shapes&quot;: [{&quot;box&quot;: [10, 80, 90, 60], &quot;heavy&quot;: true, &quot;title&quot;: &quot;VM&quot;}, {&quot;line&quot;: [104, 100, 200, 40], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;line&quot;: [104, 110, 200, 110], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;line&quot;: [104, 120, 200, 180], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;box&quot;: [206, 18, 205, 46], &quot;title&quot;: &quot;VPC subnet&quot;}, {&quot;box&quot;: [206, 88, 205, 46], &quot;title&quot;: &quot;private segment&quot;}, {&quot;box&quot;: [206, 158, 205, 46], &quot;title&quot;: &quot;replaces the default&quot;}]}"></svg>
+      <p class="hand tilt">In this unit you're a seller preparing for a call with a customer's network team. The team is moving VMs onto ROVS, IBM's Red Hat OpenShift Virtualization Service, and asks how the VMs will connect.</p>
+    </div>
+  </div>
+  <p class="small">The facts in this unit come from tutorial chapters 10, 20, 21, 24, 32 and 37.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · Where a VM starts</span>
+  <h2>Every VM starts on the default network, and a customer can add more</h2>
+  <p class="lead">A VM joins the cluster's own default network. The customer adds other networks when the VM needs something the default doesn't give.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>The default network.</b> Every pod and VM joins it. It is the cluster's own network, and the VM doesn't get an address on a subnet in the customer's VPC (its private network in IBM Cloud) from it.</p>
+      <p><b>Extra networks.</b> An administrator defines an extra network once for the whole cluster. The tutorial chapters call this a ClusterUserDefinedNetwork, or CUDN. It then appears in every project the administrator selects. A project is the OpenShift word for a group of VMs and other objects that one team owns. A UserDefinedNetwork, or UDN, is the same idea for a single project.</p>
+      <p><b>Primary or secondary.</b> A secondary network is an extra interface next to the default one. A primary network replaces the default network for the VMs in a project.</p>
+      <p><b>Three shapes.</b> A localnet network connects a VM to a VPC subnet, a range of addresses inside the VPC. A Layer 2 network is one private segment that spans all workers (the servers in the cluster), so its VMs behave as if they share one switch. A Layer 3 network gives each worker its own address range.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>A customer's network architect proposes a Layer 3 network for its VMs because it is the most scalable. What do you tell the architect?</p>
+      <div class="opts">
+        <button class="opt">Layer 3 works well for VMs as long as the customer keeps all of them in a single zone, where nothing changes</button>
+        <button class="opt" data-ok>Layer 3 isn't for VMs: each worker has its own range, so a migrated VM needs a new address</button>
+        <button class="opt">Layer 3 works for VMs if the customer sets a static address inside each guest and keeps it after a move</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Layer 3 isn't for VMs. Red Hat says OpenShift Virtualization supports only the Layer 2 and localnet shapes. On a Layer 3 network a VM's address comes from the range of the worker it runs on, so a VM that live-migrates (moves while running) to another worker lands in a different range and needs a new address. That leaves two shapes for VMs, and the next steps take them one at a time.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · Localnet</span>
+  <h2>Localnet gives a VM an address on the customer's VPC subnet</h2>
+  <p class="lead">A VM on a localnet network behaves like any other server on that subnet. The VPC does the routing.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+<svg class="sketch" role="img" aria-label="Sketch: a VPC subnet on the left, an arrow to a worker, and a VM on the worker that has an address from that subnet."
+        data-drawing="{&quot;w&quot;: 560, &quot;h&quot;: 200, &quot;shapes&quot;: [{&quot;text&quot;: &quot;customer&#x27;s VPC subnet&quot;, &quot;at&quot;: [14, 26], &quot;hand&quot;: true, &quot;tone&quot;: &quot;muted&quot;}, {&quot;box&quot;: [10, 34, 170, 130], &quot;heavy&quot;: true}, {&quot;text&quot;: &quot;10.240.1.0/24&quot;, &quot;at&quot;: [30, 106], &quot;hand&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;line&quot;: [190, 100, 270, 100], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;text&quot;: &quot;worker&quot;, &quot;at&quot;: [290, 26], &quot;hand&quot;: true, &quot;tone&quot;: &quot;muted&quot;}, {&quot;box&quot;: [280, 34, 270, 130], &quot;heavy&quot;: true}, {&quot;box&quot;: [310, 76, 210, 50], &quot;fill&quot;: &quot;hatch&quot;, &quot;tone&quot;: &quot;mark&quot;, &quot;title&quot;: &quot;VM&quot;, &quot;detail&quot;: &quot;address from the subnet&quot;}]}"></svg>
+      <p><b>What the customer gets.</b> Other VPC resources reach the VM directly. An on-premises network reaches it through Transit Gateway (IBM's router between networks) or Direct Link (a private circuit to the customer's data center) without extra routes, because the VM's address is a VPC address. The customer chooses the VM's address. No single appliance sits in the data path.</p>
+      <p><b>What it gives up.</b> In-cluster network policy (NetworkPolicy, OpenShift's rules for which pods and VMs can talk to each other) doesn't cover this interface. The VPC security group, a set of allow rules, on the VM's virtual network interface (VNI), the VPC-side identity of its interface, controls the traffic instead. The VNI belongs to one zone, so the VM stays in that zone. Unit 5.2 builds the chain from subnet to VM.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>A customer's security team wants to use NetworkPolicy rules to control traffic to a VM that has a localnet interface. What happens?</p>
+      <div class="opts">
+        <button class="opt">The rules apply to every interface on the VM, including the localnet one, as they do for pods</button>
+        <button class="opt">The rules apply, but only if the project also has a Layer 2 network defined next to it</button>
+        <button class="opt" data-ok>They don't reach the localnet interface; the VPC security group on its VNI controls it</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>A NetworkPolicy polices a pod's primary network, which is the default network. Localnet is always a secondary network, so the policy doesn't see it. The VPC security group on the VM's VNI is the control for localnet traffic.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · Secondary Layer 2</span>
+  <h2>A secondary Layer 2 network is a private segment with no way out of its own</h2>
+  <p class="lead">All VMs on the segment talk to each other across all workers. Nothing on it reaches the VPC, the internet or the customer's data center unless the customer adds a path.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+<svg class="sketch" role="img" aria-label="Sketch: two VMs on two different workers joined by one private network segment, with no line leaving the segment."
+        data-drawing="{&quot;w&quot;: 560, &quot;h&quot;: 200, &quot;shapes&quot;: [{&quot;box&quot;: [10, 20, 230, 90], &quot;heavy&quot;: true, &quot;title&quot;: &quot;worker 1&quot;}, {&quot;box&quot;: [30, 56, 110, 44], &quot;fill&quot;: &quot;hatch&quot;, &quot;tone&quot;: &quot;mark&quot;, &quot;title&quot;: &quot;VM&quot;}, {&quot;box&quot;: [320, 20, 230, 90], &quot;heavy&quot;: true, &quot;title&quot;: &quot;worker 2&quot;}, {&quot;box&quot;: [340, 56, 110, 44], &quot;fill&quot;: &quot;hatch&quot;, &quot;tone&quot;: &quot;mark&quot;, &quot;title&quot;: &quot;VM&quot;}, {&quot;line&quot;: [142, 78, 338, 78], &quot;tone&quot;: &quot;mark&quot;}, {&quot;text&quot;: &quot;one private segment&quot;, &quot;at&quot;: [190, 140], &quot;hand&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;text&quot;: &quot;no path out&quot;, &quot;at&quot;: [220, 176], &quot;hand&quot;: true, &quot;tone&quot;: &quot;muted&quot;}]}"></svg>
+      <p><b>What the customer gets.</b> The segment needs no VPC resources: no VNI, no VLAN attachment (both are VPC resources). It spans every worker, and a VM live-migrates without anything moving with it.</p>
+      <p><b>Ways out.</b> A second interface on a localnet network, which needs a VNI for each VM. A router pod (a container that forwards traffic) between the segment and a localnet network, which is a single point of failure that the customer owns. Or a primary Layer 2 network, which step 4 covers.</p>
+      <p class="watch"><b>Watch for this.</b> A VM whose only interface is on the segment can't use the cluster's DNS service or install packages at first boot. And "no path out" isn't "protected": every project that the network selects shares one flat segment with no filtering.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>A customer's database VM sits on a private Layer 2 segment. The security lead applies a NetworkPolicy that denies all incoming traffic in the project, and expects other VMs on the segment to be blocked. What happens?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Other VMs on the segment still reach it: the policy doesn't cover that interface</button>
+        <button class="opt">Other VMs on the segment are blocked, because the policy covers the whole project and every interface</button>
+        <button class="opt">Other VMs are blocked, but only the ones in different projects</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>In the tutorial's test, the policy was in force: an ordinary pod in the same project was blocked by it. Over the Layer 2 interface, every ping got a reply and a web request returned its page. A NetworkPolicy covers the primary network only. On a cluster as delivered, the controls on this segment are the firewall inside each guest, a router at the exit, and which projects the network selects. The segment isn't a security boundary.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · Primary Layer 2</span>
+  <h2>A primary Layer 2 network replaces the default network</h2>
+  <p class="lead">This is the shape where ordinary network policy works on the VM's main interface, and the one where the migration tool can keep a VMware VM's address.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+<svg class="sketch" role="img" aria-label="Sketch: a VM with one interface. The interface sits on a Layer 2 network that replaces the default network. A label says network policy applies here."
+        data-drawing="{&quot;w&quot;: 560, &quot;h&quot;: 180, &quot;shapes&quot;: [{&quot;box&quot;: [10, 30, 150, 100], &quot;heavy&quot;: true, &quot;title&quot;: &quot;VM&quot;}, {&quot;line&quot;: [164, 80, 290, 80], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;box&quot;: [296, 30, 254, 100], &quot;tone&quot;: &quot;mark&quot;, &quot;title&quot;: &quot;primary Layer 2&quot;, &quot;detail&quot;: &quot;replaces the default network&quot;}, {&quot;text&quot;: &quot;network policy applies&quot;, &quot;at&quot;: [310, 158], &quot;hand&quot;: true, &quot;tone&quot;: &quot;mark&quot;}]}"></svg>
+      <p><b>What the customer gets.</b> The cluster hands the VM its address, and the address stays for the life of the VM. NetworkPolicy works on the VM's main interface. A VM on this network reaches the VPC when the cluster advertises the network's address range, which tells the VPC where to send traffic for it, and the VPC has routes to it. That takes more setup than localnet.</p>
+      <p><b>The migration tool.</b> The Migration Toolkit for Virtualization, MTV, keeps a VMware VM's address only on this network. The setting is called Preserve static IPs. It needs the source VM powered on and the VMware guest tools (VMware's software inside the VM) running in it. On localnet and on secondary Layer 2 networks, a migrated VM gets a new address.</p>
+      <p class="watch"><b>Watch for this.</b> A project can join a primary network only when someone creates the project. An existing project can't be switched. Decide this before the migration plan is written.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>A customer wants to move VMs from VMware, keep each VM's IP address, and use ordinary NetworkPolicy rules on each VM's main interface. Which network fits, and what else has to be true?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Primary Layer 2 with Preserve static IPs, with the source VM powered on and running VMware tools</button>
+        <button class="opt">Localnet: the migration tool carries each address across if the source VM is powered on and has VMware tools</button>
+        <button class="opt">A secondary Layer 2 network: the tool carries each address across if VMware tools are installed</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Primary Layer 2 is the only network where Preserve static IPs works, and it's also the only one of the three where NetworkPolicy covers the VM's main interface. IBM states that Preserve static IP doesn't work with secondary networks, and localnet doesn't support it either.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 5 · Choose</span>
+  <h2>Pick a network from what the customer needs</h2>
+  <p class="lead">One cluster can run all three in different projects. The choice is per workload.</p>
+<figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:760px;justify-self:start"><img src="../images/21/three-topologies.drawio.svg" alt="Architecture diagram of the three ways to connect a VM. Way 1: a VM on a localnet network has a real VPC subnet address through a virtual network interface, and the VPC does the routing. Way 2: a VM on a private Layer 2 segment reaches outside only through a router pod or network appliance. Way 3: a VM on a primary Layer 2 network, whose address range the cluster advertises to the VPC." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> The three ways side by side. From tutorial chapter 21.</figcaption>
+</figure>
+  <p class="small" style="padding-top:12px">If you know vSphere, an approximate mapping for orientation, not an IBM statement: localnet is like a port group backed by a VLAN, and a secondary Layer 2 network is like an NSX overlay segment.</p>
+  <div>    <div class="q">
+      <p>A customer wants its migrated VMs to look like the other servers in its VPC. Its data center must reach them over Direct Link, and it accepts new addresses for the VMs. Which network fits?</p>
+      <div class="opts">
+        <button class="opt">A secondary Layer 2 network with a router pod</button>
+        <button class="opt">A primary Layer 2 network</button>
+        <button class="opt" data-ok>Localnet</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Localnet. The VM's address is a real VPC address, so it inherits VPC routing, Transit Gateway and Direct Link. It needs the least new setup. The costs are no in-cluster policy on that interface, one zone, and a new address for each migrated VM.</p></details>
+    </div>
+    <div class="q">
+      <p>A customer wants a router pod or network appliance between a private Layer 2 segment and its VPC. What do you tell the customer about it?</p>
+      <div class="opts">
+        <button class="opt">IBM builds it into the cluster and keeps it running</button>
+        <button class="opt" data-ok>It's a single point of failure that the customer owns</button>
+        <button class="opt">It adds no failure risk, because the segment already spans all workers</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The router pod or appliance is a real single point of failure, and the customer builds and looks after it.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 6 · Check yourself</span>
+  <h2>Three questions</h2>
+  <p class="lead">Answer all three, then read the answer under each.</p>
+  <div>
+    <div class="q" data-check>
+      <p>A VM's only interface is on a secondary Layer 2 network. What can it reach?</p>
+      <div class="opts">
+        <button class="opt">Subnets in the customer's VPC, because the workers themselves sit inside the VPC</button>
+        <button class="opt">The internet, through the cluster's default route and the workers' gateway</button>
+        <button class="opt" data-ok>Other VMs on the same segment, and nothing else without extra setup</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Other VMs on the same segment. The segment gives no route to VPC subnets, the internet, on-premises networks or other Layer 2 networks. A router pod, a second localnet interface or a primary network adds a way out.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>Which of these needs no VPC resources at all: no VNI, no VLAN attachment and no VPC routes?</p>
+      <div class="opts">
+        <button class="opt" data-ok>A secondary Layer 2 network</button>
+        <button class="opt">A localnet network</button>
+        <button class="opt">A primary Layer 2 network that the cluster advertises to the VPC</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>A secondary Layer 2 network. Localnet needs a VNI and a VLAN attachment. A primary Layer 2 network that reaches the VPC needs a routing table and routes there.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A VM has two interfaces: one on the default network and one on a localnet network. A NetworkPolicy is applied in its project. Which interface does it cover?</p>
+      <div class="opts">
+        <button class="opt">Both interfaces, because the policy covers the whole VM</button>
+        <button class="opt" data-ok>Only the interface on the default network</button>
+        <button class="opt">Only the localnet interface, because it's the one with a VPC address</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Only the default-network interface. A NetworkPolicy covers a pod's primary network, and localnet is secondary.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You can pick a network for a VM</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 6.</span></div>
+    <div><span class="label">Remember</span><p>Localnet gives a VM a VPC address, with VPC routing, one zone and no in-cluster policy. A secondary Layer 2 network is a flat private segment with no way out of its own and no policy. A primary Layer 2 network replaces the default network, supports NetworkPolicy and is the only one where the migration tool keeps a VMware address. Layer 3 isn't for VMs.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> How do our VMs connect to the network on ROVS?</p><p><b>A short answer:</b> Every VM starts on the cluster's default network. Beyond that you choose per workload. Localnet gives the VM an address on a subnet in your own VPC, so other VPC services reach it, and your data center reaches it through Transit Gateway or Direct Link. It works in one zone, and in-cluster network policy doesn't cover that interface. A secondary Layer 2 network is a private segment across the workers with no way out of its own and no in-cluster policy. A primary Layer 2 network replaces the default network, supports ordinary network policy, and is the one network where the migration tool can keep a VMware VM's address. One cluster can use all three in different projects.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 21, <a href="../21-understanding-cudn-and-udn/">Choose and configure CUDN and UDN networks on ROVS</a>, sets the three shapes side by side. Chapter 24 covers <a href="../24-cudn-layer2-networking/">Layer 2</a>, and chapter 37 covers <a href="../37-migrating-vms-with-mtv/">the migration tool</a>.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

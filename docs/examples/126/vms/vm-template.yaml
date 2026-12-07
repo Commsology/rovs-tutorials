@@ -1,0 +1,87 @@
+# Virtual machine template for the ROVS (OpenShift Virtualization Service) examples.
+# Do not apply this file directly. deploy-vms.sh fills in the ${...} values and applies it.
+#
+# One CentOS Stream 9 VM, 1 vCPU, 2 Gi RAM, 30 Gi disk, one interface on the Layer 2
+# Primary network ${NETWORK_NAME}. The VM gets its address from the UDN by DHCP.
+# cloud-init installs darkhttpd and serves a page on 8080.
+---
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: "${VM_NAME}"
+  namespace: "${VM_NAMESPACE}"
+  labels:
+    app: "${VM_NAME}"
+    vm.kubevirt.io/template: "centos-stream9-server-small"
+    vm.kubevirt.io/template.namespace: openshift
+spec:
+  dataVolumeTemplates:
+    - apiVersion: cdi.kubevirt.io/v1beta1
+      kind: DataVolume
+      metadata:
+        name: "${VM_NAME}-rootdisk"
+      spec:
+        sourceRef:
+          kind: DataSource
+          name: "centos-stream9"
+          namespace: openshift-virtualization-os-images
+        storage:
+          resources:
+            requests:
+              storage: 30Gi
+  runStrategy: RerunOnFailure
+  template:
+    metadata:
+      annotations:
+        vm.kubevirt.io/flavor: "small"
+        vm.kubevirt.io/os: "centos-stream9"
+        vm.kubevirt.io/workload: "server"
+      labels:
+        kubevirt.io/domain: "${VM_NAME}"
+        kubevirt.io/size: "small"
+    spec:
+      domain:
+        cpu:
+          cores: 1
+          sockets: 1
+          threads: 1
+        devices:
+          disks:
+            - disk:
+                bus: virtio
+              name: rootdisk
+            - disk:
+                bus: virtio
+              name: cloudinitdisk
+          interfaces:
+            - binding:
+                name: l2bridge
+              name: "${NETWORK_NAME}"
+              model: virtio
+          networkInterfaceMultiqueue: true
+          rng: {}
+        memory:
+          guest: "2Gi"
+      hostname: "${VM_NAME}"
+      networks:
+        - name: "${NETWORK_NAME}"
+          pod: {}
+      terminationGracePeriodSeconds: 180
+      volumes:
+        - dataVolume:
+            name: "${VM_NAME}-rootdisk"
+          name: rootdisk
+        - cloudInitNoCloud:
+            userData: |-
+              #cloud-config
+              user: admin
+              password: "${VM_PASSWORD}"
+              chpasswd: { expire: False }
+              ssh_authorized_keys:
+                - "${SSH_PUBKEY}"
+              runcmd:
+                - [ dnf, install, -y, epel-release ]
+                - [ dnf, install, -y, iperf3, nmap-ncat, darkhttpd ]
+                - [ sh, -c, "echo hello from ${VM_NAME} > /var/tmp/index.html" ]
+                - [ sh, -c, "darkhttpd /var/tmp --port 8080 --daemon" ]
+          name: cloudinitdisk

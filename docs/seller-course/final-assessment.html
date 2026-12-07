@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Final assessment · ROVS seller course</title>
+<meta name="description" content="Seller course final assessment: twenty scenario questions from all nine modules. The pass mark is 80 percent, which is 16 of 20.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="final">
+<!-- course-unit sources="00-introduction.md 02-exploring-your-cluster.md 04-ordering-a-rovs-cluster.md 05-the-virtualization-addon.md 06-rovs-limits-and-when-not-to-use-it.md 20-ovn-kubernetes-overview.md 21-understanding-cudn-and-udn.md 35-vm-storage-with-odf.md 37-migrating-vms-with-mtv.md 43-backup-and-snapshots.md 44-resource-management.md 46-updates-and-maintenance.md 53-disaster-recovery.md 78-odf-storage-performance.md 83-regional-dr-operations.md 105-oadp-backup-for-rovs-vms.md 116-vm-encryption-and-security-checklist.md 128-monitor-vms-with-the-ibm-cloud-monitoring-cluster-agent.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Final assessment</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Final assessment</span>
+      <h1>Final assessment</h1>
+      <p class="lead">Twenty questions from all nine modules. Each one describes something a customer says or does. You pass with 16 right, which is 80%.</p>
+      <div class="facts"><span>About 25 minutes</span><span>20 questions</span><span>Pass mark 16 of 20</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+<svg class="sketch" role="img" aria-label="Sketch: a box that reads 16 of 20 with an arrow to a box that reads pass, and a dashed box below that reads under 16, revisit the units named in the answers."
+        data-drawing="{&quot;w&quot;: 420, &quot;h&quot;: 220, &quot;shapes&quot;: [{&quot;box&quot;: [10, 24, 150, 70], &quot;heavy&quot;: true, &quot;title&quot;: &quot;16 of 20&quot;, &quot;detail&quot;: &quot;80%&quot;}, {&quot;line&quot;: [168, 59, 246, 59], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;box&quot;: [256, 24, 150, 70], &quot;heavy&quot;: true, &quot;tone&quot;: &quot;mark&quot;, &quot;title&quot;: &quot;pass&quot;, &quot;detail&quot;: &quot;course done&quot;}, {&quot;line&quot;: [85, 100, 85, 134], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;muted&quot;}, {&quot;box&quot;: [10, 138, 396, 58], &quot;dashed&quot;: true, &quot;title&quot;: &quot;under 16&quot;, &quot;detail&quot;: &quot;revisit the units each answer names&quot;}]}"></svg>
+      <p class="hand tilt">In this assessment you're a seller, customer success manager, technical account manager or partner in front of customers. Pick the answer you'd stand behind. The reveal under each question names the unit to go back to.</p>
+    </div>
+  </div>
+  <p class="small">ROVS is Red Hat OpenShift Virtualization Service on IBM Cloud. Every question rests on facts the units teach, from the tutorial chapters this page cites. The page shows your score when you have answered all 20, and you compare it with 16.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · Modules 1 and 2 · Positioning and deployment</span>
+  <h2>Customers ask who owns what, and what to prepare</h2>
+  <p class="lead">Answer all 4, then read the answer under each.</p>
+  <div>
+    <div class="q" data-check>
+      <p>After a cluster update, the OADP backup operator that a customer installed shows an error. The customer's manager says IBM looks after the operators on a ROVS cluster, and asks IBM to fix it. What do you tell the manager?</p>
+      <div class="opts">
+        <button class="opt">IBM owns it, but only after the customer registers the operator with the virtualization add-on</button>
+        <button class="opt">IBM owns every operator on a ROVS cluster, so it opens a support case and IBM repairs it</button>
+        <button class="opt" data-ok>IBM's add-on looks after three operators. OADP isn't one of them, so the customer owns it</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The virtualization add-on installs and updates three operators: OpenShift Virtualization, NMState and Node Maintenance. OADP installs from OperatorHub like any other operator, so the customer is responsible for updating, monitoring and repairing it.</p><p>Revisit unit 1.1, <a href="m1-u1-what-rovs-is-and-who-is-responsible-for-what.html">What ROVS is, and who is responsible for what</a>.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer already pays for OpenShift entitlements and wants ROVS to use them, so that it pays no second licence. What do you tell it?</p>
+      <div class="opts">
+        <button class="opt" data-ok>ROVS accepts no bring-your-own licence, so for its entitlement it needs a standard cluster</button>
+        <button class="opt">That works: the customer enters its entitlement in the entitlement field when it creates the cluster</button>
+        <button class="opt">That works for Cloud Pak entitlements, but plain OpenShift ones are refused by the order form</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>OVE is the only licence ROVS offers, charged per instance-hour per bare metal worker. There's no bring-your-own licence, no Cloud Pak entitlement, and the entitlement parameter can't be used when creating a ROVS cluster. A customer that wants to use its own entitlement orders a standard cluster.</p><p>Revisit unit 1.3, <a href="m1-u3-rovs-or-roks-with-openshift-virtualization.html">ROVS or ROKS with OpenShift Virtualization: when to choose each</a>.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>The admin of a customer's new ROVS cluster lists the nodes, sees three workers and no control-plane node, and asks whether to raise a support case. What do you tell the admin?</p>
+      <div class="opts">
+        <button class="opt">Yes: a cluster with no control-plane node didn't finish installing, and only IBM can repair a cluster in that state</button>
+        <button class="opt" data-ok>No: IBM runs the control plane outside the cluster. Check Master status in the IBM Cloud console</button>
+        <button class="opt">Yes, but only if the OpenShift console also reports its authentication operator as degraded</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>IBM runs the control plane in its own account, so it isn't a node the customer can list. The authentication server is missing from the cluster for the same reason. The customer checks the control plane as Master status in the IBM Cloud console.</p><p>Revisit unit 2.3, <a href="m2-u3-how-to-check-a-new-cluster-is-healthy.html">How to check a new cluster is healthy</a>.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer's address plan puts its worker subnets in 172.18.0.0/16. What do you tell its cloud team before it orders?</p>
+      <div class="opts">
+        <button class="opt">That's fine if each subnet has 256 addresses, which IBM recommends for every worker subnet</button>
+        <button class="opt">That's fine: only the pod and service networks need ranges that avoid the customer's own plan</button>
+        <button class="opt" data-ok>Choose another range, because the cluster reserves 172.18.0.0/16 and three other ranges</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Worker subnets must avoid four ranges that the cluster reserves: 172.16.0.0/16, 172.18.0.0/16, 172.19.0.0/16 and 172.20.0.0/16. The customer checks its address plan against them before the order.</p><p>Revisit unit 2.1, <a href="m2-u1-what-you-need-before-you-order.html">What you need before you order</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · Modules 3 and 4 · Compute and storage</span>
+  <h2>Customers ask about sizing, updates, snapshots and speed</h2>
+  <p class="lead">Answer all 4, then read the answer under each.</p>
+  <div>
+    <div class="q" data-check>
+      <p>A customer's vSphere inventory works out at 20 workers for storage, 18 for memory and 6 for CPU. How many workers does it order?</p>
+      <div class="opts">
+        <button class="opt" data-ok>22: the largest answer, which is 20 for storage, plus two spare workers</button>
+        <button class="opt">44, because one cluster has to meet all three limits, so the answers add up</button>
+        <button class="opt">20, because the largest answer is enough and a spare isn't needed with three copies of the data</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>22. The cluster has to meet all three limits at once, so the largest answer decides, and the method adds two spare workers because replacing a bare metal worker takes hours. The answers aren't added together.</p><p>Revisit unit 3.1, <a href="m3-u1-flavor-families-and-how-to-size-a-cluster.html">Flavor families and how to size a cluster</a>.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>IBM announces a patch update for the virtualization components of a customer's cluster. The customer's change board asks which date it should book to approve the update. What do you tell the board?</p>
+      <div class="opts">
+        <button class="opt">Book a date at least a week out, then approve the update in the console's operator list</button>
+        <button class="opt" data-ok>None: patches apply by themselves after a week's notice. The customer plans its worker reloads</button>
+        <button class="opt">Book a date and start the update from the IBM Cloud command line, cluster first and then the add-on</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The add-on owns those operators, and IBM applies patch updates automatically with at least a week's notice. The customer doesn't approve them. What the customer plans is when each worker is reloaded, one at a time, and a minor upgrade, which is the case that needs a command.</p><p>Revisit unit 3.3, <a href="m3-u3-node-maintenance-and-updates.html">Node maintenance and updates</a>.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer's reporting database slows its neighbors on shared storage. In vSphere it would cap that disk at a set number of operations a second. What can the customer do on ROVS?</p>
+      <div class="opts">
+        <button class="opt">Set the cap in the Data Foundation console, under the storage cluster's performance settings</button>
+        <button class="opt">Set an operations limit in the VM's disk definition, which every disk has</button>
+        <button class="opt" data-ok>No supported cap was found. It gives that workload its own disks or its own cluster</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The VM's disk has no limit field, and no Red Hat or IBM page says the ODF console sets a per-disk limit. To keep a noisy workload from its neighbors, the customer gives it its own disks or its own cluster, with capacity sized for it.</p><p>Revisit unit 4.3, <a href="m4-u3-how-fast-the-storage-is-and-what-tunes-it.html">How fast the storage is and what tunes it</a>.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer takes a snapshot of each VM while it runs, before every patch, and plans to roll back with it. What's wrong with that plan?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Red Hat says only an offline snapshot can be restored, so a running VM's snapshot may be no use</button>
+        <button class="opt">Nothing: a snapshot of a running VM can be restored while the VM keeps running, as in vSphere</button>
+        <button class="opt">Snapshots of running VMs can't be made at all, so each one the admin takes is silently empty and unusable</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Red Hat's 4.21 documentation says: "You can only restore from an offline VM snapshot." A restore also needs the VM stopped. A snapshot of a running VM can be made, and nothing warns that it isn't a restore source until someone tries.</p><p>Revisit unit 4.2, <a href="m4-u2-snapshots-and-clones.html">Snapshots and clones</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · Modules 5 and 6 · Networking, operators and migration</span>
+  <h2>Customers ask about networks, packet sizes and the migration toolkit</h2>
+  <p class="lead">Answer all 4, then read the answer under each.</p>
+  <div>
+    <div class="q" data-check>
+      <p>A customer wants each VM to have an address on its VPC subnet, and also wants ordinary NetworkPolicy rules to control the traffic to that VM. What do you tell it?</p>
+      <div class="opts">
+        <button class="opt">The rules cover every interface the VM has, so one rule set controls both of its networks at the same time</button>
+        <button class="opt" data-ok>The rules don't cover a localnet interface, which attaches a VM to a VPC subnet. Its traffic is controlled by the VPC security group</button>
+        <button class="opt">Both work, provided the project also holds a secondary Layer 2 network next to the localnet one</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>A NetworkPolicy covers a pod's primary network, and localnet is always a secondary network. The VPC security group on the VM's virtual network interface is the control for localnet traffic.</p><p>Revisit unit 5.1, <a href="m5-u1-three-ways-to-connect-vms.html">Three ways to connect VMs</a>.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer's draft proposal promises that jumbo packets, which are larger than the usual 1500 bytes, will cross its Direct Link to the data center unchanged. What do you do?</p>
+      <div class="opts">
+        <button class="opt">Leave it in, but cut the promise to 8900 bytes, which every overlay path carries</button>
+        <button class="opt">Leave it in: ROVS workers use 9000-byte packets, so every path to them carries jumbo packets</button>
+        <button class="opt" data-ok>Take it out until IBM confirms it, because no result covers large packets over Direct Link</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The course has no measured result for packet size on a path through a VPN or Direct Link to the customer's own network. A proposal states the two fixed values, 9000 on the workers and 8900 on the overlay, and asks IBM before it promises more.</p><p>Revisit unit 5.3, <a href="m5-u3-the-fixed-mtu-settings-and-why-they-matter.html">The fixed MTU settings and why they matter</a>.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer's team picks the first storage class in the migration plan's list for its VM disks, and the plan runs with no warning. What's the risk?</p>
+      <div class="opts">
+        <button class="opt" data-ok>The general class isn't validated for VM disks, and the plan doesn't warn about it</button>
+        <button class="opt">None: the plan accepts only classes that IBM has validated for VM disks, so a warning would have shown</button>
+        <button class="opt">The plan fails at the cutover, because only the class whose name ends in virtualization can be read</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>VM disks should go to the class made for them, whose name ends in virtualization. On the course's cluster, two plans named the general class instead. Nothing failed and nothing warned, and IBM says the general class is not explicitly validated for virtual machine workload operations.</p><p>Revisit unit 6.2, <a href="m6-u2-what-the-migration-toolkit-does-and-how-a-migration-is-planned.html">What the Migration Toolkit for Virtualization does, and how a migration is planned</a>.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A migration plan shows Succeeded, and the customer's team plans to delete the VMware copies that afternoon. What do you tell it?</p>
+      <div class="opts">
+        <button class="opt">Go ahead: Succeeded means the VM was copied and its service is working on the cluster</button>
+        <button class="opt" data-ok>Wait: check the VM's address, DNS and guest agent, and add access rules and backup first</button>
+        <button class="opt">Go ahead, but only after the VM has been running on the cluster for a full day without any error</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Succeeded means the VM was copied, not that the service works. If the VM got a new address, DNS has to change, and without the guest agent the console can't show the address. Deleting the VMware copy first leaves no way back.</p><p>Revisit unit 6.3, <a href="m6-u3-demo-a-vmware-to-rovs-migration.html">Demo: a VMware-to-ROVS migration</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · Modules 7 and 8 · Protection and integrations</span>
+  <h2>Customers ask whether they are protected, and what is encrypted and monitored</h2>
+  <p class="lead">Answer all 5, then read the answer under each.</p>
+  <div>
+    <div class="q" data-check>
+      <p>A customer's report shows 52 weekly OADP backups, all Completed. Each takes a few hundred kilobytes in the bucket. What does that suggest?</p>
+      <div class="opts">
+        <button class="opt">The backups are working: a Completed status means the whole VM was copied out</button>
+        <button class="opt">The backups are small because the data is compressed and deduplicated, so the disks are safely in the bucket</button>
+        <button class="opt" data-ok>Snapshot data movement was off, so each backup holds metadata only and the disks stay in the cluster</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>In the demo, the backup without snapshot data movement left 433 KB of metadata in the bucket and showed Completed. With it, about 1 GB reached the bucket for a 5 GiB disk. A few hundred kilobytes means the disk stayed in the cluster.</p><p>Revisit unit 7.2, <a href="m7-u2-demo-back-up-and-restore-with-oadp.html">Demo: back up and restore with OADP</a>.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer's cluster is lost. It had ODF's three copies of each disk, nightly snapshots and no other copy. What can it restore?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Nothing of its VMs: the copies and the snapshots sat on the lost cluster's own workers</button>
+        <button class="opt">The VMs from the nightly snapshots, because snapshots are stored apart from the VMs on a separate storage service</button>
+        <button class="opt">The VMs from ODF's third copy, which is kept on a worker in the same cluster's other zone</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>ODF's copies cover a worker failing, and snapshots sit on the same storage as the VM. Both go down with the cluster. A backup has to leave the cluster, and the region too.</p><p>Revisit unit 7.1, <a href="m7-u1-four-layers-of-protection.html">Four layers of protection</a>.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer with Regional DR had a fix pack reload its production workers, and the VMs kept running. A month later it needs to fail over. What might it find?</p>
+      <div class="opts">
+        <button class="opt">Nothing unusual: replication carries on through a worker reload while the VMs keep running</button>
+        <button class="opt" data-ok>Regional DR replication stopped silently, because the reload can remove the labels the clusters use to talk</button>
+        <button class="opt">The failover button is disabled until the hub cluster has been reloaded as well</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>IBM documents that worker upgrades can remove the labels the two clusters use to talk, and replication then stops with no alarm. The customer's team checks after every reload, or finds at the failover that the second cluster's data is weeks old.</p><p>Revisit unit 7.3, <a href="m7-u3-a-two-region-disaster-recovery-design.html">A two-region disaster recovery design</a>.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer kept the order form's encryption defaults and tells its auditor that all the VM disks held in ODF are encrypted at rest. Is that right?</p>
+      <div class="opts">
+        <button class="opt">Yes: the key is in Key Protect, which encrypts every disk that the cluster's key is attached to</button>
+        <button class="opt">Yes: the form's cluster encryption covers everything that the cluster stores, including the VM disks held in ODF</button>
+        <button class="opt" data-ok>No: cluster encryption covers secrets. ODF at rest is a separate setting with its own key service</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Cluster encryption covers the cluster's secrets. Encrypting the ODF storage is its own add-on setting, off by default, and it needs IBM Hyper Protect Crypto Services, not Key Protect. The customer can also encrypt inside the guest.</p><p>Revisit unit 8.1, <a href="m8-u1-access-and-encryption-iam-key-protect-and-secrets-manager.html">Access and encryption: IAM, Key Protect and Secrets Manager</a>.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer turned on IBM Cloud Monitoring's five recommended alerts. An admin stopped a VM overnight, and nobody was told. Why?</p>
+      <div class="opts">
+        <button class="opt" data-ok>One alert ignores stopped VMs, and an alert with no notification channel sends nothing</button>
+        <button class="opt">Alerts only work for VMs that run their own monitoring agent inside the guest operating system</button>
+        <button class="opt">The alerts notify only when a whole worker is down, never for a single VM on it</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The alert named Virtual Machine Instances Not Running ignores a VM that someone stopped, and an alert with no notification channel shows in the console but sends nothing. The cluster agent needs nothing inside the VM.</p><p>Revisit unit 8.2, <a href="m8-u2-monitoring-logging-and-transit-gateway.html">Monitoring, logging and Transit Gateway</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 5 · Module 9 · Pre-sales engagement</span>
+  <h2>The calls where you qualify, answer and propose</h2>
+  <p class="lead">Answer all 3, then read the answer under each.</p>
+  <div>
+    <div class="q" data-check>
+      <p>On a first call, a customer lists what it wants to move. Which item means ROVS isn't right for that workload?</p>
+      <div class="opts">
+        <button class="opt">Its Windows Server VMs, because on ROVS the customer provides and manages the Windows licences</button>
+        <button class="opt" data-ok>Its production SAP HANA system, because SAP doesn't support HANA on OpenShift Virtualization</button>
+        <button class="opt">Its RHEL VMs, because every RHEL guest on a ROVS cluster needs a subscription of its own</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>SAP doesn't support SAP HANA or SAP business applications on OpenShift Virtualization at any tier, so production SAP needs PowerVS, RISE with SAP on PowerVS, or VPC with SAP-certified profiles. Windows and RHEL licences are costs the customer plans for, and they don't rule ROVS out.</p><p>Revisit unit 9.1, <a href="m9-u1-discovery-the-questions-that-qualify-a-rovs-deal.html">Discovery: the questions that qualify a ROVS deal</a>.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer reads the order form's total as its monthly cost and wants to use it as its budget. What do you tell it?</p>
+      <div class="opts">
+        <button class="opt">It covers only the licence fee, so the workers and the storage come on top of it</button>
+        <button class="opt">It's the full cost, because the form lists the workers, the licence, the storage and every service switched on</button>
+        <button class="opt" data-ok>The total leaves out networking, bandwidth and usage-based charges, so the real cost is higher</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The estimate covers the workers, the OVE licence fee and ODF. It leaves out networking, bandwidth and every usage-based charge, including logging, monitoring and protection. A backup tool, any second cluster and the guest licences come on top in a real proposal.</p><p>Revisit unit 9.2, <a href="m9-u2-common-objections-and-honest-answers.html">Common objections and honest answers</a>.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A seller's draft proposal says the customer can change its storage choice, its subnet sizes, and whether storage spans one zone or three, after go-live. What do you do?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Remove it: those are fixed at order, and a change means a new cluster</button>
+        <button class="opt">Keep it, but add that IBM Support makes the change for an extra charge</button>
+        <button class="opt">Keep it for the zones and subnet sizes, and remove it only for the storage choice</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The storage choice, whether storage spans one zone or three, the pod and service networks and the size of a subnet are settled at order time. IBM documents no way to change them, and the fix is a new cluster. The customer can still change the number of workers, its worker pools, add zones, change the cluster version and its security group rules.</p><p>Revisit unit 9.3, <a href="m9-u3-from-qualified-to-proposal.html">From qualified to proposal</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Assessment complete</span>
+  <h2>Your score</h2>
+  <div class="done">
+    <div><span class="label">Your score</span><span class="score" data-score>–</span><span class="small">Out of 20. It shows here when you have answered every question.</span></div>
+    <div><span class="label">Pass mark</span><p>You pass with 80%, which is 16 of 20. The page shows the score and doesn't mark pass or fail itself, so compare it with 16.</p></div>
+    <div><span class="label">If you scored under 16</span><p>Open the unit named under each answer you missed, read it again, and take the assessment once more. The questions keep their order, and the answers move.</p></div>
+    <div><span class="label">Read more</span><p>The <a href="../">tutorials</a> behind this course cover every topic in more depth. Each unit ends with a chapter to read next.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

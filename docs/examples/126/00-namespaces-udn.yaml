@@ -1,0 +1,63 @@
+# Namespaces and Layer 2 Primary networks. The VMs in vms/ run on these networks.
+# Apply once per cluster:
+#   oc apply -f 00-namespaces-udn.yaml
+#
+# The namespace label k8s.ovn.org/primary-user-defined-network is immutable and must exist
+# when the namespace is created. VMs in these namespaces get their IP from the UDN subnet.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: green
+  labels:
+    k8s.ovn.org/primary-user-defined-network: ""
+---
+apiVersion: k8s.ovn.org/v1
+kind: ClusterUserDefinedNetwork
+metadata:
+  name: green-net
+  labels:
+    advertise: "true" # picked up by the RouteAdvertisements object from chapter 127, Step 1
+spec:
+  namespaceSelector:
+    matchExpressions:
+      - key: kubernetes.io/metadata.name
+        operator: In
+        values:
+          - green
+  network:
+    topology: Layer2
+    layer2:
+      role: Primary
+      subnets:
+        - 10.203.0.0/24
+      ipam:
+        lifecycle: Persistent
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: white
+  labels:
+    k8s.ovn.org/primary-user-defined-network: ""
+---
+apiVersion: k8s.ovn.org/v1
+kind: ClusterUserDefinedNetwork
+metadata:
+  name: white-net
+  labels:
+    advertise: "true"
+spec:
+  namespaceSelector:
+    matchExpressions:
+      - key: kubernetes.io/metadata.name
+        operator: In
+        values:
+          - white
+  network:
+    topology: Layer2
+    layer2:
+      role: Primary
+      subnets:
+        - 10.203.1.0/24
+      ipam:
+        lifecycle: Persistent

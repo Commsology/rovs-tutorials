@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Managing many clusters with ACM, and automating with Ansible · ROVS seller course</title>
+<meta name="description" content="Seller course unit 8.3: what ACM and Ansible add to ROVS, what each costs the customer, and what has to be in place before either works.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m8-u3">
+<!-- course-unit sources="04-ordering-a-rovs-cluster.md 47-observability-and-logging.md 55-ansible-for-vms.md 79-regional-dr-build-clusters-and-hub.md 111-create-and-power-vms-with-ansible.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 8 · Integrations</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 3 of Module 8</span>
+      <h1>Managing many clusters with ACM, and automating with Ansible</h1>
+      <p class="lead">By the end of this unit you can say what Red Hat Advanced Cluster Management and Ansible add to ROVS, what each costs the customer, and what has to be in place before either works.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>6 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <svg class="sketch" role="img" aria-label="Sketch: a hub box above two cluster boxes with arrows down to each, and an Ansible box on the right with an arrow to one cluster."
+        data-drawing="{&quot;w&quot;: 420, &quot;h&quot;: 220, &quot;shapes&quot;: [{&quot;box&quot;: [100, 10, 150, 50], &quot;tone&quot;: &quot;mark&quot;, &quot;title&quot;: &quot;hub&quot;}, {&quot;line&quot;: [140, 64, 80, 130], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;line&quot;: [210, 64, 270, 130], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;box&quot;: [10, 134, 130, 60], &quot;heavy&quot;: true, &quot;title&quot;: &quot;cluster 1&quot;}, {&quot;box&quot;: [210, 134, 130, 60], &quot;heavy&quot;: true, &quot;title&quot;: &quot;cluster 2&quot;}, {&quot;box&quot;: [300, 10, 110, 44], &quot;title&quot;: &quot;Ansible&quot;}, {&quot;line&quot;: [356, 58, 300, 130], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;muted&quot;}]}"></svg>
+      <p class="hand tilt">In this unit you're a seller preparing for a customer with several ROVS clusters (ROVS is Red Hat OpenShift Virtualization Service on IBM Cloud) in different regions. The customer asks how to manage them as one estate and how to create VMs with automation instead of by hand.</p>
+    </div>
+  </div>
+  <p class="small">The facts in this unit come from tutorial chapters 4, 47, 55, 79 and 111.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · ACM</span>
+  <h2>ACM manages many clusters from one hub, and it's a separate purchase</h2>
+  <p class="lead">Red Hat Advanced Cluster Management, ACM, runs on one cluster called the hub. The hub manages the other clusters, called managed clusters.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+<figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:760px;justify-self:start"><img src="../images/79/regional-dr-layout.drawio.svg" alt="Architecture diagram of three clusters. Two managed ROVS clusters sit in two different regions, one running VMs and one waiting as the recovery site, with Ceph storage mirroring between them. A separate hub cluster runs Red Hat Advanced Cluster Management and directs failover between the two. The hub runs no VMs." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> A hub managing two ROVS clusters. From tutorial chapter 79.</figcaption>
+</figure>
+      <p><b>What it adds.</b> One place to see and manage several clusters. Multi-cluster observability gathers each cluster's metrics, with ready-made VM dashboards and a right-sizing view. Multi-cluster observability is off until the customer enables it, and it needs object storage. The hub also directs failover in the two-region design in Module 7. If you know VMware, an approximate mapping for orientation, not an IBM statement: it's like Aria Operations reporting across several vCenters.</p>
+      <p><b>What it costs.</b> ACM is licensed separately. It sits in neither the ROVS licence nor a full OpenShift licence.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>A customer asks whether ACM comes with the ROVS price. What's the accurate answer?</p>
+      <div class="opts">
+        <button class="opt">Yes: the ROVS licence includes ACM for the clusters it covers</button>
+        <button class="opt" data-ok>No. ACM is a separate purchase, outside both licences</button>
+        <button class="opt">Yes, but only on clusters that run in three zones across one region</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>No. IBM's licence comparison lists ACM under neither the ROVS licence nor the full OpenShift licence, so it's a separate purchase whichever cluster type the customer buys.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · The hub</span>
+  <h2>The hub is its own cluster, and it has prerequisites</h2>
+  <p class="lead">The add-on that installs ACM can report that it's ready when nothing was installed.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>A separate cluster.</b> Red Hat's design needs a third cluster for the hub, and the hub runs no VMs. The ROVS order flow has a plan, ACM for Virtualization, that makes the new cluster the hub. The chapter leaves it unselected on a cluster that will run VMs. IBM marks that plan "Coming soon", so confirm with IBM what it covers.</p>
+      <p><b>The IBM add-on.</b> IBM says ACM on an IBM Cloud cluster is installed with the ACM add-on, and that installing it from OperatorHub, OpenShift's catalogue of installable software, isn't supported. The add-on needs a billing plan and the customer's acceptance of the licence.</p>
+      <p><b>Trusted profile first.</b> The hub needs an IBM Cloud access management (IAM) trusted profile, an identity the cluster uses instead of an API key for its resources, before the add-on goes in. Once added to a cluster, a trusted profile can't be removed, and the cluster can't go back to using an API key.</p>
+      <p><b>Size.</b> IBM's general minimum is three workers (the cluster's servers) with 6 vCPU and 64 GB each. For Regional DR, the two-region design from Module 7, IBM states a higher minimum, 16 vCPU and 64 GB.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>The ACM add-on on a customer's hub shows "Addon Ready". Can the customer start importing clusters?</p>
+      <div class="opts">
+        <button class="opt">Yes: Ready means the add-on installed ACM, and the hub is running</button>
+        <button class="opt">Yes, once the customer accepts the licence again in the add-on settings</button>
+        <button class="opt" data-ok>Not yet: the add-on can report Ready with nothing installed</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Check the hub object. On one shared test cluster the add-on reported Ready while no ACM operator existed. The reliable check is that the hub's main object, the MultiClusterHub, shows Running.</p></details>
+    </div>
+    <div class="q">
+      <p>Why should a customer decide carefully before adding a trusted profile to a cluster?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Once added, it can't be removed, and the cluster can't go back to an API key</button>
+        <button class="opt">It has to be renewed every 90 days, and the cluster stops working if the renewal lapses</button>
+        <button class="opt">It limits the cluster to one region, so the customer can't use it for failover later</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>IBM says that once a trusted profile is added to a cluster it can't be removed, and the customer can't resume using an API key for its resources.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · Ansible</span>
+  <h2>Ansible creates VMs from a request, and it runs outside the cluster</h2>
+  <p class="lead">Ansible, Red Hat's automation tool, automates VM creation, power operations and deletion. The customer installs and licenses it. IBM doesn't manage any part of it.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>What it does.</b> A collection (a bundle of Ansible modules) creates a VM, powers it on and off, waits for it and deletes it. The collection signs in to the cluster as a service account, an OpenShift identity for a program. Ansible Automation Platform, AAP, adds a request form, called a survey, and an approval step. If you know VMware, an approximate mapping for orientation, not an IBM statement: that's like a vRealize Automation catalogue item with an approval policy.</p>
+      <p><b>Who installs it.</b> The customer. There's no add-on to switch on and no IBM-managed part. AAP needs a separate Red Hat subscription. Red Hat's certified collection comes from Automation Hub and needs a subscription. The upstream collection, kubevirt.core, is public.</p>
+      <p><b>Where it runs.</b> Not on the ROVS cluster. The tutorial's reading of the ROVS licence is that hosting AAP there is container-based user application hosting, which the licence doesn't cover. AAP runs elsewhere and calls the cluster's API, the address programs use to control it.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>A customer wants to install AAP on its ROVS cluster. What do you tell the customer?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Run it elsewhere: on the cluster it's user application hosting, outside the licence</button>
+        <button class="opt">That's fine: it's an infrastructure component for the VMs, so the ROVS licence covers it</button>
+        <button class="opt">That's fine if the customer first turns on the IBM-managed Ansible add-on in the console</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Run AAP on another host or cluster and point it at the ROVS cluster's API. There is no IBM-managed Ansible add-on. The licence point is the tutorial's reading of IBM's licence table, so confirm it with IBM for a contract.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · What a request needs</span>
+  <h2>What an automated VM request needs to work</h2>
+  <p class="lead">Three things catch automation that works in a test and fails in production.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>The right grants.</b> The automation signs in as a service account with only the rights it needs. Giving it the cluster's top administrator role is more than the job needs. A single edit role in one project fails on the first task if the job must create a project, because creating a project is a cluster-wide right. It also needs to read the boot images, which sit in a different project.</p>
+      <p><b>Ready isn't booted.</b> "Ready" means the pod that runs the VM, called the launcher, is up. The guest is still booting, and its address appears only when the guest agent, a small program inside the VM, reports it. Automation that needs the address waits for the guest agent. The default wait is 120 seconds, which a slow disk clone can exceed. The task then fails although the VM starts.</p>
+      <p><b>Cleanup.</b> Deleting a VM deletes the disks its own template created. A disk created separately and any snapshots stay, and keep costing storage.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>A customer's automation reports "VM ready", but the VM has no IP address yet. Is the automation wrong?</p>
+      <div class="opts">
+        <button class="opt">Yes: a VM that's ready must already have its address, so something failed</button>
+        <button class="opt">Yes: the network wasn't attached to the VM, so no address was assigned</button>
+        <button class="opt" data-ok>No: ready only means the launcher is up; the address comes later</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>No. Ready means the VM's launcher is up and the guest is still booting. In the run, an address appeared about a minute later. Automation that needs the address should wait for the guest agent to connect and the address to show.</p></details>
+    </div>
+    <div class="q">
+      <p>A customer's decommission job deletes VMs, and a month later the storage bill hasn't dropped. Why?</p>
+      <div class="opts">
+        <button class="opt">Deleting a VM only stops it, and all of its disks stay until a separate cleanup job runs</button>
+        <button class="opt" data-ok>Template disks go with the VM; separately created disks and snapshots stay</button>
+        <button class="opt">ODF, the cluster's storage, holds deleted data for 30 days before it frees the space, so the bill drops later</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Disks created from the VM's own template are removed with it. A disk someone created separately and referenced by name stays, and so do snapshots. The decommission job has to delete them explicitly.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 5 · The bill</span>
+  <h2>What ACM and Ansible add to the customer's bill and work</h2>
+  <p class="lead">Neither comes with the ROVS price, and each needs something to run on.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>ACM.</b> A separate licence, through the IBM add-on's billing plan, and a hub cluster of at least three workers.</p>
+      <p><b>Ansible.</b> AAP under a separate Red Hat subscription, and a host or cluster of the customer's choice to run it. The collection that creates VMs is free to install.</p>
+      <p><b>Work.</b> A trusted profile, the service account with narrow grants, and a request form that waits for the guest agent.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>A customer asks what it must buy beyond the ROVS price to manage many clusters and automate VM requests with an approval step. What do you list?</p>
+      <div class="opts">
+        <button class="opt">Nothing: ACM and Ansible are both part of the ROVS licence, and IBM runs them</button>
+        <button class="opt">Only an ACM licence, because Ansible is built into the cluster and needs no subscription</button>
+        <button class="opt" data-ok>An ACM licence, a hub cluster and an AAP subscription for the survey and approval</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>An ACM licence, a hub cluster and an AAP subscription. ACM is licensed separately and needs a hub cluster. AAP, which provides the survey and the approval step, is a separate Red Hat subscription that runs outside the ROVS cluster.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 6 · Check yourself</span>
+  <h2>Three questions</h2>
+  <p class="lead">Answer all three, then read the answer under each.</p>
+  <div>
+    <div class="q" data-check>
+      <p>A customer wants one cluster to act as the ACM hub and also run its production VMs. What do you tell the customer?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Use a separate cluster for the hub: Red Hat's design needs a third cluster for it</button>
+        <button class="opt">That's fine: the hub should be the biggest cluster, so the VMs get the most capacity</button>
+        <button class="opt">That's fine, but only if the cluster runs in three zones and holds no other VMs</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>A separate hub. The hub runs no VMs, Red Hat's design needs a third cluster for it, and the chapter leaves the ROVS hub plan unselected on a cluster that runs VMs.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>Who installs and licenses Ansible Automation Platform for a ROVS customer?</p>
+      <div class="opts">
+        <button class="opt">IBM installs it with the cluster and bills it in the worker rate as part of the licence</button>
+        <button class="opt" data-ok>The customer, under a separate Red Hat subscription, on a host other than the ROVS cluster</button>
+        <button class="opt">The customer, as an add-on that runs on the ROVS cluster under the same licence</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The customer, under a separate Red Hat subscription, and not on the ROVS cluster. There is no IBM-managed Ansible add-on.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>What does an automation tool need so that a request to create a VM in a new project works on the first run?</p>
+      <div class="opts">
+        <button class="opt">The edit role in the new project, which covers everything the job does</button>
+        <button class="opt" data-ok>Rights to create the project and read the boot images, plus edit in the project</button>
+        <button class="opt">The cluster's top administrator role, so nothing can be refused</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The three grants together. The edit role in the new project fails on the first task when the job must create the project, and the top administrator role is more than the job needs.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You can answer the multi-cluster question</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 6.</span></div>
+    <div><span class="label">Remember</span><p>ACM runs on a separate hub cluster and is licensed separately. The ACM add-on can report Ready with nothing installed, and a trusted profile on a cluster is permanent. Ansible and AAP are the customer's to install and license, and they run outside the ROVS cluster. Automation needs narrow grants and has to wait for the guest agent.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> We'll have several ROVS clusters. Can we manage them in one place and create VMs by automation?</p><p><b>A short answer:</b> Yes, with two additions that you buy and run yourself. Red Hat Advanced Cluster Management runs on a separate hub cluster and manages the others. It's licensed separately from ROVS. Ansible creates, powers and deletes VMs from a request. It runs outside the ROVS cluster, and the Ansible Automation Platform that adds the request form and approval is a separate Red Hat subscription. For both, plan the setup work: the trusted profile on the hub is permanent, and the automation needs narrow grants and has to wait for each VM's guest agent before it reads the address.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 79, <a href="../79-regional-dr-build-clusters-and-hub/">Build the clusters and hub for Regional DR on ROVS</a>, covers the hub. Chapters 55 and 111 cover Ansible: <a href="../55-ansible-for-vms/">Set up Ansible and kubevirt.core to automate ROVS VMs</a> and <a href="../111-create-and-power-vms-with-ansible/">Create and power ROVS VMs with Ansible and kubevirt.core</a>.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

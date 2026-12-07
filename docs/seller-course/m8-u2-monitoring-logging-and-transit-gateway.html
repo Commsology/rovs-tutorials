@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monitoring, logging and Transit Gateway · ROVS seller course</title>
+<meta name="description" content="Seller course unit 8.2: what a customer sees in IBM Cloud Monitoring and Logs for its VMs, what it adds inside the VM, and how Transit Gateway and Direct Link connect the cluster.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m8-u2">
+<!-- course-unit sources="04-ordering-a-rovs-cluster.md 18-transit-gateway-and-direct-link.md 47-observability-and-logging.md 128-monitor-vms-with-the-ibm-cloud-monitoring-cluster-agent.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 8 · Integrations</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 2 of Module 8</span>
+      <h1>Monitoring, logging and Transit Gateway</h1>
+      <p class="lead">By the end of this unit you can say what a customer sees in IBM Cloud Monitoring and IBM Cloud Logs for its VMs, what it must add inside the VM, and how Transit Gateway and Direct Link connect the cluster to other networks.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>6 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <svg class="sketch" role="img" aria-label="Sketch: a cluster on the left with arrows to a monitoring box and a logs box, and an arrow from the cluster to a Transit Gateway that leads to other networks."
+        data-drawing="{&quot;w&quot;: 420, &quot;h&quot;: 220, &quot;shapes&quot;: [{&quot;box&quot;: [10, 70, 120, 80], &quot;heavy&quot;: true, &quot;title&quot;: &quot;cluster&quot;}, {&quot;line&quot;: [134, 90, 230, 45], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;line&quot;: [134, 110, 230, 110], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;line&quot;: [134, 130, 230, 180], &quot;arrow&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;box&quot;: [234, 22, 176, 44], &quot;title&quot;: &quot;monitoring&quot;}, {&quot;box&quot;: [234, 88, 176, 44], &quot;title&quot;: &quot;logs&quot;}, {&quot;box&quot;: [234, 158, 176, 44], &quot;tone&quot;: &quot;mark&quot;, &quot;title&quot;: &quot;Transit Gateway&quot;}]}"></svg>
+      <p class="hand tilt">In this unit you're a technical account manager with the operations team of a customer that runs ROVS, IBM's Red Hat OpenShift Virtualization Service. The team asks how it will watch its VMs, find their logs, and connect the cluster to its other networks.</p>
+    </div>
+  </div>
+  <p class="small">The facts in this unit come from tutorial chapters 4, 18, 47 and 128.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · Already there</span>
+  <h2>What monitoring and logging a cluster already has</h2>
+  <p class="lead">A ROVS cluster arrives with platform monitoring and the virtualization alert rules. A customer adds the rest.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>Already there.</b> IBM manages the platform's own monitoring, which can't be turned off. The virtualization alert rules arrive with the virtualization add-on.</p>
+      <p><b>Not there.</b> Monitoring for the customer's own workloads is off until the customer turns it on. Cluster logging isn't installed.</p>
+      <p><b>Limits.</b> The platform's own Prometheus, the metrics store built into OpenShift, isn't a long-term store. On the cluster checked, it kept 10 GB.</p>
+      <p><b>Licence.</b> The ROVS licence covers user workload monitoring, platform logging and OpenShift GitOps (deployment from a Git repository) for VMs only. It doesn't cover them for a container application on the same cluster.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>A customer wants a year of VM metrics kept on the cluster's built-in monitoring. Does it fit?</p>
+      <div class="opts">
+        <button class="opt">Yes: the platform monitoring is a long-term store, and the add-on keeps a year of data</button>
+        <button class="opt" data-ok>No. The built-in store keeps a limited amount, so a year needs another service</button>
+        <button class="opt">Yes, once the customer turns on monitoring for its own workloads and sets a longer retention</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>No. The platform's Prometheus is not a long-term metrics store. On the cluster checked it kept 10 GB, with no time-based setting. IBM Cloud Monitoring, in the next step, is the usual place for longer history.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · IBM Cloud Monitoring</span>
+  <h2>IBM Cloud Monitoring shows every VM with nothing installed in it</h2>
+  <p class="lead">An agent runs on every worker and reads the VM metrics from the worker, outside the guest operating system.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+<figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:760px;justify-self:start"><img src="../images/128/monitoring-agent.drawio.svg" alt="Architecture diagram of IBM Cloud Monitoring on a ROVS cluster. A tool that IBM runs when the customer presses Connect in the console installs a monitoring agent on every worker. The agent collects the metrics of each VM, with nothing installed inside the VM, and sends them to a customer&#x27;s IBM Cloud Monitoring instance, where two VM dashboards show them." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> How VM metrics reach IBM Cloud Monitoring. From tutorial chapter 128.</figcaption>
+</figure>
+      <p><b>How it gets there.</b> The customer presses Connect for monitoring on the cluster's page in the console. The customer needs a Monitoring instance in the cluster's region. Two ready-made dashboards then show the VMs, and five recommended alerts are on offer.</p>
+      <p><b>What it costs.</b> IBM Cloud Monitoring is billed by time series, where one series is one measurement tracked over time. One VM with one disk and one network interface produced 59 series. Across 25 running VMs, the virtualization metrics came to 3,903 series, about 156 for each VM.</p>
+      <p class="watch"><b>Watch for this.</b> On the 64-core workers, IBM's default settings for the agent didn't work. The agent pods ran out of memory and restarted in a loop. After the memory was raised, a message size limit made two workers send no metrics while everything looked healthy, and the dashboards showed no running VMs. Both needed a setting change.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>A customer turns on all five recommended alerts and expects to be told whenever anyone stops a VM and whenever a guest runs short of memory. What's wrong with that expectation?</p>
+      <div class="opts">
+        <button class="opt">Nothing: the five recommended alerts cover both of those cases and notify by default</button>
+        <button class="opt">Alerts only work for VMs that run their own agent inside the guest operating system</button>
+        <button class="opt" data-ok>Two of the five don't do that as shipped, and an alert with no channel sends nothing</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The alert named Virtual Machine Instances Not Running ignores a VM that someone stopped. The memory alert uses a metric that stays near 5 percent whatever the guest does, so the customer has to change it. And an alert with no notification channel shows in the console but sends nothing.</p></details>
+    </div>
+    </div>
+  </div>
+
+  <h3 style="padding-top:18px">One alert that fired and told nobody</h3>
+  <div class="tour">
+    <figure class="tstep" data-hot="30.8,60.8,12.1,20.3" data-width="720px">
+      <div class="shot"><img src="../images/128/memory-alert-triggering.jpg" alt="The Alerts page of IBM Cloud Monitoring filtered to Triggering. One alert shows in the kubevirt group: the memory pressure alert, severity Medium, enabled, modified 12 minutes ago. The Notifications column beside it is empty." width="1070" height="740"></div>
+      <figcaption>
+        <h3>This alert is triggering, and nobody was told. Which column shows why?</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. Notifications. It's empty, so the alert shows in the console but sends nothing. The customer adds a notification channel to each alert it keeps.</p></details>
+      </figcaption>
+    </figure>
+  </div></section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · IBM Cloud Logs</span>
+  <h2>Cluster logging doesn't see inside the VMs</h2>
+  <p class="lead">Connecting the cluster to IBM Cloud Logs collects container logs. The guest operating system's logs need an agent inside each VM.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>What Connect collects.</b> Logs from the cluster's containers, including the launcher pod (the container that runs a VM). That answers "why won't this VM start". It doesn't collect the guest's system logs, an application's log file or Windows events. There is no agentless way to get those.</p>
+      <p><b>What it needs.</b> A Logs instance in the same account as the cluster, two IBM Cloud Object Storage buckets, one for data and one for metrics, and a service-to-service authorization (a permission that lets one IBM Cloud service use another) between Logs and Object Storage. A cluster connects to one Logs instance at a time.</p>
+      <p class="watch"><b>Watch for this.</b> The buckets can have no retention policy, no archive policy and no object lock. A compliance-minded account that applies retention by default breaks Logs in a way that looks like a permissions error.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>A customer connects its cluster to IBM Cloud Logs and expects to search its Windows VMs' event logs there. What happens?</p>
+      <div class="opts">
+        <button class="opt" data-ok>They don't: the connection collects container logs; guest logs need an agent in each VM</button>
+        <button class="opt">They appear, because the connection collects logs from every VM and every guest</button>
+        <button class="opt">They appear once the customer turns on monitoring for its own workloads and restarts the VM</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>They don't. The connection collects container logs, which for a VM means the launcher pod's output. Guest logs, application logs and Windows events need a logging agent inside each guest.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · Transit Gateway</span>
+  <h2>Transit Gateway joins the cluster's VPC to other networks</h2>
+  <p class="lead">A VPC is the customer's own private network in IBM Cloud. Without Transit Gateway, each VPC is an island. The customer adds each network as a connection, and Transit Gateway exchanges routes between them over IBM's own network.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+<figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:760px;justify-self:start"><img src="../images/18/tgw-routing.drawio.svg" alt="Architecture diagram of an on-premises data center joined to IBM Cloud over Direct Link. The Direct Link gateway attaches to a Transit Gateway. The Transit Gateway also connects the VPC that holds the ROVS cluster, other VPCs, classic infrastructure and other networks. A routing table in the cluster&#x27;s VPC advertises the address range of a private Layer 2 network to the Transit Gateway." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> How a data center, other VPCs and the cluster's VPC meet at Transit Gateway. From tutorial chapter 18.</figcaption>
+</figure>
+      <p><b>Localnet VMs come free.</b> A localnet VM is a VM that has an address on a VPC subnet. Connecting the cluster's VPC makes the gateway announce all of the VPC's address ranges, called prefixes, so a localnet VM is reachable with no extra step. A VM on a private Layer 2 network, a private segment inside the cluster, isn't announced, and needs a custom route in the right routing table.</p>
+      <p><b>Two connections.</b> IBM says a transit gateway needs at least two connections before traffic flows. A gateway with fewer than two connections for 45 days or more can be reclaimed.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>A customer wants its cluster VPC in Frankfurt and a second VPC in Dallas on one Transit Gateway. What routing type must the gateway have?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Global: a local one attaches VPCs in its own region only</button>
+        <button class="opt">Local: a local gateway connects VPCs in any region of the same account</button>
+        <button class="opt">Either: the routing type only changes the price, not the reach of the gateway</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Global. A local gateway attaches VPC connections in its own region only. A connection across regions needs a global gateway.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 5 · Direct Link</span>
+  <h2>Direct Link is the wire, and its lead time is long</h2>
+  <p class="lead">Direct Link is a private circuit between the customer's data center and IBM Cloud. Transit Gateway is the router that connects it to the VPCs.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>Two offerings.</b> Direct Link Dedicated is a single-tenant port, at 1, 2, 5 or 10 Gbps. Direct Link Connect is a shared partner port, from 50 Mbps up to 5 Gbps. IBM gives about 1.5 ms local-area latency for both.</p>
+      <p><b>Lead time.</b> IBM says deployment can take 30 to 60 days overall for either offering, depending on location and the carrier circuit.</p>
+      <p><b>No redundancy included.</b> IBM says the product doesn't provide redundancy. A customer that needs it orders two connections on diverse routers.</p>
+      <p><b>Five regions.</b> ROVS runs in five regions only. The customer checks that its Direct Link landing point and its cluster region fit together before it commits to a circuit.</p>
+    </div>
+    <div>
+    <div class="q">
+      <p>A customer wants Direct Link in place for a go-live in three weeks. What do you tell the customer?</p>
+      <div class="opts">
+        <button class="opt">Three weeks is realistic, because Direct Link Connect uses a shared port</button>
+        <button class="opt">Three weeks is realistic if the customer orders Dedicated</button>
+        <button class="opt" data-ok>Plan for longer: IBM says 30 to 60 days overall for either offering</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Plan for longer. IBM says deployment can take 30 to 60 days overall for either offering. Connect is described as quicker once the circuit reaches the exchange, but the circuit from the carrier is the long part.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 6 · Check yourself</span>
+  <h2>Three questions</h2>
+  <p class="lead">Answer all three, then read the answer under each.</p>
+  <div>
+    <div class="q" data-check>
+      <p>Which of these needs an agent inside the VM?</p>
+      <div class="opts">
+        <button class="opt">VM CPU and memory on the ready-made dashboards that IBM provides</button>
+        <button class="opt" data-ok>The application's log file and the Windows event log</button>
+        <button class="opt">The container logs of the VM's launcher pod, which cluster logging collects</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The application's log file and the Windows events. VM metrics come from the cluster agent with nothing in the guest, and the launcher pod's logs come from cluster logging.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A localnet VM must be reachable from the customer's data center through Transit Gateway. What does the customer add for the VM's address?</p>
+      <div class="opts">
+        <button class="opt">A custom route for each VM in the VPC's default routing table</button>
+        <button class="opt">A second Direct Link circuit in each zone, so each zone's VMs are advertised</button>
+        <button class="opt" data-ok>Nothing: connecting the VPC advertises its prefixes, and the address is inside one</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Nothing. The connection advertises all of the VPC's address prefixes. A private Layer 2 network is the case that needs a custom route.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>What does IBM say about a transit gateway that has fewer than two connections?</p>
+      <div class="opts">
+        <button class="opt" data-ok>No traffic flows, and after 45 days with fewer than two it can be reclaimed</button>
+        <button class="opt">It bridges the one network to itself and costs nothing until a second connection is added</button>
+        <button class="opt">Traffic flows between the networks it has, but only inside one region of the account</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>IBM says a transit gateway needs at least two connections before traffic flows, and one with fewer than two for 45 days or more is subject to being reclaimed.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You can answer the operations team</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 6.</span></div>
+    <div><span class="label">Remember</span><p>The cluster agent shows every VM in IBM Cloud Monitoring with nothing in the guest, and it's billed by time series. Cluster logging doesn't see inside VMs, so guest logs need an agent in each VM. Transit Gateway advertises a localnet VM's address without extra routes. Direct Link takes 30 to 60 days.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> How will we monitor and log our VMs, and connect to our other networks?</p><p><b>A short answer:</b> For monitoring, you press Connect on the cluster's page and an agent on each worker sends every VM's metrics to IBM Cloud Monitoring, with nothing installed inside the VMs. It's billed by time series, so cost grows with the number of VMs. Cluster logging gives you container logs, including the one that tells you why a VM won't start. To search the guest's own logs, you install a logging agent inside each VM. For networks, Transit Gateway joins the cluster's VPC to your other VPCs, and a VM on a VPC subnet is reachable from your data center with no extra route. If you use Direct Link, start early, because IBM says deployment can take 30 to 60 days.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 128, <a href="../128-monitor-vms-with-the-ibm-cloud-monitoring-cluster-agent/">Monitor ROVS VMs with the IBM Cloud Monitoring agent</a>, and chapter 47, <a href="../47-observability-and-logging/">Observe ROVS VMs with IBM Cloud Logs, Monitoring and RHACM</a>, cover observability. Chapter 18, <a href="../18-transit-gateway-and-direct-link/">Reach ROVS VMs over Transit Gateway and Direct Link</a>, covers the network side.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

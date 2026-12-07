@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenShift Data Foundation on local NVMe drives · ROVS seller course</title>
+<meta name="description" content="Seller course unit 4.1: how ODF turns the local NVMe drives of ROVS workers into shared VM storage, what three copies mean for failures, and which storage class VM disks use.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m4-u1">
+<!-- course-unit sources="35-vm-storage-with-odf.md 102-add-expand-and-tune-vm-disks-with-odf.md 04-ordering-a-rovs-cluster.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 4 · Storage</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 1 of Module 4</span>
+      <h1>OpenShift Data Foundation on local NVMe drives</h1>
+      <p class="lead">By the end of this unit you can say where VM disks live on ROVS, what a worker failure does to them, and which storage class a VM disk uses.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>6 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <svg class="sketch" role="img" aria-label="Sketch: three workers, each with local drives, pooled into one shared storage box that serves the VMs."
+        data-drawing='{"w":420,"h":230,"shapes":[{"box":[10,20,120,60],"title":"Worker 1","detail":"local NVMe drives"},
+          {"box":[150,20,120,60],"title":"Worker 2","detail":"local NVMe drives"},
+          {"box":[290,20,120,60],"title":"Worker 3","detail":"local NVMe drives"},
+          {"line":[70,84,150,130],"tone":"muted"},
+          {"line":[210,84,210,128],"tone":"muted"},
+          {"line":[350,84,270,130],"tone":"muted"},
+          {"box":[60,132,300,70],"heavy":true,"tone":"mark","title":"ODF","detail":"one pool of shared storage for the VMs"}]}'></svg>
+      <p class="hand tilt">In this unit you're a seller talking to a customer's storage admin. The admin knows vSAN and datastores, and wants to know where VM disks live on ROVS and what happens when a server fails.</p>
+    </div>
+  </div>
+  <p class="small">ROVS is Red Hat OpenShift Virtualization Service on IBM Cloud, and a worker is one bare metal server in the cluster. The facts in this unit come from tutorial chapters 35 and 102 on ODF, and chapter 04 for the storage choice at order time, with IBM's page on ODF for virtual machine workloads. The sizes are from a lab cluster.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · Where VM disks live</span>
+  <h2>ODF pools the workers' own drives</h2>
+  <p class="lead">ROVS stores VM disks on OpenShift Data Foundation, called ODF. It takes the local NVMe drives, fast solid-state drives, inside the bare metal workers and pools them into storage that every worker can use.</p>
+  <div class="cols">
+    <div style="display:grid;gap:12px">
+      <p>ODF is built on Ceph, an open-source storage system. The console and IBM's pages use the name Ceph.</p>
+      <p><b>Chosen when the cluster is ordered.</b> The order form has two storage options, ODF and File Storage for VPC, and at least one is required. ODF is pre-selected, with the Advanced plan, local storage and the Performance resource profile. The customer doesn't install storage afterwards.</p>
+      <p><b>No VPC block volumes.</b> A standard cluster on IBM's managed OpenShift service (ROKS) often uses IBM Cloud block volumes. A ROVS cluster doesn't deploy or use them at all.</p>
+      <p><b>Storage and servers fail together.</b> Because the drives are inside the workers, IBM warns that data can become unavailable when a worker fails. Step 2 shows what that means.</p>
+      <p>An approximate comparison of our own: ODF plays the role of vSAN. Like vSAN, it pools the hosts' local disks into shared storage, and the storage and the compute fail together.</p>
+    </div>
+    <div style="display:grid;gap:14px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn picture of one worker. Each local NVMe drive in the worker has its own storage service, shown as a small box. Together with the other workers, they form the ODF pool."
+        data-drawing='{"w":420,"h":200,"shapes":[{"box":[10,10,400,180],"heavy":true,"title":"One worker"},
+          {"box":[26,60,86,54],"title":"drive 1"},
+          {"box":[124,60,86,54],"title":"drive 2"},
+          {"box":[222,60,86,54],"title":"drive 3"},
+          {"box":[320,60,76,54],"title":"drive 4"},
+          {"text":"each drive has one storage service","at":[26,150],"hand":true,"tone":"mark","size":17}]}'></svg>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer's storage admin asks whether ROVS puts VM disks on IBM Cloud block storage volumes, as it does on its standard ROKS clusters. What is the answer?</p>
+      <div class="opts">
+        <button class="opt" data-ok>No: ODF pools the workers' own NVMe drives</button>
+        <button class="opt">Yes: every VM disk is a VPC block volume that ODF manages</button>
+        <button class="opt">Only in a cluster that has three zones, not in one zone</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>No. ROVS doesn't deploy or use VPC Block Storage. ODF takes the local NVMe drives in the workers. The only other storage choice on the order form is File Storage for VPC.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · Three copies</span>
+  <h2>Every write is stored three times</h2>
+  <p class="lead">ODF keeps three copies of each piece of data, on three different workers in a single-zone cluster. A write counts as done once the first copy and at least one more have confirmed it.</p>
+  <div class="cols">
+    <div style="display:grid;gap:12px">
+      <p><b>In three zones</b> the three copies go to three different zones, so every write crosses a zone boundary. The choice between one zone and three is fixed when the cluster is first deployed, and changing it later means a rebuild.</p>
+      <p><b>What losing copies does.</b> With three of three copies, everything is normal. With two, I/O carries on and ODF rebuilds the missing copy in the background. With one, ODF stops serving the data it holds, and the VMs with data there hang. With none, that data is lost.</p>
+      <p><b>Why this matters for size.</b> One worker in maintenance plus one failure leaves one copy. A three-worker cluster is a lab setup for this reason, and IBM's guidance for production is to start with six workers. Unit 2.1 covered this choice.</p>
+    </div>
+    <div style="display:grid;gap:14px">
+<figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start"><img src="../images/35/odf-replication.drawio.svg" alt="Architecture diagram of ODF on three bare metal workers. One storage pool spans the three workers and keeps three copies of each piece of data. As copies are lost: with three copies everything is normal, with two copies I/O continues and the missing copy is rebuilt, with one copy storage stops serving the data it holds, and with no copies the data is lost." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> What happens as copies are lost. From tutorial chapter 35.</figcaption>
+</figure>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer's cluster has three workers. One is down for maintenance, and a second fails. What happens to the VMs whose data was on both?</p>
+      <div class="opts">
+        <button class="opt">They carry on from the two remaining copies</button>
+        <button class="opt" data-ok>Storage stops serving that data, and the VMs hang</button>
+        <button class="opt">They restart on the third worker with a rebuilt copy</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Storage stops serving that data and the VMs hang, because only one copy is left. They don't fail over. IBM's guidance for production clusters is to start with six workers, which unit 2.1 covered.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · Usable space</span>
+  <h2>The space a customer can fill is well under the raw size</h2>
+  <p class="lead">Three copies and recovery room both take space. A customer sizing storage starts from the raw drive size and works down.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn staircase for one worker with four drives of 7,153 GiB. Raw capacity is 27.9 TiB. After three copies it is 9.3 TiB. Staying under about 70 percent full leaves 6.5 TiB to fill."
+        data-drawing='{"w":420,"h":230,"shapes":[{"box":[10,10,400,50],"title":"Raw","detail":"4 drives of 7,153 GiB: 27.9 TiB"},
+          {"box":[10,76,400,50],"title":"After three copies","detail":"9.3 TiB"},
+          {"box":[10,142,400,50],"heavy":true,"tone":"mark","title":"At about 70% full","detail":"6.5 TiB to fill"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p><b>The 70%.</b> IBM advises keeping a cluster under about 70% full in normal use. The rest isn't spare capacity. ODF uses it to rebuild copies when a worker goes away.</p>
+      <p><b>What happens above it.</b> ODF raises an alert at 75% on any one drive. At 85% it sets a near-full flag. At 90% it stops rebuilding data onto that drive. At 95% it marks the drive full, blocks all writes and reports an error.</p>
+      <p><b>The console's figure.</b> IBM says the usable capacity that the console shows for local storage isn't accurate and can be disregarded. The customer works it out from the drives instead.</p>
+      <p class="small">The drive sizes are from a lab cluster with four drives in each worker. A flavor such as bx2d has eight drives of 3.2 TB.</p>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer plans to fill its ODF storage to 85%, because the console shows free space. What do you tell it?</p>
+      <div class="opts">
+        <button class="opt">That's fine, since 15% stays spare for the rest</button>
+        <button class="opt" data-ok>Stay near 70%: recovery needs the room</button>
+        <button class="opt">Up to about 95%, because that is where writes stop</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Stay near 70%. The space above that is what ODF uses to rebuild copies after a worker is lost. At 95% it blocks all writes, and the console's own capacity figure doesn't help here.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · Storage classes</span>
+  <h2>One class for VM disks</h2>
+  <p class="lead">ODF ships three storage classes. A storage class decides how a disk's data is stored. The customer picks one for each disk.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn list of the three ODF storage classes. The virtualization class is for all VM disks. The generic block class is for container workloads and is supported but not recommended for VM disks. The file class is for shared file systems for container workloads."
+        data-drawing='{"w":420,"h":270,"shapes":[{"box":[10,10,400,70],"heavy":true,"tone":"mark","title":"Virtualization class","detail":"for all VM disks"},
+          {"box":[10,96,400,70],"dashed":true,"title":"Generic block class","detail":"for containers, not recommended for VMs"},
+          {"box":[10,182,400,70],"title":"File class","detail":"shared file systems for containers"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p><b>What IBM says.</b> The virtualization class is "Tuned for disk I/O patterns such as random reads, writes, and sustained throughput" and "Validated for virtualization lifecycle operations such as start, stop, live migration, and snapshots." The generic class is "Not explicitly validated for virtual machine workload operations" and "Supported, but not recommended for VM disks."</p>
+      <p><b>The file class</b> is for shared file systems that many container pods use at once. For a VMware admin it is the nearest thing to an NFS datastore.</p>
+      <p class="watch"><b>Watch for this.</b> Both block classes offer the same access modes, and live migration works on both. Nothing in a disk's settings tells the two classes apart, so an audit has to look at the class name.</p>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer's admin wants to confirm that every VM disk is on the right class. How does it check?</p>
+      <div class="opts">
+        <button class="opt">It checks that each disk shows shared access</button>
+        <button class="opt">It tries a live migration of every VM</button>
+        <button class="opt" data-ok>It lists each disk's class name</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>It lists the class names. The shared access mode and a successful live migration appear on both block classes, so neither shows which class a disk is on.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 5 · Day-to-day changes</span>
+  <h2>Adding, growing and watching disks</h2>
+  <p class="lead">A customer's admins add and grow disks, and check the storage's health. Four things differ from what a vSphere admin expects.</p>
+  <div class="cols">
+    <div style="display:grid;gap:12px">
+      <p><b>A new data disk</b> has to be shared across workers, like the boot disk. One disk that isn't shared stops the whole VM from live migrating.</p>
+      <p><b>A disk grows while the VM runs.</b> In one test a disk was grown from 30 GiB to 35 GiB, and the new size showed within about 25 seconds, with no restart. Inside the guest, the partition and the file system stayed at the old size until an admin extended them. A disk can't be shrunk.</p>
+      <p><b>A disk's class and access mode can't be changed.</b> To move a disk to the right class, the admin creates a new disk and copies the data.</p>
+      <p><b>No command-line toolbox.</b> Most guides for Ceph use a toolbox, a helper container with command-line tools, and ROVS doesn't run one. Storage health and capacity come from the console, under Storage, Data Foundation, and under Observe, Dashboards. IBM's ODF tuning page uses the toolbox, so its health checks can't be followed as written.</p>
+    </div>
+    <div style="display:grid;gap:14px">
+<figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start"><img src="../images/102/data-disk-odf.drawio.svg" alt="Architecture diagram of a ROVS cluster. A VM gets a second disk, a new 100 GiB data disk on the virtualization storage class, shared across workers. The VM&#x27;s first disk is resized to 50 GiB while the VM runs. Both disks are served by ODF on the workers." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> Adding a data disk and growing a disk. From tutorial chapter 102.</figcaption>
+</figure>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer's admin grows a running VM's disk from 30 GiB to 50 GiB. What else does the admin have to do?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Extend the partition and file system inside the guest</button>
+        <button class="opt">Restart the VM so that the new size appears in the guest</button>
+        <button class="opt">Nothing: the guest grows by itself while the VM runs</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Extend the partition and file system inside the guest. The disk itself grew while the VM ran, and no restart was needed, but the guest still used the old size until its admin extended it.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 6 · Check yourself</span>
+  <h2>Three questions</h2>
+  <p class="lead"></p>
+  <div>
+    <div class="q" data-check>
+      <p>A customer's cluster loses one worker. What does its ODF storage do?</p>
+      <div class="opts">
+        <button class="opt">It stops all writes until the failed worker returns</button>
+        <button class="opt">It restores the data from IBM's backups</button>
+        <button class="opt" data-ok>It carries on from two copies and rebuilds one</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>It carries on from the two remaining copies and rebuilds the third in the background. Storage only stops serving data when a second copy is lost before the rebuild finishes.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>The console shows a usable capacity for a customer's local storage. How far should the customer trust it?</p>
+      <div class="opts">
+        <button class="opt">Fully: it is the space left after three copies</button>
+        <button class="opt" data-ok>Not for planning: IBM says to disregard it</button>
+        <button class="opt">Only after the cluster is more than 70% full</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>IBM says the figure doesn't reflect the real usable capacity for local storage and can be disregarded. The customer works it out from the drives, as in step 3.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer's container team needs one file system that many pods can mount at once. Which ODF class fits?</p>
+      <div class="opts">
+        <button class="opt" data-ok>The file class</button>
+        <button class="opt">The virtualization class</button>
+        <button class="opt">The generic block class</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The file class. The virtualization class is for VM disks. The generic block class is for container volumes that one pod uses at a time.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You can explain ODF to a customer</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 6.</span></div>
+    <div><span class="label">Remember</span><p>ODF pools the workers' local NVMe drives and stores each write three times. One copy left means storage stops serving that data. Keep storage under about 70% full, and use the virtualization class for every VM disk.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> What happens to my VM disks if a server fails?</p><p><b>A short answer:</b> Your VM disks live on ODF, which pools the local drives in your workers and keeps three copies of every piece of data on three different workers. If one worker fails, your VMs carry on from the other two copies, and ODF rebuilds the third. If a second copy is lost before the rebuild finishes, ODF stops serving that data and the VMs hang. That is why IBM advises starting a production cluster with six workers, and why we keep storage under about 70% full. The drives are inside the workers, so storage fails with them, and you also need backups that leave the cluster.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 35, <a href="../35-vm-storage-with-odf/">Choose ODF storage classes for VM disks on ROVS</a>, covers copies, classes and failure. Chapter 102, <a href="../102-add-expand-and-tune-vm-disks-with-odf/">Add, expand and tune VM disks with ODF on ROVS</a>, covers disks. Chapter 04, <a href="../04-ordering-a-rovs-cluster/">Order a ROVS cluster</a>, covers the storage choice at order time.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

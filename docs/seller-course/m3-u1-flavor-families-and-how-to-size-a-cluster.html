@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flavor families and how to size a cluster · ROVS seller course</title>
+<meta name="description" content="Seller course unit 3.1: the three bare metal flavor families for ROVS, what a worker reserves for the platform, and how to size a cluster from storage, memory and CPU.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m3-u1">
+<!-- course-unit sources="04-ordering-a-rovs-cluster.md 44-resource-management.md 06-rovs-limits-and-when-not-to-use-it.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 3 · Compute</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 1 of Module 3</span>
+      <h1>Flavor families and how to size a cluster</h1>
+      <p class="lead">By the end of this unit you can read a bare metal flavor, say what a worker reserves before any VM runs, and work out how many workers a customer needs.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>6 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <svg class="sketch" role="img" aria-label="Sketch: three boxes labeled storage, memory and CPU, each with a number of workers, and an arrow to a box that says order the largest number plus two spare workers."
+        data-drawing='{"w":420,"h":220,"shapes":[{"box":[10,20,120,50],"title":"storage","detail":"33 workers"},
+          {"box":[10,80,120,50],"title":"memory","detail":"29 workers"},
+          {"box":[10,140,120,50],"title":"CPU","detail":"10 workers"},
+          {"line":[140,110,230,110],"arrow":true,"tone":"mark"},
+          {"box":[240,60,170,100],"heavy":true,"tone":"mark","title":"largest, plus 2","detail":"35 workers"}]}'></svg>
+      <p class="hand tilt">In this unit you're a seller at a first sizing call. The customer's infrastructure lead has a few thousand VMs on vSphere and asks how many workers to order. You'll work through the example that tutorial chapter 44 uses.</p>
+    </div>
+  </div>
+  <p class="small">ROVS is Red Hat OpenShift Virtualization Service on IBM Cloud, and a worker is one bare metal server in the cluster. The facts in this unit come from tutorial chapters 04, 44 and 06, and from IBM's compute design page for bare metal workers. The figures are from lab clusters, so a customer's own cluster needs its own measurement.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · Reading a flavor</span>
+  <h2>What the order form says about a worker</h2>
+  <p class="lead">A flavor is the hardware model of one worker. Its name holds the thread count and the memory, and the order form shows the physical cores.</p>
+  <div class="tour">
+    <figure class="tstep" data-hot="3,66,9.5,12" data-width="900px">
+      <div class="shot"><img src="../images/04/worker-pool-flavor.jpg" alt="The worker pool section of the ROVS order form. The flavor line reads bx2d.metal.96x384, bare metal, x86-64, RHCOS. Below it are six figures: 48 cores, 384 GB memory, 100 Gbps network, 960 GB primary storage, 8 by 3.2 TB additional storage, and a price per hour. Worker nodes per zone is 3, in 1 zone, which makes 3 worker nodes." width="1563" height="414"></div>
+      <figcaption>
+        <h3>A customer's cloud team asks how many cores one bx2d.metal.96x384 worker has. It reads the 96 in the name as 96 cores. Which figure on the worker pool card gives the real number?</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. The card says 48 cores. The 96 in the name counts hardware threads, two to a core, so the worker has 48 cores and 96 threads. In the same way, the lab workers in tutorial chapter 44 are mx3d.metal.64x512: 32 cores, 64 threads, and 512 in the name is memory in gigabytes.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="14,79,7.5,12" data-width="900px">
+      <div class="shot"><img src="../images/04/worker-pool-flavor.jpg" alt="The same worker pool card. The figure 8 by 3.2 TB sits under the label Additional storage." width="1563" height="414"></div>
+      <figcaption>
+        <h3>ODF (OpenShift Data Foundation), the storage that ROVS builds from the workers' local drives, needs those drives. Which figure on the card shows that this flavor has them?</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. Additional storage reads 8 by 3.2 TB: eight local NVMe drives of 3.2 TB each. These drives are what ODF pools into shared storage, so a flavor with no additional storage can't back ODF.</p></details>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · Three families</span>
+  <h2>Same cores, three amounts of memory</h2>
+  <p class="lead">IBM lists three families of bare metal worker for OpenShift Virtualization. All three have 48 cores and 8 local NVMe drives. They differ in memory.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn row of three boxes. Each is a worker flavor with 48 cores and 8 local drives of 3.2 TB. The cx2d flavor has 192 GiB of memory, the bx2d flavor has 384 GiB and the mx2d flavor has 768 GiB."
+        data-drawing='{"w":640,"h":190,"shapes":[{"text":"each: 48 cores, 8 local drives of 3.2 TB","at":[10,22],"hand":true,"tone":"muted"},
+          {"box":[10,36,190,130],"title":"cx2d.metal.96x192","detail":"192 GiB memory"},
+          {"box":[225,36,190,130],"heavy":true,"tone":"mark","title":"bx2d.metal.96x384","detail":"384 GiB memory"},
+          {"box":[440,36,190,130],"title":"mx2d.metal.96x768","detail":"768 GiB memory"}]}'></svg>
+      <p class="small">Source: IBM, <a href="https://cloud.ibm.com/docs/virtualization-solutions?topic=virtualization-solutions-virt-sol-openshift-compute-design">compute design for OpenShift Virtualization on IBM Cloud VPC</a>.</p>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p><b>Choosing.</b> With the same cores in each, the family decides how much memory each worker brings. A customer whose VMs hold a lot of memory needs fewer workers on the largest family. Step 4 shows how to count.</p>
+      <p><b>The letter d.</b> A family that ends in d, such as bx2d, includes the local drives. The same name without the d, such as cx2.metal.96x192, reports no additional storage, and it can't back ODF.</p>
+      <p><b>The ROVS tag.</b> A flavor needs the <code>openshift-vs</code> tag to be used for a ROVS cluster, and the tag doesn't check for drives. In one zone, every bare metal flavor on offer carried it, including two with no local drives.</p>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer's buyer wants the cheaper cx2.metal.96x192 and plans to use ODF. The flavor carries the ROVS tag. What do you tell the buyer?</p>
+      <div class="opts">
+        <button class="opt">It works: ODF can use the worker's 960 GB primary disk instead</button>
+        <button class="opt" data-ok>It has no local drives, so it can't back ODF</button>
+        <button class="opt">The tag means IBM has checked the flavor for ODF, so it works</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The flavor has no local drives. The tag only says a flavor can be used for ROVS. Whether a flavor can back ODF depends on the drives, and the name's d is the quick check. The order form's additional storage figure is the confirmation.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · What the platform takes</span>
+  <h2>A worker with no VMs is already partly used</h2>
+  <p class="lead">OpenShift, the virtualization stack and the storage all run on the same workers as the VMs. They reserve part of each worker before the first VM starts.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn picture of one worker with no VMs. The worker has 32 cores, which is 64 threads, and about 503 GiB of memory. Inside it, a large box shows what the platform reserves, mostly for storage: about 24 to 29 threads and 53 to 62 GiB. The rest is left for VMs."
+        data-drawing='{"w":420,"h":300,"shapes":[{"text":"one worker: 32 cores, 64 threads, about 503 GiB","at":[10,22],"hand":true,"tone":"muted"},
+          {"box":[10,34,400,250],"heavy":true},
+          {"box":[24,48,372,110],"tone":"mark","title":"Reserved by the platform","detail":"about 24 to 29 threads, 53 to 62 GiB"},
+          {"box":[24,170,372,100],"dashed":true,"title":"Left for VMs","detail":"what the VMs can request"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p>Tutorial chapter 44 added up what the platform requested on each worker of a lab cluster with no VMs. The workers were mx3d.metal.64x512, with four local drives each. The result was 24 to 29 threads and 53 to 62 GiB per worker. Storage was most of it: 18 to 25 threads and 36 to 50 GiB. These figures count threads, like the flavor name.</p>
+      <p><b>The console hides it.</b> On these workers, the allocatable figure that OpenShift reports for each worker showed almost the whole machine as available, because the reservation is in what the platform requests, not in what the system holds back. The allocatable figure hid roughly 40% of the CPU that the platform had requested.</p>
+      <p><b>IBM's planning page gives a smaller figure.</b> It says to reserve about 10 vCPU and 32 GB per node. That page is written for OpenShift Virtualization on standard VPC clusters, not for ROVS, so the measured ROVS figure is higher.</p>
+      <p class="watch"><b>Watch for this.</b> Each storage service reserves a fixed share of its worker, and there is one for each local drive. The count was taken on workers with four drives, so a flavor with eight, such as bx2d, needs its own measurement before a customer relies on any number.</p>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer's cloud team has just built a cluster. It opens the console, sees almost all of each worker's CPU listed as available, and plans its VMs against that. How much had the platform already requested on a worker with no VMs?</p>
+      <div class="opts">
+        <button class="opt">Almost nothing, as the console's figure suggests</button>
+        <button class="opt">About 10 vCPU, which is IBM's planning figure</button>
+        <button class="opt" data-ok>About 24 to 29 threads, most of it for storage</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>About 24 to 29 threads, and 53 to 62 GiB of memory. The console's allocatable figure doesn't show it. IBM's planning figure of 10 vCPU is for another offering. Measure the real figure on the customer's own flavor, on every worker, because the busiest worker sets the limit.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · The method</span>
+  <h2>Three limits: take the largest</h2>
+  <p class="lead">How many workers does a customer need for its VMs? Work out the answer three ways, for storage, memory and CPU. The cluster has to satisfy all three, so the largest number wins.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <svg class="sketch" role="img" aria-label="Hand-drawn worked example with three boxes. For 1,700 VMs on workers with 32 cores and 64 threads, storage needs 33 workers, memory needs 29 workers and CPU needs 10 workers. The storage box is marked as the largest."
+        data-drawing='{"w":420,"h":250,"shapes":[{"text":"example: 1,700 VMs, 64-thread workers","at":[10,22],"hand":true,"tone":"muted"},
+          {"box":[10,34,400,56],"heavy":true,"tone":"mark","title":"Storage","detail":"33 workers, the largest"},
+          {"box":[10,100,400,56],"title":"Memory","detail":"29 workers"},
+          {"box":[10,166,400,56],"title":"CPU","detail":"10 workers"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p><b>The example.</b> Chapter 44's worked example assumes 1,700 VMs of 100 GB of disk, 7 GiB of memory and 2 vCPU each, with 10% growth and 15% extra for snapshots, clones and copy space. The chapter applies the growth and the extra only to the storage answer. These are the chapter's assumptions, not a customer's. A real customer's numbers come from its vSphere inventory.</p>
+      <p><b>Storage: 33 workers.</b> Each worker has four drives of 7,153 GiB, stored three times, and IBM advises staying under about 70% full, which leaves about 6.5 TiB usable per worker. The VMs need 210 TiB.</p>
+      <p><b>Memory: 29 workers.</b> Memory isn't overcommitted by default. Each VM takes its 7 GiB plus about 0.3 GiB of overhead, and about 60 VMs fit on a worker once the platform's share is taken out.</p>
+      <p><b>CPU: 10 workers.</b> By default ROVS reserves one tenth of a core for each vCPU, so a 2-vCPU VM requests 0.2 of a core. That is a scheduling limit, not a promise of speed. For a CPU-bound workload, size on physical cores, with a hyperthreading multiplier of about 1.25.</p>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>The three answers for a customer are storage 33, memory 29 and CPU 10 workers. How many workers does it order once two spare workers are added?</p>
+      <div class="opts">
+        <button class="opt" data-ok>35, from the storage answer plus two</button>
+        <button class="opt">29, because memory is the limit that usually binds</button>
+        <button class="opt">72, because the three answers add up</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>35. Storage is the largest answer, 33, and two spare workers make 35. The answers aren't added, because one cluster has to meet all three limits at once. The averages hide the large VMs, so check the spread of VM sizes as well as the mean.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 5 · Spare workers and limits</span>
+  <h2>Two spare workers, and a cap for each team</h2>
+  <p class="lead">Sizing ends with spare capacity. After that, the customer decides how much of the cluster each team can use.</p>
+  <div class="cols">
+    <div style="display:grid;gap:12px">
+      <p><b>Two spare workers, not one.</b> One spare covers a failure. It doesn't cover a failure during planned maintenance, when a worker is already out. Replacing a bare metal worker takes hours, which is much longer than replacing a virtual server, so the exposed time is long. With two spares, the example still fits after two workers are lost: about 52 VMs on each of the 33 that remain, using 85% of each worker's memory, and storage 69% full.</p>
+      <p><b>Mixing flavors.</b> A customer can build a cluster with more than one worker pool, such as a bx2d pool and an mx2d pool. IBM notes that live migration between different bare metal flavors has limits, so a customer shouldn't assume a VM can move freely between them.</p>
+      <p><b>A cap for each team.</b> A quota on a project limits the total CPU, memory and storage its VMs can use. It is the nearest thing to a resource pool limit in vCenter, as an approximate comparison of our own. A per-VM limit works on what the VM requests, so at the default one-tenth reservation, a limit of 16 CPUs permits a VM with 160 vCPUs.</p>
+    </div>
+    <div style="display:grid;gap:14px">
+<figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start"><img src="../images/44/quota-limits-placement.drawio.svg" alt="Architecture diagram of one project in a ROVS cluster. A quota caps the total CPU, memory and storage that all the project&#x27;s VMs can use. A per-VM limit sets defaults and maximums for each VM. The VM is placed only on the workers that carry a chosen label." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> How a quota, a per-VM limit and placement apply to a VM. From tutorial chapter 44.</figcaption>
+</figure>
+    </div>
+  </div>
+  <div>
+    <div class="q">
+      <p>A customer sizes its cluster for 33 workers and asks to buy one spare, because it believes a replacement worker arrives in minutes, as a virtual server does. What do you tell it?</p>
+      <div class="opts">
+        <button class="opt">One spare is enough, because a bare metal replacement is quick</button>
+        <button class="opt" data-ok>Plan two spares, because a replacement takes hours</button>
+        <button class="opt">Buy one spare for every ten workers, so that the ratio stays the same at any size</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Two spares. A bare metal replacement is measured in hours, and a failure during planned maintenance leaves a cluster with one worker fewer than planned. The sizing method counts spares for a failure during maintenance, and doesn't use a ratio.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 6 · Check yourself</span>
+  <h2>Three questions</h2>
+  <p class="lead"></p>
+  <div>
+    <div class="q" data-check>
+      <p>A customer adds up its VM sizes and plans its memory from the total. What does that leave out?</p>
+      <div class="opts">
+        <button class="opt">Only the platform's share: a VM uses exactly its configured memory</button>
+        <button class="opt">Nothing: IBM already takes the platform's share out of each worker</button>
+        <button class="opt" data-ok>Each VM's own overhead, and the platform's share</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The overhead of each VM and the platform's share. The overhead covers the virtualization process that runs each VM and is small for one VM, but 1,700 VMs of 300 MiB come to about half a terabyte.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer's admin quotes IBM's planning page, which says to reserve about 10 vCPU and 32 GB per node for the platform. Why do you size ROVS workers from a measurement instead?</p>
+      <div class="opts">
+        <button class="opt">IBM's figure is right, because the platform is the same on every offering</button>
+        <button class="opt" data-ok>It covers another offering, and ROVS workers measured higher</button>
+        <button class="opt">The page counts only memory, so CPU needs a separate figure</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The page covers another offering. On ROVS workers with four drives, the platform requested 24 to 29 threads and 53 to 62 GiB, mostly for storage.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer's main workload is a CPU-bound database. How does it work out how many workers the CPU needs?</p>
+      <div class="opts">
+        <button class="opt" data-ok>From physical cores, with a hyperthreading multiplier of about 1.25</button>
+        <button class="opt">From the default one-tenth reservation, which gives a worker 10 times its cores</button>
+        <button class="opt">It doesn't: CPU never decides the number of workers</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>From physical cores. The default one-tenth reservation is a scheduling limit, and the scheduler will pack VMs that then compete for real cores. The second thread of a core never gives a full core.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You can size a cluster</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 6.</span></div>
+    <div><span class="label">Remember</span><p>A flavor name counts threads, memory is in gigabytes, and a d means local drives for ODF. The platform takes 24 to 29 threads and 53 to 62 GiB of a worker before any VM. Count storage, memory and CPU, take the largest, add two spare workers, and measure the platform's share on the customer's own flavor.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> How many workers do I need for my VMs, and how do I get a number I can trust?</p><p><b>A short answer:</b> We work out three numbers from your vSphere inventory: workers for storage, for memory and for CPU. The cluster has to meet all three, so we take the largest, and we add two spare workers, because replacing a bare metal worker takes hours. In the worked example in our tutorials, 1,700 VMs needed 33 workers for storage, 29 for memory and 10 for CPU, so 35 with the spares. Storage and memory usually decide it, not CPU. We also measure what the platform reserves on your own flavor, and we look at your largest VMs, because an average hides them.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 04, <a href="../04-ordering-a-rovs-cluster/">Order a ROVS cluster from the console, CLI or Terraform</a>, covers flavors. Chapter 44, <a href="../44-resource-management/">Set CPU, memory, quotas and placement for ROVS VMs</a>, has the sizing method and the measurements. Chapter 06, <a href="../06-rovs-limits-and-when-not-to-use-it/">Check the limits of ROVS and when not to use it</a>, covers mixed flavors.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

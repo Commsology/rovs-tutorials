@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo: back up and restore with OADP · ROVS seller course</title>
+<meta name="description" content="Seller course unit 7.2: a click-through tour of an OADP backup and restore of a VM on ROVS, and why a green Completed doesn&#x27;t mean the data left the cluster.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m7-u2">
+<!-- course-unit sources="105-oadp-backup-for-rovs-vms.md 43-backup-and-snapshots.md 83-regional-dr-operations.md 53-disaster-recovery.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 7 · Backup and disaster recovery</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 2 of Module 7</span>
+      <h1>Demo: back up and restore with OADP</h1>
+      <p class="lead">By the end of this unit you can walk a customer through an OADP backup and restore in the console, and explain why a Completed backup can still leave the VM's disk inside the cluster.</p>
+      <div class="facts"><span>About 12 minutes</span><span>No cluster needed</span><span>6 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+<svg class="sketch" role="img" aria-label="Sketch: a project on the cluster with a VM, an arrow to an Object Storage bucket labelled backup, and an arrow back labelled restore."
+        data-drawing='{"w":420,"h":220,"shapes":[
+          {"box": [10, 60, 150, 100], "title": "Cluster", "detail": "project with a VM", "heavy": true},
+          {"line": [168, 90, 250, 90], "arrow": true, "tone": "mark"},
+          {"text": "backup", "at": [188, 78], "hand": true, "tone": "mark", "size": 15},
+          {"line": [250, 130, 168, 130], "arrow": true},
+          {"text": "restore", "at": [188, 152], "hand": true, "size": 15},
+          {"box": [258, 60, 152, 100], "title": "Bucket", "detail": "Object Storage", "heavy": true, "tone": "mark"}]}'></svg>
+      <p class="hand tilt">In this unit you're a seller showing a customer's backup team what OADP looks like. You click on real screens, and you don't type anything.</p>
+    </div>
+  </div>
+  <p class="small">Every screenshot in this unit comes from one real backup and restore on a ROVS cluster, with account names hidden. A tour is a walkthrough of one run, so the sizes it shows belong to that 5 GiB VM.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · Before you start</span>
+  <h2>OADP needs four things in place, and the console shows only the result</h2>
+  <p class="lead">OADP is Red Hat's backup tool for OpenShift, built on the open-source Velero project. A backup copies a whole project, with its VMs and everything else in it, to an Object Storage bucket. The customer installs OADP, as unit 6.1 explains.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn list of what is in place before the first screen. The OADP operator is installed on the cluster by the customer. An Object Storage bucket holds the backups. A saved connection to the bucket uses a special access key pair. The cluster&#x27;s storage snapshot class carries a label that OADP looks for."
+        data-drawing='{"w":420,"h":300,"shapes":[
+          {"box": [10, 8, 400, 62], "title": "OADP is installed", "detail": "by the customer, from OperatorHub", "tone": "mark"},
+          {"box": [10, 78, 400, 62], "title": "A bucket for the backups", "detail": "in IBM Cloud Object Storage", "heavy": true},
+          {"box": [10, 148, 400, 62], "title": "A saved connection to it", "detail": "uses a special access key pair"},
+          {"box": [10, 218, 400, 74], "title": "A label on the snapshot class", "detail": "easy to miss, and fails silently", "heavy": true, "tone": "mark"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p>The tour follows Northgate, a made-up customer, backing up its project seller-course-demo. The project holds one VM, northgate-web-01, with a 5 GiB disk. The cluster is a ROVS cluster with ODF, and OADP is version 1.6.2.</p>
+      <p>The unit's main point is one checkbox in the Create Backup form, and what it changes. Watch for it in step 2.</p>
+    <div class="q">
+      <p>Who installs OADP on a ROVS cluster?</p>
+      <div class="opts">
+        <button class="opt">IBM, with the virtualization add-on</button>
+        <button class="opt" data-ok>The customer, from OperatorHub</button>
+        <button class="opt">IBM, when the customer opens a ticket</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The customer. IBM blocks only three operators, and OADP installs from OperatorHub in the normal way. IBM's Regional DR runbook lists OADP as an optional operator that the customer is responsible for updating, monitoring and reinstalling.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · Take two backups</span>
+  <h2>Two backups, one checkbox apart</h2>
+  <p class="lead">These are the real screens. Click where you'd look on the live console. After two misses, the page marks the right place.</p>
+  <div class="tour">
+    <figure class="tstep" data-hot="45.1,51.5,20.1,16.6">
+      <div class="shot"><img src="../images/seller-course/m7-u2/oadp-01.jpg" alt="The OADP Operator details page in the OpenShift console, version 1.6.2, provided by Red Hat, in the project openshift-adp. Under Provided APIs, cards describe BackupRepository, Backup, BackupStorageLocation and DeleteBackupRequest. The Backup card says Backup is a Velero resource that represents the capture of cluster state at a point in time, and has a Create instance link." width="1440" height="723"></div>
+      <figcaption>
+        <h3>OADP offers several kinds of object. Click the one that represents a backup.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. Backup. The card says it captures the cluster's state at a point in time: the API objects and the state of their volumes. Velero is the open-source project under OADP. The Create instance link on the card opens the form in the next screens.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="21.8,53.7,42.6,5.3">
+      <div class="shot"><img src="../images/seller-course/m7-u2/oadp-02.jpg" alt="The Create Backup form in Form view. A note says some fields may not be shown in the form view and to use YAML view for full control. The Name field holds the word backup. Below it are a Labels box and a volumeSnapshotLocations section." width="1440" height="723"></div>
+      <figcaption>
+        <h3>Every backup gets a name. Click the field where it's set.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. The Name field. This backup was named northgate-backup-1. The form shows the fields the operator offers, and the YAML view behind it gives full control.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="23.5,75.8,39.3,4.7">
+      <div class="shot"><img src="../images/seller-course/m7-u2/oadp-03.jpg" alt="The Create Backup form scrolled to includedNamespaces. It explains that this is a list of namespace names to include, and that if it&#x27;s empty all namespaces are included. The Value field holds seller-course-demo." width="1440" height="723"></div>
+      <figcaption>
+        <h3>A backup covers a project, not a single VM. Click the value that says which project.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. The Value field under includedNamespaces, set to seller-course-demo. A namespace is a project. The backup takes the VM and everything else in the project, and the form says an empty list means every project on the cluster.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="21.8,70.5,30.6,9.7">
+      <div class="shot"><img src="../images/seller-course/m7-u2/oadp-04.jpg" alt="The bottom of the Create Backup form. A datamover field is empty, and further up are includedClusterScopedResources and excludedResources. At the bottom, a snapshotMoveData checkbox is not ticked, described as whether snapshot data should be moved. Create and Cancel buttons follow." width="1440" height="723"></div>
+      <figcaption>
+        <h3>Backup 1 is about to be created. Click the setting that decides whether the disk's contents are copied out of the cluster.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. snapshotMoveData, left unticked for backup 1. With it unticked, the disk is kept only as a snapshot in the cluster's own storage. The form doesn't say so, and the backup will still finish as Completed.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="61.5,68.6,9.6,4.4">
+      <div class="shot"><img src="../images/seller-course/m7-u2/oadp-05.jpg" alt="The Backups list on the OADP Operator page. One backup, northgate-backup-1, has Phase InProgress and a label starting velero.io/storage-location. A Create Backup button is at the top right." width="1440" height="723"></div>
+      <figcaption>
+        <h3>Backup 1 is running. Click what the list shows about how it's going.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. Phase: InProgress. That's all the list says. It gives a phase, and doesn't show how much data has been copied or where it went.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="21.8,70.5,30.6,9.7">
+      <div class="shot"><img src="../images/seller-course/m7-u2/oadp-06.jpg" alt="The bottom of the Create Backup form again, for the second backup. This time the snapshotMoveData checkbox is ticked." width="1440" height="723"></div>
+      <figcaption>
+        <h3>Backup 2 is made the same way, with one change. Click the setting that was changed.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. snapshotMoveData, now ticked. OADP then copies the disk's contents out to the Object Storage bucket, not just the project's definitions. This backup was named northgate-backup-2.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="61.5,68.3,9.6,4.7">
+      <div class="shot"><img src="../images/seller-course/m7-u2/oadp-07.jpg" alt="The Backups list with two backups, northgate-backup-1 and northgate-backup-2. Both show Phase Completed with a green tick." width="1440" height="723"></div>
+      <figcaption>
+        <h3>Both backups finished. Click the status of the one that left the VM's disk inside the cluster.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. northgate-backup-1 shows Completed, with no errors or warnings, exactly like backup 2. Nothing on this screen tells them apart. Step 3 shows what each one actually left in the bucket.</p></details>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · The headline</span>
+  <h2>A green Completed doesn't mean the data left the cluster</h2>
+  <p class="lead">Snapshot data movement is what the snapshotMoveData checkbox switches on. It copies the contents of the disk's snapshot out to the bucket. Without it, OADP takes the snapshot and leaves it in the cluster's own storage. File-level backup is a different mode, which copies files from inside a volume instead of using a snapshot.</p>
+<div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn comparison of two backups that both show Completed. Backup 1, snapshotMoveData unticked: the bucket received 433 KB, all of it metadata, and the disk was kept only as a snapshot in the cluster&#x27;s own storage. Backup 2, snapshotMoveData ticked: all 5 GiB of the disk moved to the bucket, about 1 GB stored after compression and deduplication."
+        data-drawing='{"w":640,"h":290,"shapes":[
+          {"text": "Backup 1: box unticked", "at": [14, 24], "hand": true, "tone": "muted", "size": 19},
+          {"box": [10, 34, 300, 246], "heavy": true},
+          {"text": "Status: Completed", "at": [22, 72], "hand": true, "size": 15},
+          {"text": "Bucket received 433 KB, all", "at": [22, 112], "hand": true, "size": 15},
+          {"text": "metadata (the VM’s definition)", "at": [22, 140], "hand": true, "size": 15},
+          {"text": "The disk stayed in the cluster", "at": [22, 180], "hand": true, "size": 15},
+          {"text": "as a snapshot on its own storage", "at": [22, 208], "hand": true, "size": 15},
+          {"text": "Backup 2: box ticked", "at": [344, 24], "hand": true, "tone": "mark", "size": 19},
+          {"box": [330, 34, 300, 246], "heavy": true, "tone": "mark"},
+          {"text": "Status: Completed", "at": [342, 72], "hand": true, "tone": "mark", "size": 15},
+          {"text": "All 5 GiB of the disk moved", "at": [342, 112], "hand": true, "tone": "mark", "size": 15},
+          {"text": "to the bucket", "at": [342, 140], "hand": true, "tone": "mark", "size": 15},
+          {"text": "About 1 GB stored, after", "at": [342, 180], "hand": true, "tone": "mark", "size": 15},
+          {"text": "compression and deduplication", "at": [342, 208], "hand": true, "tone": "mark", "size": 15}]}'></svg>
+    </div>
+    <div>
+    <div class="q">
+      <p>Backup 1 shows Completed with no errors or warnings, and then the cluster's storage is lost. What does the customer have?</p>
+      <div class="opts">
+        <button class="opt">The whole VM, including its disk, restorable from the bucket</button>
+        <button class="opt">The VM's definition and half of its disk</button>
+        <button class="opt" data-ok>The VM's definition only: the disk wasn't in the bucket</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The VM's definition only. The bucket held 433 KB, all metadata, and the disk existed only as a snapshot in the cluster's own storage. If the cluster or its storage is lost, that backup has no disk to restore.</p></details>
+    </div>
+    <div class="q">
+      <p>A customer backs up a ROVS VM in file-level mode. The backup shows Completed with 2 warnings. The project is deleted and restored, and the VM shows Running. What's on its disk?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Nothing: file-level mode skipped the VM's disk</button>
+        <button class="opt">Everything on the disk, restored from the bucket copy</button>
+        <button class="opt">The operating system, but not the data</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Nothing. A ROVS VM's disk is a block volume, and file-level backup can't read one, so it skips the disk with a warning and the backup still shows Completed. In a test, the restored VM came back Running with a blank disk. The warnings are in the logs, not in the list.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · Restore</span>
+  <h2>A restore into a deleted project brought the VM back</h2>
+  <p class="lead">The test deleted the project, then restored backup 2. These four screens show the restore.</p>
+  <div class="tour">
+    <figure class="tstep" data-hot="21.8,54.2,42.6,4.7">
+      <div class="shot"><img src="../images/seller-course/m7-u2/oadp-08.jpg" alt="The bottom of the Create Restore form. The existingResourcePolicy and itemOperationTimeout fields are empty. The backupName field holds northgate-backup-2, described as the unique name of the Velero backup to restore from. uploaderConfig and hooks sections follow." width="1440" height="723"></div>
+      <figcaption>
+        <h3>The project was deleted before this restore. Click the field that says which backup to restore from.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. The backupName field, set to northgate-backup-2, the backup with the disk data in the bucket. The test deleted the project first, so the restore had to rebuild the VM and its disk from the bucket.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="61.5,68.6,9.6,4.4">
+      <div class="shot"><img src="../images/seller-course/m7-u2/oadp-09.jpg" alt="The Restores list on the OADP Operator page. One restore, northgate-restore-1, has Phase InProgress and no labels. A Create Restore button is at the top right." width="1440" height="723"></div>
+      <figcaption>
+        <h3>The restore has started. Click the status that shows it hasn't finished.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. Phase: InProgress. This is where the 5 GiB of disk comes back from the bucket into a new volume on the cluster.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="61.5,68.6,10.4,4.4">
+      <div class="shot"><img src="../images/seller-course/m7-u2/oadp-10.jpg" alt="The Restores list again. northgate-restore-1 now has Phase Completed with a green tick." width="1440" height="723"></div>
+      <figcaption>
+        <h3>The restore reports Completed. Click the status.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. Completed. The detail behind it was "Completed with 10 warnings and no errors". The list shows only the word, so a customer's team has to open the restore to read its warnings. The backups showed the same thing: a green status doesn't tell the customer's team what is inside.</p></details>
+      </figcaption>
+    </figure>
+    <figure class="tstep" data-hot="51.1,81.3,18.1,6.6">
+      <div class="shot"><img src="../images/seller-course/m7-u2/oadp-11.jpg" alt="The OpenShift Virtualization console showing the restored VM northgate-web-01, in the project seller-course-demo, with the status Running. Its details show it was created 2 minutes ago, and the Operating system line reads Fedora Linux 43 (Cloud Edition). It has 2 CPU and 2 GiB of memory." width="1440" height="723"></div>
+      <figcaption>
+        <h3>The VM is running again. Click the line that shows the VM booted and reports its operating system.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. Fedora Linux 43. The VM learns it from the guest agent running inside the operating system, so the line means the VM booted from the restored disk and the guest is answering.</p></details>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 5 · Where OADP fits</span>
+  <h2>IBM describes OADP two ways, and the test covered less than a real recovery</h2>
+  <p class="lead">A customer will ask whether OADP is the backup answer on ROVS. The honest answer has two parts: what IBM says about it, and what the test proved.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn two lists. What the test showed: backup 2 moved the whole disk to the bucket; restoring it into a deleted project brought the VM back and it booted. What the test did not show: a restore onto a different cluster after the first was lost, scheduled backups, and anything larger than one 5 GiB VM."
+        data-drawing='{"w":640,"h":270,"shapes":[
+          {"text": "The test showed", "at": [14, 24], "hand": true, "tone": "mark", "size": 19},
+          {"box": [10, 34, 300, 226], "heavy": true, "tone": "mark"},
+          {"text": "Disk data reached the bucket", "at": [22, 72], "hand": true, "tone": "mark", "size": 15},
+          {"text": "A restore into a deleted project", "at": [22, 108], "hand": true, "tone": "mark", "size": 15},
+          {"text": "brought the VM back", "at": [22, 136], "hand": true, "tone": "mark", "size": 15},
+          {"text": "The VM booted", "at": [22, 172], "hand": true, "tone": "mark", "size": 15},
+          {"text": "The test didn’t show", "at": [344, 24], "hand": true, "tone": "muted", "size": 19},
+          {"box": [330, 34, 300, 226], "heavy": true},
+          {"text": "A restore onto a new cluster", "at": [342, 72], "hand": true, "size": 15},
+          {"text": "after the first was lost", "at": [342, 100], "hand": true, "size": 15},
+          {"text": "Scheduled backups", "at": [342, 136], "hand": true, "size": 15},
+          {"text": "More than one 5 GiB VM", "at": [342, 172], "hand": true, "size": 15}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p><b>What IBM says.</b> IBM's resilience design page describes OADP as the metadata half of a two-region disaster recovery design. The same page has a separate section that presents it as backup of both metadata and persistent data, including VM disks. Those pages are written for a standard OpenShift cluster where the customer installs OpenShift Virtualization, not for ROVS. Veeam Kasten is the other tool IBM documents for VM backup.</p>
+      <p><b>What the test proved.</b> It ran on ROVS 4.22 with OADP 1.6.2 and a bucket in Frankfurt. Backup 2 put the disk data in the bucket, and a restore on the same cluster, into a deleted project, brought the VM back and it booted.</p>
+    <div class="q">
+      <p>How does IBM describe OADP?</p>
+      <div class="opts">
+        <button class="opt">Only as the metadata half of a Regional DR design</button>
+        <button class="opt" data-ok>Two ways: inside Regional DR, and as standalone backup</button>
+        <button class="opt">Only as a standalone backup product for VM disks on ROVS</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Two ways. IBM's pages place it in a two-region design and also present it as a unified backup of metadata and data. The pages describe a standard OpenShift cluster, so a customer shouldn't read them as a ROVS statement.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 6 · Check yourself</span>
+  <h2>Three questions</h2>
+  <div>
+    <div class="q" data-check>
+      <p>Two OADP backups both show Completed. One left the disk only as a snapshot in the cluster's storage. How does the customer's team tell which?</p>
+      <div class="opts">
+        <button class="opt" data-ok>By checking the setting and how much data reached the bucket</button>
+        <button class="opt">By looking for a warning next to the backup in the backups list</button>
+        <button class="opt">By comparing the two backups' names</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>By checking whether snapshotMoveData was ticked and how much data reached the bucket. The backup status gives no warning when the disk stays in the cluster. In the test, 433 KB meant metadata only, and about 1 GB meant the 5 GiB disk had moved, because the data is compressed and deduplicated on the way.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>Backup 2 was restored into a deleted project and finished Completed with 10 warnings and no errors. What did the customer get back?</p>
+      <div class="opts">
+        <button class="opt">Only the VM's definition and settings, with a blank disk</button>
+        <button class="opt">The VM, but stopped, with its disk still waiting to be restored</button>
+        <button class="opt" data-ok>The VM, running, with its disk restored from the bucket</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The VM, running, with its disk restored from the bucket. All 5 GiB came back, the VM started, and the guest reported Fedora Linux 43.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>Which setting in the Create Backup form decides whether the disk's contents are copied to the bucket?</p>
+      <div class="opts">
+        <button class="opt">includedNamespaces</button>
+        <button class="opt" data-ok>snapshotMoveData</button>
+        <button class="opt">includeClusterResources</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>snapshotMoveData. includedNamespaces says which project to back up, and includeClusterResources decides whether cluster-wide objects are included.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You can walk through a backup and restore</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 6.</span></div>
+    <div><span class="label">Remember</span><p>OADP backs up a whole project to an Object Storage bucket. The snapshotMoveData checkbox decides whether the disk's contents go to the bucket. Without it, a backup shows Completed while the disk stays only as a snapshot in the cluster's own storage. A restore into a deleted project brought the VM back and it booted. The test didn't cover a restore onto a new cluster.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> Can we use OADP to back up our VMs on ROVS?</p><p><b>A short answer:</b> Yes, you install OADP yourself, and it can copy a project's VMs and their disks to an Object Storage bucket. One setting matters most: the option that moves the disk's data out of the cluster. Without it, the backup shows Completed while the disk stays in the cluster's own storage, so a lost cluster means a lost disk. We tested it on one small VM: the data reached the bucket, and a restore on the same cluster brought the VM back and it booted. We haven't tested a restore onto a new cluster, so rehearse that before you rely on it. IBM also documents Veeam Kasten for VM backup.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 105, <a href="../105-oadp-backup-for-rovs-vms/">Back up ROVS VMs with OADP and IBM Cloud Object Storage</a>, covers the install and the file-level backup trap, and chapter 43, <a href="../43-backup-and-snapshots/">Protect ROVS VMs with snapshots and pick a backup tool</a>, compares the tools.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>From qualified to proposal · ROVS seller course</title>
+<meta name="description" content="Seller course unit 9.3: what a seller hands an architect, the choices made at order time that can&#x27;t be changed later, what to get from IBM in writing, and when to bring in a specialist.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m9-u3">
+<!-- course-unit sources="00-introduction.md 04-ordering-a-rovs-cluster.md 06-rovs-limits-and-when-not-to-use-it.md 37-migrating-vms-with-mtv.md 44-resource-management.md 53-disaster-recovery.md 105-oadp-backup-for-rovs-vms.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 9 · Pre-sales engagement</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 3 of Module 9</span>
+      <h1>From qualified to proposal</h1>
+      <p class="lead">By the end of this unit you can hand an architect what it needs, name the choices that can't be changed after the order, and say when to bring in a specialist.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>5 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+<svg class="sketch" role="img" aria-label="Sketch: six boxes in two rows for the six things a seller hands an architect: estate size, zones, storage, network, protection and timeline."
+        data-drawing="{&quot;w&quot;: 420, &quot;h&quot;: 200, &quot;shapes&quot;: [{&quot;text&quot;: &quot;you hand the architect&quot;, &quot;at&quot;: [10, 26], &quot;hand&quot;: true, &quot;tone&quot;: &quot;muted&quot;}, {&quot;box&quot;: [10, 40, 125, 50], &quot;title&quot;: &quot;estate size&quot;, &quot;tone&quot;: &quot;mark&quot;}, {&quot;box&quot;: [147, 40, 125, 50], &quot;title&quot;: &quot;zones&quot;}, {&quot;box&quot;: [284, 40, 125, 50], &quot;title&quot;: &quot;storage&quot;}, {&quot;box&quot;: [10, 104, 125, 50], &quot;title&quot;: &quot;network&quot;}, {&quot;box&quot;: [147, 104, 125, 50], &quot;title&quot;: &quot;protection&quot;, &quot;tone&quot;: &quot;mark&quot;}, {&quot;box&quot;: [284, 104, 125, 50], &quot;title&quot;: &quot;timeline&quot;}, {&quot;text&quot;: &quot;plus the licence answer and the region&quot;, &quot;at&quot;: [10, 184], &quot;hand&quot;: true, &quot;size&quot;: 16, &quot;tone&quot;: &quot;muted&quot;}]}"></svg>
+      <p class="hand tilt">In this unit you're a seller whose customer has passed discovery and now wants a proposal. An architect, the person who designs the cluster and its order, will take over.</p>
+    </div>
+  </div>
+  <p class="small">The facts in this unit come from tutorial chapters 00, 04, 06, 37, 44, 53 and 105.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · The hand-over</span>
+  <h2>Six things go to the architect: estate size, zones, storage, network, protection and timeline</h2>
+  <p class="lead">The architect designs the cluster from what the seller learned in discovery. A missing item means a guess in the design, and some guesses can't be undone after the order.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>Estate size.</b> The number of VMs, and for each group of similar VMs the disk, memory and vCPU, from the customer's vSphere inventory. Include the largest VMs, because an average hides them. Add the guest operating systems, because the customer licenses Windows and RHEL itself.</p>
+      <p><b>Zones.</b> A zone is an isolated part of an IBM Cloud region. IBM recommends one zone for virtualization and three zones on the ordering page for high availability. Say whether the customer expects VMs to move between zones, because live migration works inside one zone only.</p>
+      <p><b>Storage choice.</b> ODF, which is OpenShift Data Foundation and uses the workers' local drives, or File Storage for VPC. Add how fast the customer's busiest disks must be. No speed is published, so the customer measures its own.</p>
+      <p><b>Network design.</b> Which networks the VMs need, whether any VM must keep its address, how the cluster will connect to the customer's data center, and the address ranges the customer already uses, so the cluster's ranges don't collide with them.</p>
+      <p><b>Protection needs.</b> How much data the customer can lose, called the recovery point objective, and how long it can be down, called the recovery time objective. Add the backup tool it prefers and whether it needs a second region.</p>
+      <p><b>Timeline.</b> The go-live date, any Direct Link circuit, the time to build a cluster, and when each team can move its VMs.</p>
+    </div>
+    <div style="display:grid;gap:12px">
+    <div class="q">
+      <p>A customer says it has about 2,000 VMs and asks you to pass that to the architect. Which extra items does the architect need to size the cluster?</p>
+      <div class="opts">
+        <button class="opt">The number of VMware hosts and the average VM size, which together give the cluster's size</button>
+        <button class="opt" data-ok>VM counts with disk, memory and vCPU for each group, and the largest VMs</button>
+        <button class="opt">The VMware licence type and the renewal date of the contract</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>VM counts with disk, memory and vCPU for each group, and the largest VMs. Sizing counts workers for storage, memory and CPU and takes the largest answer, and an average hides the big VMs. The number of VMware hosts and the licence renewal date don't enter the sizing.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · Choices that can't be changed</span>
+  <h2>Some choices are made once at order time, and the fix is a new cluster</h2>
+  <p class="lead">The architect settles these before the order, with the customer. A cluster that is ordered wrongly in one of these ways has to be rebuilt.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+<svg class="sketch" role="img" aria-label="Sketch: two columns. The left column, fixed at order, lists the storage choice, the storage layout set by one zone or three, the pod and service networks, the subnet size and the offering. The right column, changeable later, lists the number of workers, worker pools, added zones, the cluster version and security group rules."
+        data-drawing="{&quot;w&quot;: 640, &quot;h&quot;: 230, &quot;shapes&quot;: [{&quot;text&quot;: &quot;Fixed at order&quot;, &quot;at&quot;: [14, 24], &quot;hand&quot;: true, &quot;size&quot;: 19, &quot;tone&quot;: &quot;mark&quot;}, {&quot;box&quot;: [10, 34, 300, 186], &quot;heavy&quot;: true, &quot;tone&quot;: &quot;mark&quot;}, {&quot;text&quot;: &quot;storage: ODF or File Storage for VPC&quot;, &quot;at&quot;: [24, 70], &quot;hand&quot;: true, &quot;size&quot;: 16}, {&quot;text&quot;: &quot;one zone or three, for storage&quot;, &quot;at&quot;: [24, 98], &quot;hand&quot;: true, &quot;size&quot;: 16}, {&quot;text&quot;: &quot;pod and service networks&quot;, &quot;at&quot;: [24, 126], &quot;hand&quot;: true, &quot;size&quot;: 16}, {&quot;text&quot;: &quot;size of each subnet&quot;, &quot;at&quot;: [24, 154], &quot;hand&quot;: true, &quot;size&quot;: 16}, {&quot;text&quot;: &quot;the ROVS offering itself&quot;, &quot;at&quot;: [24, 182], &quot;hand&quot;: true, &quot;size&quot;: 16}, {&quot;text&quot;: &quot;Changeable later&quot;, &quot;at&quot;: [344, 24], &quot;hand&quot;: true, &quot;size&quot;: 19, &quot;tone&quot;: &quot;muted&quot;}, {&quot;box&quot;: [330, 34, 300, 186], &quot;heavy&quot;: true}, {&quot;text&quot;: &quot;number of workers&quot;, &quot;at&quot;: [344, 70], &quot;hand&quot;: true, &quot;size&quot;: 16}, {&quot;text&quot;: &quot;number of worker pools&quot;, &quot;at&quot;: [344, 98], &quot;hand&quot;: true, &quot;size&quot;: 16}, {&quot;text&quot;: &quot;cluster version&quot;, &quot;at&quot;: [344, 126], &quot;hand&quot;: true, &quot;size&quot;: 16}, {&quot;text&quot;: &quot;security group rules&quot;, &quot;at&quot;: [344, 154], &quot;hand&quot;: true, &quot;size&quot;: 16}, {&quot;text&quot;: &quot;adding zones&quot;, &quot;at&quot;: [344, 182], &quot;hand&quot;: true, &quot;size&quot;: 16}]}"></svg>
+      <p><b>Fixed at order.</b> The storage choice, ODF or File Storage for VPC. One zone or three. Zones can be added later, but the storage layout is set when the cluster is first deployed, so moving from one zone to three means a rebuild. The pod and service networks, the cluster's internal address ranges. The size of each subnet, where IBM recommends 256 addresses. Worker subnets must also avoid four ranges the cluster reserves.</p>
+      <p><b>The offering.</b> A Terraform configuration that doesn't set the ROVS offering builds a standard ROKS cluster, with no error and the same bill. The CLI and Terraform ask no storage question, and a cluster ordered that way can reach Normal with no storage classes. A customer confirms it has ROVS by the Offering line in the cluster overview.</p>
+      <p><b>Fixed by IBM.</b> Bare metal workers, RHCOS, OVN-Kubernetes, the MTU, outbound traffic protection off, the OVE licence and the virtualization add-on. None of them is a question for the order form.</p>
+      <p><b>Changeable.</b> The number of workers, the number of worker pools, the cluster version and the rules inside the security groups.</p>
+      <p class="watch"><b>Watch for this.</b> A customer that will connect to its data center over Direct Link or a VPN checks its own address plan against the pod and service networks before it orders.</p>
+    </div>
+    <div style="display:grid;gap:12px">
+    <div class="q">
+      <p>A customer will connect its cluster to its data center in a few months, and its data center uses ranges that overlap the cluster's pod network. When does the customer need to act?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Before the order, because the pod and service networks can't be changed afterwards</button>
+        <button class="opt">After the connection, when the overlap shows up, by changing the pod network from the console</button>
+        <button class="opt">At the first cluster update, when IBM lets the customer pick a new range</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Before the order. The pod and service networks are set when the cluster is ordered and can't be changed. An overlap with a range the customer must reach later means a rebuild.</p></details>
+    </div>
+    <div class="q">
+      <p>Which of these can a customer still change after the cluster is built?</p>
+      <div class="opts">
+        <button class="opt">The storage choice, from ODF to File Storage for VPC, using the add-ons page</button>
+        <button class="opt">The size of each subnet, up to 256 addresses</button>
+        <button class="opt" data-ok>The number of workers</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The number of workers. The customer can also change its worker pools, the cluster version and the rules inside its security groups. The storage choice, the pod and service networks and the size of a subnet can't be changed.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · What goes in the proposal</span>
+  <h2>The proposal states what is fixed, shows the whole bill and gets IBM's answer in writing for the rest</h2>
+  <p class="lead">Promise only what the units show, and get the rest from IBM in writing.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>State as fixed.</b> Bare metal workers, the five regions, OVN-Kubernetes, the MTU, the largest packet a network interface carries: 9000 bytes on the workers and 8900 on the overlay, outbound traffic protection off, and the OVE licence with what it covers.</p>
+      <p><b>Show the whole bill.</b> The platform price, and then networking, usage-based services such as monitoring, backup, any second cluster, Red Hat Advanced Cluster Management (ACM) if wanted, and the licences inside the VMs. Unit 9.2 listed them.</p>
+      <p><b>Don't promise.</b> A number of operations a second, because none is published. Addresses kept on a VPC subnet. A recovery point of zero or an automatic failover to another region. VMs moving between zones. A migration date taken from a demo. Capacity: a flavor that is listed isn't free capacity, and nothing shows capacity in advance. In one order the flavor was listed, the order was accepted, and all three workers failed with insufficient capacity.</p>
+      <p><b>Get from IBM in writing first.</b> Whether a GPU works on the flavor and configuration the customer wants. Which limits apply to network policies, if the customer wants to replace NSX firewall rules. The support position on File Storage for VPC snapshots and clones. Whether ODF encryption at rest can be turned on after the storage holds data. How large packets behave on a path through a VPN or Direct Link.</p>
+    </div>
+    <div style="display:grid;gap:12px">
+    <div class="q">
+      <p>A customer asks the proposal to promise that the flavor it wants will be available the day it orders. Can you?</p>
+      <div class="opts">
+        <button class="opt">Yes: a flavor listed for the zone is capacity IBM has set aside for the order</button>
+        <button class="opt" data-ok>No: a listed flavor isn't free capacity, and capacity isn't shown in advance</button>
+        <button class="opt">Yes, once the customer has attached a public gateway to each of its subnets</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>No. In one order the flavor was listed for the zone and the order was accepted, and then all three workers failed with insufficient capacity. Nothing shows capacity in advance, so the proposal doesn't promise it.</p></details>
+    </div>
+    <div class="q">
+      <p>A customer wants to replace its NSX firewall rules with network policies on ROVS. What do you do before the proposal goes out?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Get IBM's answer in writing: it says only that network policies have some limitations</button>
+        <button class="opt">Say ROVS has an equivalent of the NSX distributed firewall, so the rules carry across</button>
+        <button class="opt">Promise a like-for-like swap, because network policies work on the VM's main interface in every network</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Get IBM's answer in writing. IBM says network policies are supported with some limitations and doesn't say which. A standard network policy applies to a VM's primary network only, and most VM topologies in the tutorial series put their VMs on secondary networks.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · When to bring in a specialist</span>
+  <h2>Bring in a specialist when the answer depends on the customer's own estate or on IBM's written word</h2>
+  <p class="lead">These are the questions to hand on, and who takes them.</p>
+  <div class="cols">
+    <div style="display:grid;gap:14px">
+      <p><b>An architect, for sizing.</b> When the customer has very large VMs, a CPU-bound database or a spread of VM sizes. The architect measures what the platform reserves on the customer's own flavor, because that figure comes from measurement.</p>
+      <p><b>An architect, for maintenance and failure.</b> When busy VMs must move during maintenance. A migration of a busy VM is cancelled at its time limit and the VM stays put. When the customer needs a failover plan, which needs a second cluster, a small hub cluster that controls the failover, and a customer owner for the disaster recovery operators.</p>
+      <p><b>An architect and the customer's network team, for addresses.</b> When VMs must keep their addresses, which needs a primary Layer 2 network, or when VMs need to be reached from the data center.</p>
+      <p><b>The customer's security team, for encryption and access.</b> When it asks what is encrypted. Worker pool, cluster, ODF and in-guest encryption are four separate controls with different keys, and the IBM Cloud Writer role, which people may take for a developer role, reads every secret.</p>
+      <p><b>IBM, in writing.</b> For a GPU, for limited-support features and for anything IBM labels Beta.</p>
+      <p><b>Someone outside IBM.</b> For Oracle, the customer's Oracle account team. For production SAP, the alternatives are PowerVS, RISE with SAP on PowerVS, or VPC with SAP-certified profiles. For servers that aren't on VMware, a route other than the Migration Toolkit for Virtualization, such as RackWare.</p>
+    </div>
+    <div style="display:grid;gap:12px">
+    <div class="q">
+      <p>A customer's largest VMs are 64 GiB databases that change memory fast, and it wants maintenance with no downtime. Who do you bring in?</p>
+      <div class="opts">
+        <button class="opt">The customer's Oracle account team, because the databases are the issue</button>
+        <button class="opt">Nobody: live migration always finishes in the end, because ROVS forces every migration to complete</button>
+        <button class="opt" data-ok>An architect: a busy VM's migration can be cancelled at its time limit</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>An architect. Live migration of a very busy VM can be cancelled at its time limit and the VM then stays on its worker, because ROVS doesn't force a migration to finish. The design has to look at the customer's real VMs.</p></details>
+    </div>
+    <div class="q">
+      <p>A customer has 200 Hyper-V VMs it wants on ROVS. What do you tell it, and who do you involve?</p>
+      <div class="opts">
+        <button class="opt">The Migration Toolkit for Virtualization moves them, so the architect only has to build the plans</button>
+        <button class="opt" data-ok>The toolkit reaches VMware only, so IBM and an architect look at another route such as RackWare</button>
+        <button class="opt">Hyper-V VMs can only go to VMware first, and then through the toolkit</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The toolkit connects to vCenter, so it reaches VMware and nothing else. The tutorial points to RackWare RMM for Hyper-V, Nutanix, physical servers and other clouds, but everything published about it lands VMs on VPC virtual servers. That needs an architect and IBM before any proposal.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 5 · Check yourself</span>
+  <h2>Three questions</h2>
+  <p class="lead">Answer all three, then read the answer under each.</p>
+  <div>
+    <div class="q" data-check>
+      <p>An architect asks for the customer's protection needs. Which pair of facts do you hand over?</p>
+      <div class="opts">
+        <button class="opt">Which backup tool the customer already owns, and the size of the bucket it keeps backups in today</button>
+        <button class="opt">How many VMs have snapshots switched on, and how often those snapshots are taken each night</button>
+        <button class="opt" data-ok>How much data it can lose, how long it can be down, and whether a copy must leave the region</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>How much data the customer can lose, how long it can be down, and whether a copy must leave the region. Those decide between backups and Regional DR. The snapshot count and the bucket size don't.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer's platform team ordered with a Terraform file copied from an IBM example. What do you ask the architect to confirm?</p>
+      <div class="opts">
+        <button class="opt" data-ok>That the file sets the ROVS offering, because without it a standard ROKS cluster is built</button>
+        <button class="opt">That the file sets the number of zones to three, because a cluster is built with one zone otherwise</button>
+        <button class="opt">That the file sets the storage choice, because Terraform asks for it on the order form</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>That the file sets the ROVS offering. Without it Terraform silently builds a standard ROKS cluster. The customer can check the cluster overview for the Offering line Red Hat OpenShift Virtualization Service. Terraform asks no storage question, so that choice isn't the safe answer.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>A customer will connect to its data center over Direct Link. What goes on the proposal's timeline?</p>
+      <div class="opts">
+        <button class="opt">A circuit that is ready in a week, because the shared-port Direct Link Connect offering is quick</button>
+        <button class="opt" data-ok>A circuit ordered early: IBM says deployment can take 30 to 60 days</button>
+        <button class="opt">No time at all, because Transit Gateway sets the circuit up with the cluster</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>A circuit ordered early. IBM says Direct Link deployment can take 30 to 60 days overall for either offering. Transit Gateway is the router that joins the circuit to the VPCs, and it doesn't build the circuit.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You can hand a customer to an architect</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 5.</span></div>
+    <div><span class="label">Remember</span><p>Hand over six things: estate size, zones, storage, network, protection and timeline. Settle the storage choice, one zone or three, the pod and service networks, the subnet size and the offering before the order, because the fix is a new cluster. The proposal states what is fixed, shows the whole bill and gets IBM's answer in writing for limited support. Bring in a specialist for sizing, failure and addresses, and for anything outside IBM's own platform.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> What happens next, after we say yes to a proposal?</p><p><b>A short answer:</b> An architect takes over and designs the cluster with you. We hand over your VM inventory, your zone and storage preferences, your network plan, how much data you can lose and how long you can be down, and your timeline. Some choices can't be changed after the order: the storage choice, whether storage spans one zone or three, the pod and service networks and the subnet size, so we settle those first. For anything IBM publishes as limited or Beta, such as GPUs or File Storage snapshots, we get IBM's answer in writing before we promise it.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 04, <a href="../04-ordering-a-rovs-cluster/">Order a ROVS cluster from the console, CLI or Terraform</a>, covers every order-time choice. Chapter 44, <a href="../44-resource-management/">Set CPU, memory, quotas and placement for ROVS VMs</a>, has the sizing method. Chapter 37, <a href="../37-migrating-vms-with-mtv/">Migrate VMware vSphere VMs to ROVS with the MTV operator</a>, covers migration.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>

@@ -1,0 +1,191 @@
+site_name: OpenShift Virtualization Service on IBM Cloud
+site_url: https://www.commsology.com/tutorials/rovs/
+site_description: Tutorials for VMware admins running virtual machines on Red Hat OpenShift Virtualization Service (ROVS) on IBM Cloud
+repo_url: https://github.com/commsology/rovs-tutorials
+repo_name: commsology/rovs-tutorials
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - content.code.copy
+    - content.code.annotate
+    - search.suggest
+    - search.highlight
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - attr_list
+
+validation:
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn
+
+nav:
+  - Home: index.md
+  - Course: course/index.html
+  - Seller course: seller-course/index.html
+  - Getting Started:
+    - Introduction: 00-introduction.md
+    - OpenShift Basics for VMware Admins: 01-openshift-basics-for-vmware-admins.md
+    - Exploring Your Cluster, Nodes and Operators: 02-exploring-your-cluster.md
+    - Exploring Your Cluster, Storage and Templates: 02a-check-storage-templates-and-health-of-a-rovs-cluster.md
+    - VMware to OpenShift Concept Map: 03-vmware-to-openshift-concept-map.md
+    - How These Chapters Were Tested: 08-how-these-chapters-were-tested.md
+  - Your ROVS Cluster:
+    - Ordering a ROVS Cluster: 04-ordering-a-rovs-cluster.md
+    - The Virtualization Add-on: 05-the-virtualization-addon.md
+    - ROVS Limits and When Not to Use It: 06-rovs-limits-and-when-not-to-use-it.md
+    - Installing the CLI Tools: 07-installing-cli-tools.md
+  - VPC Networking:
+    - VPC Networking Overview: 10-vpc-networking-overview.md
+    - Subnets and Address Prefixes: 11-subnets-and-address-prefixes.md
+    - Public Gateways: 12-public-gateways.md
+    - Reserved and Floating IPs: 13-reserved-and-floating-ips.md
+    - VNI and VLAN Attachments: 14-vni-and-vlan-attachments.md
+    - Security Groups: 15-security-groups.md
+    - VPC Load Balancers: 16-vpc-load-balancers.md
+    - VPC Routing: 17-vpc-routing.md
+    - Transit Gateway and Direct Link: 18-transit-gateway-and-direct-link.md
+    - IBM Cloud DNS for VMs: 19-ibm-cloud-dns-for-vms.md
+  - OVN & CUDN Networking:
+    - OVN-Kubernetes Overview: 20-ovn-kubernetes-overview.md
+    - Understanding CUDN and UDN: 21-understanding-cudn-and-udn.md
+    - Verifying the NNCP and OVS Bridge: 22-nncp-and-ovs-bridge-setup.md
+    - CUDN Localnet Networking: 23-cudn-localnet-networking.md
+    - CUDN Layer 2 Networking: 24-cudn-layer2-networking.md
+    - Layer 2 with External Connectivity: 25-layer2-with-router-pattern.md
+    - "Build a router pod to connect Layer 2 VMs on ROVS": 100-layer2-router-pod-build.md
+    - "Check and troubleshoot the Layer 2 router pod on ROVS": 101-layer2-router-pod-verify-and-operate.md
+    - "Build a FortiGate HA pair in an IBM Cloud VPC for ROVS": 126-fortigate-ha-pair-build-in-a-vpc-for-rovs.md
+    - "Peer a ROVS cluster with a FortiGate HA pair using BGP": 127-fortigate-ha-pair-peer-with-rovs-using-bgp.md
+    - Network Policies and Security: 26-network-policies-and-security.md
+    - Egress Firewall and Egress IP: 27-egress-ip-and-firewall.md
+  - Virtual Machines:
+    - Your First VM: 30-your-first-vm.md
+    - VM on Localnet: 31-vm-on-localnet.md
+    - VM on Layer 2: 32-vm-on-layer2.md
+    - VM with DHCP and MAC: 33-vm-with-dhcp-and-mac.md
+    - VM Templates and InstanceTypes: 34-vm-templates-and-instancetypes.md
+    - VM Storage with ODF: 35-vm-storage-with-odf.md
+    - "Add, expand and tune VM disks with ODF on ROVS": 102-add-expand-and-tune-vm-disks-with-odf.md
+    - "Use File Storage for VPC for VM disks on ROVS": 103-use-file-storage-for-vpc-for-vm-disks.md
+    - Cloud-Init and Sysprep: 36-cloud-init-and-sysprep.md
+    - Migrating VMs with MTV: 37-migrating-vms-with-mtv.md
+    - Windows VMs: 38-windows-vms.md
+    - Golden Images and DataSources: 39-golden-images-and-datasources.md
+  - Day-2 Operations:
+    - VM Lifecycle: 40-vm-lifecycle.md
+    - Live Migration: 41-live-migration.md
+    - Monitoring VMs: 42-monitoring-vms.md
+    - Backup and Snapshots: 43-backup-and-snapshots.md
+    - "Back up ROVS VMs with OADP and IBM Cloud Object Storage": 105-oadp-backup-for-rovs-vms.md
+    - "Back up ROVS VMs with Veeam Kasten K10 and IBM COS": 106-kasten-k10-backup-for-rovs-vms.md
+    - "Back up ROVS VMs with IBM Cloud Backup and Recovery": 107-ibm-cloud-backup-and-recovery-for-rovs-vms.md
+    - Deleting a Backup and Recovery Instance: 76-delete-a-backup-and-recovery-instance.md
+    - Backing Up a Database in a VM with IBM's Agent: 77-back-up-a-database-with-an-agent-in-the-vm.md
+    - Resource Management: 44-resource-management.md
+    - Troubleshooting: 45-troubleshooting.md
+    - Updates and Maintenance: 46-updates-and-maintenance.md
+    - Observability and Logging: 47-observability-and-logging.md
+    - "Collect VM logs with OpenShift Logging and LokiStack": 129-collect-vm-logs-with-loki-in-the-cluster.md
+    - "Show VM network traffic with Network Observability": 130-show-vm-network-traffic-with-network-observability.md
+    - "Deploy Workload Protection on a ROVS cluster with Helm": 131-deploy-workload-protection-on-a-rovs-cluster-with-helm.md
+    - "Monitor ROVS VMs with the IBM Cloud Monitoring cluster agent": 128-monitor-vms-with-the-ibm-cloud-monitoring-cluster-agent.md
+    - Storage Migration: 48-storage-migration.md
+    - ODF Storage Performance: 78-odf-storage-performance.md
+    - Cost Management and Chargeback: 49-cost-management.md
+  - Advanced Topics:
+    - VM High Availability: 50-vm-high-availability.md
+    - RBAC and Multitenancy: 51-rbac-and-multitenancy.md
+    - Multi-Network VM Topologies: 52-multi-network-vm-topologies.md
+    - Disaster Recovery:
+      - Choose a DR Design: 53-disaster-recovery.md
+      - "Regional DR 1: Build the Clusters and Hub": 79-regional-dr-build-clusters-and-hub.md
+      - "Regional DR 2: Connect the Clusters": 80-regional-dr-connect-clusters.md
+      - "Regional DR 3: Protect a VM": 81-regional-dr-protect-a-vm.md
+      - "Regional DR 4: Fail Over and Relocate": 82-regional-dr-fail-over-and-relocate.md
+      - "Regional DR: Known Problems": 83-regional-dr-operations.md
+    - GitOps for VMs: 54-gitops-for-vms.md
+    - "Set up ArgoCD ApplicationSets and health checks for ROVS VMs": 109-gitops-applicationsets-and-health-checks.md
+    - "Add ROVS VMs by pull request and keep secrets out of Git": 110-gitops-pull-requests-and-secrets.md
+    - Ansible for VM Lifecycle: 55-ansible-for-vms.md
+    - "Create and power ROVS VMs with Ansible and kubevirt.core": 111-create-and-power-vms-with-ansible.md
+    - "Snapshot, restore and provision ROVS VMs with Ansible": 112-snapshot-and-provision-vms-with-ansible.md
+    - "Offer ROVS VM self-service and delete VMs with Ansible": 113-self-service-and-decommission-vms-with-ansible.md
+    - VM Security: 56-vm-security.md
+    - "Check ROVS admission policies, VM deletion protection and RBAC": 114-vm-admission-policies-and-rbac.md
+    - "Secure ROVS VM secrets, network traffic and audit logging": 115-vm-secrets-network-and-audit.md
+    - "Check ROVS VM disk encryption, images and security controls": 116-vm-encryption-and-security-checklist.md
+    - Migrating VMs with RackWare RMM: 57-rackware-migration.md
+    - RackWare for Disaster Recovery: 58-rackware-disaster-recovery.md
+    - Account and Access Design: 59-account-and-access-design.md
+    - Multi-Tenant Access: 63-multi-tenant-access.md
+  - End-to-End Walkthroughs:
+    - "End-to-End: VM on Localnet": 60-end-to-end-localnet-vm.md
+    - "End-to-End: Layer 2 Isolated VMs": 61-end-to-end-layer2-isolated-vms.md
+    - "End-to-End: Three-Tier Application": 62-end-to-end-three-tier-app.md
+    - "Apply and test tier policies on a ROVS primary UDN": 117-test-tier-policies-on-a-rovs-primary-udn.md
+    - "Test the limits of tier isolation for VMs on ROVS": 118-find-the-limits-of-tier-isolation-on-rovs.md
+    - "End-to-End: RackWare DR Between Two Clusters": 64-end-to-end-rackware-dr-across-clusters.md
+    - "Fail over Linux VMs and Direct Assign with RackWare on ROVS": 119-rackware-fail-over-linux-and-direct-assign-across-clusters.md
+    - "Build a Windows target on a DR cluster with RackWare on ROVS": 120-rackware-build-a-windows-target-on-the-dr-cluster.md
+    - "Fail over and back a Windows VM with RackWare on ROVS": 121-rackware-fail-over-windows-across-clusters.md
+    - "RackWare DR: Application Pause and Primary UDN": 65-rackware-dr-quiesce-and-primary-udn.md
+    - "Recover RackWare DR onto a primary UDN and back": 122-rackware-recover-onto-a-primary-udn-and-back.md
+    - "End-to-End: RackWare DR from ROVS to a VPC Server": 66-end-to-end-rackware-rovs-to-vpc-server.md
+    - "Recover a ROVS VM onto a prebuilt VPC server with RackWare": 104-rackware-recover-onto-a-prebuilt-vpc-server.md
+    - "Fail over a Windows ROVS VM to a VPC server with RackWare": 108-rackware-fail-over-a-windows-vm-to-a-vpc-server.md
+    - "RackWare DR: Building and Operating the RMM": 67-rackware-dr-building-and-operating-the-rmm.md
+    - "Build the RackWare RMM virtual machine on ROVS": 84-rackware-rmm-virtual-machine.md
+    - "Install RackWare on the RMM and apply a licence": 85-rackware-rmm-install-and-licence.md
+    - "Back up the RackWare RMM to Object Storage with OADP on ROVS": 86-back-up-the-rackware-rmm.md
+    - "Restore the RackWare RMM from an OADP backup on ROVS": 87-restore-the-rackware-rmm.md
+    - "Add a second RackWare sync node to the RackWare RMM on ROVS": 88-add-a-second-rackware-sync-node.md
+    - "Recover a machine from a RackWare node image on ROVS": 89-recover-a-machine-from-a-rackware-node-image.md
+    - "RackWare DR: Recovery on One Cluster": 68-rackware-dr-recovery-on-one-cluster.md
+    - "Fail back to the original source with RackWare": 93-rackware-fail-back-to-the-original-source.md
+    - "Prepare a RackWare Pilot Light recovery on ROVS": 94-rackware-pilot-light-set-up-and-prepare.md
+    - "Fail over a RackWare Pilot Light machine onto a localnet": 95-rackware-pilot-light-fail-over-and-localnet.md
+    - "Keep recovery points of a machine with RackWare": 96-rackware-recovery-points-and-versions.md
+    - "Restore files and older versions with RackWare": 97-rackware-restore-files-and-older-versions.md
+    - "RackWare DR: Windows Sources, and Testing a DR Copy": 69-rackware-dr-windows-sources-and-testing-a-dr-copy.md
+    - "Check a Windows image before recovery with RackWare": 123-rackware-check-a-windows-image-before-recovery.md
+    - "Bubble test a Hot Linux target with RackWare on ROVS": 124-rackware-bubble-test-a-hot-linux-target.md
+    - "Bubble test a Hot Windows target with RackWare on ROVS": 125-rackware-bubble-test-a-windows-target.md
+    - "RackWare DR: Isolate the DR Site": 70-rackware-dr-network-isolation.md
+    - "How a VM Knows Which Site It Runs On": 71-how-a-vm-knows-which-site-it-runs-on.md
+    - "A BSDRP Router VM": 72-bsdrp-router-vm.md
+    - "A Linux Router VM": 73-linux-router-vm.md
+    - "A Juniper vSRX Router VM": 74-vsrx-router-vm.md
+    - "High Availability for a vSRX Router": 75-vsrx-high-availability.md
+  - Reference:
+    - CLI Cheatsheet: 90-cli-cheatsheet.md
+    - OVN Debug Cheatsheet: 91-ovn-debug-cheatsheet.md
+    - KubeVirt API Cheatsheet: 92-kubevirt-api-cheatsheet.md
+    - Glossary: 99-glossary.md

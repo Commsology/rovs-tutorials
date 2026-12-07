@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-course="rovs-seller">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What the Migration Toolkit for Virtualization does, and how a migration is planned · ROVS seller course</title>
+<meta name="description" content="Seller course unit 6.2: what the Migration Toolkit for Virtualization does on ROVS, what a customer must set up first, and how a migration plan is built.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/course.css">
+<script src="assets/rough.js" defer></script>
+<script src="assets/course.js" defer></script>
+</head>
+<body data-unit="m6-u2">
+<!-- course-unit sources="37-migrating-vms-with-mtv.md 05-the-virtualization-addon.md" reviewed="2026-12-07" -->
+
+<header class="band gut">
+  <div class="wrap">
+    <span class="crumb"><a href="index.html">ROVS seller course</a> <span>·</span> Module 6 · Operators and migration</span>
+    <span class="segs js-only" aria-label="Progress"></span>
+    <button class="toggle js-only" data-all aria-pressed="false">Show all on one page</button>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+
+<section class="screen">
+  <div class="start">
+    <div>
+      <span class="kicker">Unit 2 of Module 6</span>
+      <h1>What the Migration Toolkit for Virtualization does, and how a migration is planned</h1>
+      <p class="lead">By the end of this unit you can explain what the Migration Toolkit for Virtualization does, name the three things a customer sets up before a migration, and describe the four parts of a plan.</p>
+      <div class="facts"><span>About 10 minutes</span><span>No cluster needed</span><span>6 steps</span></div>
+      <div class="js-only"><button class="btn" data-go="1">Start</button></div>
+    </div>
+    <div style="display:grid;gap:12px">
+<svg class="sketch" role="img" aria-label="Sketch: a box for the customer&#x27;s VMware environment, an arrow labelled copy and convert, and a box for the ROVS cluster with a VM inside."
+        data-drawing='{"w":420,"h":220,"shapes":[
+          {"box": [10, 50, 150, 110], "title": "VMware", "detail": "vCenter and hosts", "heavy": true},
+          {"line": [168, 105, 250, 105], "arrow": true, "tone": "mark"},
+          {"text": "copy, convert", "at": [166, 90], "hand": true, "tone": "mark", "size": 15},
+          {"box": [258, 50, 152, 110], "title": "ROVS cluster", "detail": "the VM runs here", "heavy": true, "tone": "mark"}]}'></svg>
+      <p class="hand tilt">In this unit you're a seller on a call with a customer's migration team. They run VMware today, and they want to know what they must prepare and how a plan is built.</p>
+    </div>
+  </div>
+  <p class="small">This unit has no screenshots. Unit 6.3 shows a plan being built and run in the console. Where it compares ROVS with VMware, the match is a rough one of our own.</p>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 1 · What it is</span>
+  <h2>The toolkit copies disks and converts VMs, and it only reaches VMware</h2>
+  <p class="lead">The Migration Toolkit for Virtualization, MTV for short, is a Red Hat operator. The console menu calls it "Migration for Virtualization". It connects to the customer's vCenter, the VMware management server, lists the VMs, copies their disks, converts each VM so it runs on OpenShift Virtualization, and starts it.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn three boxes in a row. The customer&#x27;s VMware environment holds the VMs and a management server called vCenter. The Migration Toolkit for Virtualization, running on the ROVS cluster, lists the VMs, copies their disks and converts them. The ROVS cluster then runs the converted VMs."
+        data-drawing='{"w":600,"h":150,"shapes":[
+          {"box": [10, 20, 170, 110], "title": "VMware", "detail": "vCenter, VMs", "heavy": true},
+          {"line": [184, 75, 212, 75], "arrow": true, "tone": "mark"},
+          {"box": [216, 20, 170, 110], "title": "The toolkit", "detail": "lists, copies, converts", "heavy": true, "tone": "mark"},
+          {"line": [390, 75, 418, 75], "arrow": true, "tone": "mark"},
+          {"box": [422, 20, 168, 110], "title": "ROVS cluster", "detail": "runs the VMs", "heavy": true}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p>It copies the disks and converts the guest. It isn't vMotion, which moves a running VM unchanged. The toolkit talks to vCenter, so it reaches VMware and nothing else.</p>
+      <p>On ROVS the customer installs the toolkit and owns it afterwards, as unit 6.1 explains. A new ROVS cluster runs OpenShift 4.21 or later, which needs toolkit version 2.11 or later.</p>
+      <p class="watch"><b>Watch for this.</b> IBM's migration tutorial is written for toolkit version 2.9, which doesn't support OpenShift 4.21. IBM's steps still apply, and the supported versions are in Red Hat's matrix.</p>
+    </div>
+  </div>
+  <div style="padding-top:20px">
+  <figure class="arch" style="margin:0;display:grid;gap:8px">
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start"><img src="../images/37/mtv-migration.drawio.svg" alt="Architecture diagram of a migration from IBM Cloud for VMware Solutions to a ROVS cluster. On the left is the VMware environment with vCenter, three hosts and its own name server. A Transit Gateway joins it to the cluster&#x27;s VPC on the right. On the ROVS cluster the Migration Toolkit runs in its own project. Its worker servers reach vCenter on port 443 and every host on ports 443 and 902, and they create the migrated VMs in a target project. The VPC&#x27;s name servers don&#x27;t know the VMware environment&#x27;s names, so the cluster is set to ask the environment&#x27;s own name server for them." style="display:block;width:100%;height:auto"></div>
+  <figcaption class="small"><b>Architecture view.</b> A migration from IBM Cloud for VMware Solutions, from tutorial chapter 37. The ports and the name server come up in step 2.</figcaption>
+</figure>
+  </div>
+  <div class="cols"><div>
+    <div class="q">
+      <p>A customer has VMware VMs, some Hyper-V VMs and a few physical servers. What can the toolkit migrate?</p>
+      <div class="opts">
+        <button class="opt">All three, in one plan</button>
+        <button class="opt" data-ok>Only the VMware VMs</button>
+        <button class="opt">VMware and Hyper-V VMs, but not the physical servers</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>Only the VMware VMs. The toolkit talks to vCenter, so it reaches vSphere and nothing else, and it has no path for physical servers. Chapter 37 points to RackWare RMM for Hyper-V, Nutanix, physical servers and machines in other clouds.</p></details>
+    </div>
+  </div></div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 2 · Ready first</span>
+  <h2>Three things have to be in place before any plan can run</h2>
+  <p class="lead">A plan can be built without them, and then it fails. The customer's team sets them up once, before the first migration.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn list of three things to have ready before a plan can run. 1 The network: the cluster&#x27;s workers must reach vCenter and every VMware host. 2 Name lookup: the cluster must be able to resolve the names of the VMware hosts. 3 The disk kit: VMware&#x27;s disk kit, built into an image, so the disks copy quickly."
+        data-drawing='{"w":420,"h":300,"shapes":[
+          {"box": [10, 8, 400, 82], "title": "1 · A network path", "detail": "workers reach vCenter and every host", "tone": "mark"},
+          {"box": [10, 100, 400, 82], "title": "2 · Name lookup", "detail": "the cluster can resolve the host names", "tone": "mark", "heavy": true},
+          {"box": [10, 192, 400, 82], "title": "3 · VMware’s disk kit", "detail": "built into an image the toolkit uses", "tone": "mark"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p><b>The network.</b> The cluster's workers must reach vCenter and every VMware host. A customer migrating from IBM Cloud for VMware Solutions joins the two with a Transit Gateway, not the internet. In the lab that path needed no work on the ports.</p>
+      <p><b>Name lookup.</b> The cluster must be able to look up the names of the VMware hosts, not only vCenter's. This is the most common setup failure. In the lab, the VPC's name servers answered but didn't know the VMware environment's names, so the cluster had to be pointed at the environment's own name server.</p>
+      <p><b>The disk kit.</b> Step 3 covers it.</p>
+    <div class="q">
+      <p>A customer's team can reach vCenter from the cluster, but the migration fails when it starts to copy. Which setup gap is the most common cause?</p>
+      <div class="opts">
+        <button class="opt">The vCenter administrator's password has expired in the meantime</button>
+        <button class="opt">The cluster's OpenShift version is too new for the toolkit</button>
+        <button class="opt" data-ok>The cluster can't look up the VMware hosts' names</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The names. Chapter 37 calls failure to look up the ESXi host names the most common initialisation failure, because the toolkit copies disks from the hosts, not from vCenter.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 3 · The disk kit</span>
+  <h2>VMware's disk kit decides how fast a cold migration is, and whether a warm one works at all</h2>
+  <p class="lead">The kit is VMware's Virtual Disk Development Kit, VDDK. A cold migration shuts the VM down for the copy, and a warm one keeps it running (step 5). The kit is a download from Broadcom under Broadcom's licence, so neither IBM nor Red Hat can ship it. The customer's team downloads it, builds it into an image and tells the toolkit where the image is.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn comparison of two cold migrations of the same 10 GiB disk. With VMware&#x27;s disk kit set up it took about 3 minutes 30 seconds to 3 minutes 50 seconds. Without it, one run took 37 minutes 16 seconds."
+        data-drawing='{"w":420,"h":230,"shapes":[
+          {"text": "Same 10 GiB disk, cold migration", "at": [10, 22], "hand": true, "tone": "muted"},
+          {"box": [10, 40, 40, 40], "tone": "mark", "fill": "hatch"},
+          {"text": "With the disk kit: about 3 min 30 s to 3 min 50 s", "at": [60, 66], "hand": true, "tone": "mark", "size": 15},
+          {"box": [10, 110, 400, 40], "heavy": true},
+          {"text": "Without it: 37 min 16 s in one run", "at": [24, 136], "hand": true, "size": 15},
+          {"text": "Warm migrations and VMs on vSAN don’t work without it.", "at": [10, 196], "hand": true, "size": 15}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p>IBM calls the image optional. It's optional only for a cold migration, and only if the customer accepts the cost. Without it, the toolkit downloads the disk as an ordinary file from the VMware datastore. In the lab that was slow. It also failed on the certificate of a vCenter with a privately issued certificate, which is what every IBM Cloud for VMware Solutions environment has, until certificate checking was switched off for the whole connection.</p>
+    <div class="q">
+      <p>IBM's tutorial calls the disk kit optional. A customer's team wants to skip it for a warm migration of VMs that sit on VMware vSAN. What do you tell them?</p>
+      <div class="opts">
+        <button class="opt" data-ok>Required for both warm migrations and vSAN VMs</button>
+        <button class="opt">It's optional, as IBM says, and the migration is only slower</button>
+        <button class="opt">It's required for warm migrations, but not for vSAN VMs</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>It's required. Red Hat's documentation says the kit is required for warm migrations and for VMs backed by vSAN, and that it's optional only for cold migrations. IBM's page doesn't say so, and the console warns about it without blocking the plan, so a plan can be created and then fail during the run.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 4 · The plan</span>
+  <h2>A plan has four parts, and the storage map is where a mistake goes unnoticed</h2>
+  <p class="lead">The plan is what a customer's team builds in the console. Its four parts are the VMs, a network map, a storage map and the migration type, cold or warm. It says where each VM's network and disks go.</p>
+  <div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn diagram of a plan with four parts. 1 Which VMs. 2 The network map, from each VMware network to a cluster network. 3 The storage map, from each VMware datastore to a cluster storage class. 4 The migration type, cold or warm."
+        data-drawing='{"w":420,"h":300,"shapes":[
+          {"box": [10, 8, 400, 60], "title": "1 · The VMs", "detail": "which ones this plan moves", "tone": "mark"},
+          {"box": [10, 78, 400, 60], "title": "2 · The network map", "detail": "each VMware network to a cluster network", "tone": "mark"},
+          {"box": [10, 148, 400, 60], "title": "3 · The storage map", "detail": "each datastore to a storage class", "tone": "mark", "heavy": true},
+          {"box": [10, 218, 400, 60], "title": "4 · The migration type", "detail": "cold or warm", "tone": "mark"}]}'></svg>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p>One plan can hold up to 500 VMs or 500 disks. IBM suggests around 100 VMs per plan. Several moderate plans can run at the same time, they finish faster than one large plan, and a failure affects fewer VMs.</p>
+      <p>The storage map has a trap. VM disks should go to the storage class made for them, the one whose name ends in "-virtualization". On the cluster used for this course, two plans named the general class instead. Nothing failed and nothing warned. IBM says the general class is "not explicitly validated for virtual machine workload operations".</p>
+    <div class="q">
+      <p>A customer's team picks the first storage class in the list for the storage map, and the plan runs with no warning. What should you check?</p>
+      <div class="opts">
+        <button class="opt">Nothing: no warning means the class suits VM disks</button>
+        <button class="opt" data-ok>That the class is the one made for VM disks</button>
+        <button class="opt">That the class has more space than the datastore</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>That it's the class made for VM disks, whose name ends in "-virtualization". The general class is accepted without a warning, and a customer who chooses it only learns of the problem later.</p></details>
+    </div>
+    <div class="q">
+      <p>A customer wants to move 400 VMs. What does IBM suggest?</p>
+      <div class="opts">
+        <button class="opt">400 plans, one VM each</button>
+        <button class="opt">One plan of 400 VMs, so everything is tracked in one place</button>
+        <button class="opt" data-ok>About four plans of around 100 VMs each</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>About four plans of around 100 VMs each. IBM suggests around 100 VMs per plan, and a single plan can't hold more than 500 VMs or 500 disks.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 5 · Cold or warm, and addresses</span>
+  <h2>Warm cuts the downtime, and most migrated VMs get a new IP address</h2>
+  <p class="lead">Two decisions come up in every customer conversation: how long the VM is off, and whether it keeps its address.</p>
+<div class="cols">
+    <div>
+<svg class="sketch" role="img" aria-label="Hand-drawn two columns. Cold migration: the VM is shut down for the whole copy, and each block is copied once. Warm migration: the VM keeps running while most of the data is copied, and it&#x27;s down only for the final cutover. Warm needs the disk kit, VMware Tools running in the VM, and change tracking on."
+        data-drawing='{"w":640,"h":250,"shapes":[
+          {"text": "Cold", "at": [14, 24], "hand": true, "tone": "muted", "size": 19},
+          {"box": [10, 34, 300, 206], "heavy": true},
+          {"text": "VM is shut down for the whole copy", "at": [22, 72], "hand": true, "size": 15},
+          {"text": "Downtime grows with the data", "at": [22, 104], "hand": true, "size": 15},
+          {"text": "Works without the disk kit, slowly", "at": [22, 136], "hand": true, "size": 15},
+          {"text": "Warm", "at": [344, 24], "hand": true, "tone": "mark", "size": 19},
+          {"box": [330, 34, 300, 206], "heavy": true, "tone": "mark"},
+          {"text": "VM keeps running during the copy", "at": [342, 72], "hand": true, "tone": "mark", "size": 15},
+          {"text": "Down only for the final cutover", "at": [342, 104], "hand": true, "tone": "mark", "size": 15},
+          {"text": "Needs the disk kit, VMware Tools", "at": [342, 136], "hand": true, "tone": "mark", "size": 15},
+          {"text": "running, and change tracking on", "at": [342, 166], "hand": true, "tone": "mark", "size": 15}]}'></svg>
+    <p class="small">The console describes a warm migration as minimal downtime, not zero downtime.</p>
+    </div>
+    <div>
+      <p>A migrated VM keeps its IP address only on one kind of network, a layer 2 primary network, and only if the source VM is powered on with VMware Tools running. On the other designs this course teaches, including a VM on a VPC subnet, the migrated VM gets a new address. DNS records, firewall rules and licences tied to the old address then have to change.</p>
+    <div class="q">
+      <p>A customer wants every migrated VM to keep its IP address, and plans to put the VMs on the cluster's VPC subnet. What do you tell them?</p>
+      <div class="opts">
+        <button class="opt" data-ok>They'll get new addresses, so DNS and firewall rules change</button>
+        <button class="opt">Ticking the preserve option in the plan keeps the addresses</button>
+        <button class="opt">They keep their addresses if they're powered on during the move</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>They'll get new addresses. The option that keeps an address doesn't work on a VPC subnet, so the customer's team re-addresses the VMs and updates DNS, firewall rules and licences. The two conditions about a powered-on source and VMware Tools apply only on a layer 2 primary network.</p></details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Step 6 · Check yourself</span>
+  <h2>Three questions</h2>
+  <div>
+    <div class="q" data-check>
+      <p>In a test, a cold migration of a 10 GiB VM took about 37 minutes. What is the likeliest missing piece?</p>
+      <div class="opts">
+        <button class="opt">The storage map</button>
+        <button class="opt" data-ok>The disk kit</button>
+        <button class="opt">The network map</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The disk kit. With the kit set up, the same kind of migration took between 3.5 and 4 minutes. Without it, the toolkit used a slow file download.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>What does a warm migration need that a cold migration doesn't?</p>
+      <div class="opts">
+        <button class="opt">The source VM powered off before the plan starts</button>
+        <button class="opt">A second ROVS cluster to receive the migrated VMs</button>
+        <button class="opt" data-ok>The disk kit and change tracking on every disk</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>The disk kit and change tracking on every disk, and VMware Tools running in the guest. Warm fails without the kit, and a plan for a VM with no VMware Tools shows a critical issue.</p></details>
+    </div>
+    <div class="q" data-check>
+      <p>How many VMs can one plan hold at most?</p>
+      <div class="opts">
+        <button class="opt" data-ok>500 VMs or 500 disks</button>
+        <button class="opt">100 VMs</button>
+        <button class="opt">As many as the cluster has CPUs for</button>
+      </div>
+      <details class="reveal"><summary>Show the answer</summary><p>500 VMs or 500 disks. IBM suggests around 100 VMs per plan, which is a suggestion, not the limit.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <span class="kicker">Unit complete</span>
+  <h2>You can explain how a migration is planned</h2>
+  <div class="done">
+    <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 6.</span></div>
+    <div><span class="label">Remember</span><p>The Migration Toolkit for Virtualization copies VMware VMs to ROVS and converts them. The customer installs it. Before the first plan the customer sets up the network path, name lookup for the VMware hosts and VMware's disk kit. A plan names the VMs, the network map, the storage map, which should point at the class made for VM disks, and cold or warm. Most migrated VMs get new IP addresses.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> How do we move our VMware VMs to ROVS, and will they keep their IP addresses?</p><p><b>A short answer:</b> You use the Migration Toolkit for Virtualization, which you install on the cluster. It connects to your vCenter, copies each VM's disks and converts the VM to run on ROVS. Before the first migration your team sets up the network path to VMware, name lookup for the VMware hosts, and VMware's disk kit, which keeps copying fast. You group VMs into plans of around 100 and choose cold, where the VM is off during the copy, or warm, where it's down only for the cutover. A VM keeps its address only on one network design. On the usual designs it gets a new address, so plan the DNS and firewall changes.</p></div>
+    <div><span class="label">Read more</span><p>Tutorial chapter 37, <a href="../37-migrating-vms-with-mtv/">Migrate VMware vSphere VMs to ROVS with the MTV operator</a>, has the full procedure, the requirements and the troubleshooting.</p></div>
+  </div>
+  <p><a class="btn line" href="index.html">Back to the course</a></p>
+</section>
+
+<nav class="nav" aria-label="Step navigation">
+  <button class="btn line" data-back>Back</button>
+  <button class="btn" data-next>Next</button>
+</nav>
+
+</div></main>
+</body>
+</html>
