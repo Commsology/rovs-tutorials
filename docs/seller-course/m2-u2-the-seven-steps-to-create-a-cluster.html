@@ -45,6 +45,7 @@
           {"line":[190,84,190,130],"arrow":true,"tone":"mark"},
           {"box":[110,134,160,60],"heavy":true,"tone":"mark","title":"cluster"}]}'></svg>
       <p class="hand tilt">In this unit you're a seller walking a customer's cloud team through a real order form. You click on real screens. The unit doesn't ask you to type anything.</p>
+      <p class="small"><b>Terms used in this unit.</b> ROKS is Red Hat OpenShift on IBM Cloud, IBM Cloud's managed OpenShift. ODF is OpenShift Data Foundation, storage built from the workers' local drives. OVE is OpenShift Virtualization Engine, the licence a ROVS cluster uses. The MTU, the maximum transmission unit, is the largest packet an interface carries. A flavor is the server size.</p>
     </div>
   </div>
   <p class="small">Every screenshot in this unit comes from the real order form, captured on 7 December 2026 without pressing Create. Account, instance and network names are hidden. The prices on the form are IBM list prices on that day, and the unit doesn't quote them.</p>
@@ -74,7 +75,7 @@
   </div>
   <div style="padding-top:20px">
   <figure class="arch" style="margin:0;display:grid;gap:8px">
-  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start" style="max-width:760px"><img src="../images/04/order-a-cluster.drawio.svg" alt="Architecture diagram of ordering a ROVS cluster. The customer orders with the openshift-vs offering. The order creates bare metal workers in the customer&#x27;s VPC worker subnets, running RHCOS and OVN-Kubernetes. The openshift-virtualization add-on installs the OpenShift Virtualization, NMState and Node Maintenance operators. Storage is ODF or File Storage for VPC, chosen once at order time. An IBM Cloud Object Storage instance that the customer supplies backs the cluster&#x27;s internal registry, and an optional KMS root key encrypts cluster secrets." style="display:block;width:100%;height:auto"></div>
+  <div style="border:1.5px solid var(--ink);background:#fff;max-width:100%;justify-self:start" style="max-width:760px"><img src="../images/04/order-a-cluster.drawio.svg" alt="Architecture diagram of ordering a ROVS cluster. The customer orders with the openshift-vs offering. The order creates bare metal workers in the customer&#x27;s VPC worker subnets, running RHCOS and OVN-Kubernetes. The openshift-virtualization add-on installs the OpenShift Virtualization, NMState and Node Maintenance operators. Storage is ODF or File Storage for VPC, both IBM add-ons. An IBM Cloud Object Storage instance that the customer supplies backs the cluster&#x27;s internal registry, and an optional KMS root key encrypts cluster secrets." style="display:block;width:100%;height:auto"></div>
   <figcaption class="small"><b>Architecture view.</b> What an order creates, from tutorial chapter 04.</figcaption>
 </figure>
   </div>
@@ -150,24 +151,24 @@
       </figcaption>
     </figure>
     <figure class="tstep" data-hot="2.2,74.7,52.8,10.7">
-      <div class="shot"><img src="../images/seller-course/m2-u2/create-03.jpg" alt="Section 2, Virtualization integrations. Advanced Cluster Management is switched off. OpenShift Data Foundation is switched on, marked Recommended, on the Advanced plan with local storage. File Storage for VPC is switched off and marked Beta." width="1440" height="723"></div>
+      <div class="shot"><img src="../images/seller-course/m2-u2/create-03.jpg" alt="Section 2, Virtualization integrations. Advanced Cluster Management is disabled. OpenShift Data Foundation is enabled, marked Recommended, on the Advanced plan with local storage. File Storage for VPC is disabled and marked Beta." width="1440" height="723"></div>
       <figcaption>
-        <h3>Section 2 holds the one choice that can't be changed later. Where would the customer pick File Storage for VPC instead of ODF?</h3>
-        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. The File Storage for VPC row. ODF is on and marked Recommended. File Storage for VPC is marked Beta. The CLI and Terraform have no option for this choice, and IBM documents no way to switch after the cluster is built. Advanced Cluster Management is licensed separately.</p></details>
+        <h3>Section 2 holds the storage choice. Where would the customer pick File Storage for VPC instead of ODF?</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. The File Storage for VPC row. ODF is on and marked Recommended. File Storage for VPC is marked Beta. The CLI and Terraform have no option for this choice. Both storage options are add-ons, so the customer can also enable either one after the cluster is built. Advanced Cluster Management is licensed separately.</p></details>
       </figcaption>
     </figure>
     <figure class="tstep" data-hot="3.3,63.8,13.9,12">
-      <div class="shot"><img src="../images/seller-course/m2-u2/create-04.jpg" alt="Section 3, Virtual private cloud and Location. A VPC in Frankfurt is selected, and a note says only VPCs in regions that support virtualization clusters can be selected. Under Location, zone eu-de-1 is switched on and shows Subnet required. Zones eu-de-2 and eu-de-3 are off." width="1440" height="723"></div>
+      <div class="shot"><img src="../images/seller-course/m2-u2/create-04.jpg" alt="Section 3, Virtual private cloud and Location. A VPC in Frankfurt is selected, and a note says only VPCs in regions that support virtualization clusters can be selected. Under Location, zone eu-de-1 is enabled and shows Subnet required. Zones eu-de-2 and eu-de-3 are off." width="1440" height="723"></div>
       <figcaption>
         <h3>This order can't be created yet. Click what's missing.</h3>
-        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. Each zone that's switched on needs a subnet in the customer's VPC, and this one has none. The order also has only one zone. IBM recommends three zones for high availability, and each zone multiplies the workers.</p></details>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. Each zone that's enabled needs a subnet in the customer's VPC, and this one has none. The order also has only one zone. IBM recommends three zones for high availability, and each zone multiplies the workers. A multizone cluster also makes the network more complex and adds latency to ODF storage, because each write crosses a zone boundary.</p></details>
       </figcaption>
     </figure>
     <figure class="tstep" data-hot="4.2,47.7,8.3,7.6">
-      <div class="shot"><img src="../images/seller-course/m2-u2/create-05.jpg" alt="Section 4, Worker pools. The flavor line reads bx2d.metal.96x384, bare metal, x86-64, RHCOS. The card shows 48 cores, 384 GB memory, 100 Gbps network, 960 GB primary storage and 8 times 3.2 TB additional storage, with a Change flavor button. Workers per zone is 3, times 1 zone, for 3 workers. Worker pool encryption is switched on." width="1440" height="723"></div>
+      <div class="shot"><img src="../images/seller-course/m2-u2/create-05.jpg" alt="Section 4, Worker pools. The flavor line reads bx2d.metal.96x384, bare metal, x86-64, RHCOS. The card shows 48 cores, 384 GB memory, 100 Gbps network, 960 GB primary storage and 8 times 3.2 TB additional storage, with a Change flavor button. Workers per zone is 3, times 1 zone, for 3 workers. Worker pool encryption is enabled." width="1440" height="723"></div>
       <figcaption>
         <h3>The flavor is named 96x384. Click where the form shows how many cores each worker really has.</h3>
-        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. 48 cores. The 96 in the flavor name counts threads, two per core. Workers per zone starts at 3. Worker pool encryption was already on when we captured the form. A customer without a key management service switches it off before it orders.</p></details>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. 48 cores. The 96 in the flavor name counts threads, two per core. Workers per zone starts at 3. The form opens with worker pool encryption enabled. A customer without a key management service disables it before it orders.</p></details>
       </figcaption>
     </figure>
     <figure class="tstep" data-hot="39,40.9,34.4,15.2">
@@ -178,17 +179,17 @@
       </figcaption>
     </figure>
     <figure class="tstep" data-hot="2.2,16.9,52.8,15.6">
-      <div class="shot"><img src="../images/seller-course/m2-u2/create-07.jpg" alt="Section 6, Security. Outbound traffic protection is switched off. Cluster encryption is switched on, with a key management service instance selected, and an error says the root keys can't be loaded yet because a new IAM authorization has to take effect." width="1440" height="723"></div>
+      <div class="shot"><img src="../images/seller-course/m2-u2/create-07.jpg" alt="Section 6, Security. Outbound traffic protection is disabled. Cluster encryption is enabled, with a key management service instance selected, and an error says the root keys can't be loaded yet because a new IAM authorization has to take effect." width="1440" height="723"></div>
       <figcaption>
         <h3>One setting in this section is off and stays off on ROVS. Which one?</h3>
-        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. Outbound traffic protection. IBM's limits page says it's disabled on ROVS and can't be enabled. The customer controls outbound traffic with security groups, routing or a firewall. Cluster encryption below it was already on too. The error appears the first time a cluster is given access to a key service, and clears after a few minutes.</p></details>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. Outbound traffic protection. IBM's limits page says it's disabled on ROVS and can't be enabled. The customer controls outbound traffic with security groups, routing or a firewall. The form opens with cluster encryption below it enabled too. The error appears the first time a cluster is given access to a key service, and clears after a few minutes.</p></details>
       </figcaption>
     </figure>
     <figure class="tstep" data-hot="75.7,67.5,22.2,11.3">
-      <div class="shot"><img src="../images/seller-course/m2-u2/create-08.jpg" alt="Section 7, Integrations. Activity tracking is already enabled for the account. Logging, Monitoring and Workload Protection are switched on, with an existing monitoring instance selected. On the right, the Summary shows a total estimated monthly cost and says networking and bandwidth charges might apply and that usage-based charges aren't included." width="1440" height="723"></div>
+      <div class="shot"><img src="../images/seller-course/m2-u2/create-08.jpg" alt="Section 7, Integrations. Activity tracking is already enabled for the account. Logging, Monitoring and Workload Protection are enabled, with an existing monitoring instance selected. On the right, the Summary shows a total estimated monthly cost and says networking and bandwidth charges might apply and that usage-based charges aren't included." width="1440" height="723"></div>
       <figcaption>
-        <h3>The services switched on here bill by use. Click where the form tells the customer that its estimate leaves them out.</h3>
-        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. The note under the total. The estimate covers the workers, the OVE licence fee and ODF. It leaves out networking, bandwidth and every usage-based charge, including the logging, monitoring and protection switched on in this section. The real monthly cost is higher.</p></details>
+        <h3>The services enabled here bill by use. Click where the form tells the customer that its estimate leaves them out.</h3>
+        <details class="reveal"><summary>Show where</summary><p class="fb good">Right. The note under the total. The estimate covers the workers, the OVE licence fee and ODF. It leaves out networking, bandwidth and every usage-based charge, including the logging, monitoring and protection enabled in this section. The real monthly cost is higher.</p></details>
       </figcaption>
     </figure>
   </div>
@@ -224,36 +225,36 @@
   <p class="lead">A cluster that's ordered wrongly in one of these ways has to be rebuilt. The customer checks one line to confirm it got ROVS.</p>
   <div class="cols">
     <div style="display:grid;gap:12px">
-      <svg class="sketch" role="img" aria-label="Hand-drawn list of choices that are fixed for the life of the cluster: the openshift-vs offering, the storage choice, bare metal with RHCOS and OVN-Kubernetes and the MTU, outbound traffic protection off, a trusted profile once added, the cluster security groups, the pod and service subnets, the subnet size, and the ODF failure domain. Choices that can change later: the number of workers and worker pools, adding zones, the cluster version, and the rules inside security groups."
+      <svg class="sketch" role="img" aria-label="Hand-drawn list of choices that are fixed for the life of the cluster: the openshift-vs offering, bare metal with RHCOS and OVN-Kubernetes and the MTU, outbound traffic protection off, a trusted profile once added, the cluster security groups, the pod and service subnets, the subnet size, and the ODF failure domain. Choices that can change later: the number of workers and worker pools, adding zones, the cluster version, the rules inside security groups, and adding a storage add-on."
         data-drawing='{"w":640,"h":300,"shapes":[
           {"text":"Fixed for the life of the cluster","at":[14,24],"hand":true,"tone":"mark","size":19},
           {"box":[10,34,300,258],"heavy":true,"tone":"mark"},
           {"text":"The openshift-vs offering","at":[24,66],"hand":true},
-          {"text":"The storage choice","at":[24,96],"hand":true},
-          {"text":"Bare metal, RHCOS, OVN, MTU","at":[24,126],"hand":true},
-          {"text":"Outbound protection off","at":[24,156],"hand":true},
-          {"text":"A trusted profile, once added","at":[24,186],"hand":true},
-          {"text":"Which security groups apply","at":[24,216],"hand":true},
-          {"text":"Pod and service subnets","at":[24,246],"hand":true},
-          {"text":"Subnet size, ODF layout","at":[24,276],"hand":true},
+          {"text":"Bare metal, RHCOS, OVN, MTU","at":[24,96],"hand":true},
+          {"text":"Outbound protection off","at":[24,126],"hand":true},
+          {"text":"A trusted profile, once added","at":[24,156],"hand":true},
+          {"text":"Which security groups apply","at":[24,186],"hand":true},
+          {"text":"Pod and service subnets","at":[24,216],"hand":true},
+          {"text":"Subnet size, ODF layout","at":[24,246],"hand":true},
           {"text":"Can change later","at":[344,24],"hand":true,"tone":"muted","size":19},
           {"box":[330,34,300,258],"heavy":true},
           {"text":"Number of workers","at":[344,66],"hand":true},
           {"text":"Number of worker pools","at":[344,96],"hand":true},
           {"text":"Adding zones","at":[344,126],"hand":true},
           {"text":"The cluster version","at":[344,156],"hand":true},
-          {"text":"Rules inside security groups","at":[344,186],"hand":true}]}'></svg>
+          {"text":"Rules inside security groups","at":[344,186],"hand":true},
+          {"text":"Adding a storage add-on","at":[344,216],"hand":true}]}'></svg>
       <p>The fix for any fixed choice is a new cluster. There's no in-place change and no support path to alter it.</p>
     </div>
     <div style="display:grid;gap:12px">
     <div class="q">
-      <p>Six months in, a customer wants to switch its cluster from ODF to File Storage for VPC. What do you tell them?</p>
+      <p>Six months in, a customer wants to move its VM disks from ODF to File Storage for VPC. What do you tell them?</p>
       <div class="opts">
-        <button class="opt">It's a console setting</button>
-        <button class="opt" data-ok>IBM documents no way to switch once the cluster is in service, so it means a new cluster</button>
-        <button class="opt">Only IBM Support can do it</button>
+        <button class="opt">IBM converts the disks in place</button>
+        <button class="opt" data-ok>Add the storage, then copy each disk</button>
+        <button class="opt">It needs a new cluster, because storage is fixed</button>
       </div>
-      <details class="reveal"><summary>Show the answer</summary><p>IBM documents no supported path to switch between the two. The storage choice is made at order time and is permanent.</p></details>
+      <details class="reveal"><summary>Show the answer</summary><p>Both storage options are add-ons, so the customer can enable File Storage for VPC on the running cluster. A disk's storage class can't be changed, so each VM disk is recreated on the new storage and its data copied across.</p></details>
     </div>
     <div class="q">
       <p>How does a customer confirm it ordered ROVS and not an ordinary OpenShift cluster?</p>
@@ -307,8 +308,8 @@
   <h2>You can walk through an order</h2>
   <div class="done">
     <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 6.</span></div>
-    <div><span class="label">Remember</span><p>The customer chooses the region, zones, flavor, workers and storage. IBM fixes bare metal, RHCOS, OVN-Kubernetes, the MTU, the licence and the add-on. The console asks for the storage choice, and the CLI and Terraform don't. Storage, the pod and service networks and the offering can't be changed afterwards.</p></div>
-    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> What do we choose when we create the cluster, and what does IBM decide for us?</p><p><b>A short answer:</b> You choose the region and zones, the cluster name and resource group, the OpenShift version, your VPC and subnets, the bare metal flavor and number of workers, ODF or File Storage for VPC, and an Object Storage instance for the registry. IBM fixes the rest: bare metal workers running RHCOS, OVN-Kubernetes with a fixed MTU, outbound traffic protection off, the OVE licence and the virtualization add-on. Some of your choices can't be changed later, including the storage choice and the pod and service networks, so make them with care. The console asks for the storage choice at order time, and the CLI and Terraform don't.</p></div>
+    <div><span class="label">Remember</span><p>The customer chooses the region, zones, flavor, workers and storage. IBM fixes bare metal, RHCOS, OVN-Kubernetes, the MTU, the licence and the add-on. The console asks for the storage choice, and the CLI and Terraform don't. A storage add-on can be enabled later, but the pod and service networks and the offering can't be changed afterwards.</p></div>
+    <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> What do we choose when we create the cluster, and what does IBM decide for us?</p><p><b>A short answer:</b> You choose the region and zones, the cluster name and resource group, the OpenShift version, your VPC and subnets, the bare metal flavor and number of workers, ODF or File Storage for VPC, and an Object Storage instance for the registry. IBM fixes the rest: bare metal workers running RHCOS, OVN-Kubernetes with a fixed MTU, outbound traffic protection off, the OVE licence and the virtualization add-on. Some of your choices can't be changed later, including the pod and service networks, so make them with care. Storage can be added later, but moving an existing VM disk means copying it. The console asks for the storage choice at order time, and the CLI and Terraform don't.</p></div>
     <div><span class="label">Read more</span><p>Tutorial chapter 04, <a href="../04-ordering-a-rovs-cluster/">Order a ROVS cluster from the console, CLI or Terraform</a>, covers the whole order, with the commands the customer's team would run.</p></div>
   </div>
   <p><a class="btn line" href="index.html">Back to the course</a></p>

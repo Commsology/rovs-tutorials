@@ -1,0 +1,844 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Deployment",
+ "title": "Prepare to order a ROVS cluster",
+ "unit": "m2-u1-what-you-need-before-you-order.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "VNI": "vee en eye",
+  "VNIs": "vee en eyes",
+  "vCPUs": "vee see pee youz",
+  "VSI": "vee ess eye",
+  "bx2d": "bee ex two dee",
+  "VPN": "vee pee en"
+ },
+ "sketches": {
+  "start": {
+   "w": 460,
+   "h": 200,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      200,
+      50
+     ],
+     "title": "permissions"
+    },
+    {
+     "box": [
+      10,
+      74,
+      200,
+      50
+     ],
+     "title": "VPC, subnets"
+    },
+    {
+     "box": [
+      10,
+      138,
+      200,
+      50
+     ],
+     "title": "flavor"
+    },
+    {
+     "line": [
+      220,
+      100,
+      300,
+      100
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      310,
+      70,
+      140,
+      60
+     ],
+     "heavy": true,
+     "title": "order"
+    }
+   ]
+  },
+  "zones": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      420,
+      280
+     ],
+     "heavy": true,
+     "title": "One zone"
+    },
+    {
+     "box": [
+      40,
+      90,
+      360,
+      56
+     ],
+     "title": "any worker"
+    },
+    {
+     "box": [
+      40,
+      170,
+      360,
+      56
+     ],
+     "title": "add one"
+    },
+    {
+     "box": [
+      470,
+      10,
+      420,
+      280
+     ],
+     "title": "Three zones"
+    },
+    {
+     "box": [
+      500,
+      90,
+      360,
+      56
+     ],
+     "title": "survives a zone"
+    },
+    {
+     "box": [
+      500,
+      170,
+      360,
+      56
+     ],
+     "title": "add in threes"
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 250,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "title": "permissions, region"
+    },
+    {
+     "box": [
+      10,
+      90,
+      320,
+      56
+     ],
+     "title": "subnets, ranges"
+    },
+    {
+     "box": [
+      10,
+      170,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "then order"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "You're the technical account manager, and the customer's cloud team is about to order its first ROVS cluster.",
+     "slide": {
+      "type": "title",
+      "head": "Prepare to order a ROVS cluster",
+      "sub": "What to have ready",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A few things have to be ready first, and some of the choices they make now stay fixed for the life of the cluster.",
+     "hold": 0.6
+    },
+    {
+     "say": "The list starts with permissions, region and resources, then the choice of one zone or three, what's fixed at order, and how to read a flavor name.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "Permissions, region and resources",
+       "One zone or three",
+       "Choices that can't change",
+       "Reading a flavor name"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "A flavor is the server size a worker is ordered with.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "Flavor",
+        "The server size a worker is ordered with"
+       ],
+       [
+        "Subnet",
+        "A range of addresses in the customer's VPC"
+       ],
+       [
+        "VNI",
+        "A network interface that belongs to one zone"
+       ],
+       [
+        "ODF",
+        "Storage built from the workers' local drives"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A subnet is a range of addresses in the customer's VPC.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A VNI is a virtual network interface, and each one belongs to one zone.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And ODF, OpenShift Data Foundation, is storage built from the workers' local drives.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Permissions and region",
+   "cues": [
+    {
+     "say": "Before anything else, the person ordering needs two IBM Cloud permissions.",
+     "slide": {
+      "type": "list",
+      "head": "Two permissions",
+      "items": [
+       "Operator on Kubernetes Service",
+       "Editor or Administrator on VPC"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The first is the Operator role on Kubernetes Service.",
+     "do": [
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The second is the Editor or Administrator role on VPC Infrastructure Services.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "They need both, whether they order in the console, with the CLI or with Terraform.",
+     "hold": 0.6
+    },
+    {
+     "say": "Then check the region, because ROVS orders are accepted only in some regions.",
+     "slide": {
+      "type": "tip",
+      "head": "Check the region list, not the tag",
+      "tip": "An order in a region off the list is refused."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Suppose the cloud team looks at the bare metal flavors in a region off the list and sees some tagged for ROVS. The tag doesn't mean that region takes ROVS orders.",
+     "hold": 0.6
+    },
+    {
+     "say": "When a ROVS order was placed in a region like that, it was refused about a minute in, and the VPC, keys and storage built for it had to be removed by hand.",
+     "hold": 0.6
+    },
+    {
+     "say": "A Terraform plan doesn't catch it either, so check the region against IBM's list before anything is built.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "One zone or three",
+   "cues": [
+    {
+     "say": "Next the customer chooses one zone or three, and that choice sets how storage is laid out for the life of the cluster.",
+     "slide": {
+      "type": "diagram",
+      "head": "The zone layout",
+      "sketch": "zones"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "IBM recommends one zone for virtualization workloads.",
+     "do": [
+      [
+       "build",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "In one zone, live migration can go to any worker, VNI networking is simple, and storage writes have the lowest latency.",
+     "do": [
+      [
+       "build",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Workers can be added one at a time, but if the zone fails, the cluster is down, and recovery needs a second cluster.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "For high availability, IBM recommends three zones on the ordering page.",
+     "do": [
+      [
+       "build",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "With ODF across three zones, if one zone fails, two of the three storage copies remain.",
+     "do": [
+      [
+       "build",
+       [
+        4
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The cost is that live migration stays inside one zone, each VNI belongs to one zone, and workers are added in multiples of three.",
+     "do": [
+      [
+       "build",
+       [
+        5
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Both recommendations are IBM's, and they answer different questions, so ask which matters more to the customer, simple VM moves or surviving a zone failure.",
+     "hold": 0.8
+    },
+    {
+     "say": "Then there's the number of workers, where three is the minimum.",
+     "slide": {
+      "type": "tip",
+      "head": "Production starts with six workers",
+      "tip": "Three workers suits development, testing and proofs of concept."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A customer may want to save money by starting production with three. IBM says a production cluster with three ODF copies starts with six workers in total, and keeps three for development, testing and proofs of concept.",
+     "hold": 0.8
+    },
+    {
+     "say": "The reason is that three workers survive a failure or a maintenance window, but not both at once. If both happen, the VMs with data on the affected copies hang until a copy comes back.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "What to prepare",
+   "cues": [
+    {
+     "say": "The customer's cloud team also gets a few resources ready in IBM Cloud.",
+     "slide": {
+      "type": "list",
+      "head": "Ready before the order",
+      "items": [
+       "A subnet in each zone",
+       "Address ranges clear of reserved ones",
+       "An Object Storage instance",
+       "A flavor with capacity"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "It needs a subnet in each zone that will have workers, and IBM recommends 256 addresses, because a subnet's size can't be changed later.",
+     "do": [
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Worker subnets must also avoid the four address ranges, all starting 172, that the cluster reserves for itself.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "And the cluster's pod and service networks are set at order time and can't be changed. If the customer will connect its data center over Direct Link or a VPN, it checks its own address plan against them first, because an overlap means a rebuild.",
+     "hold": 0.8
+    },
+    {
+     "say": "The order also needs an IBM Cloud Object Storage instance, where the cluster keeps its internal registry.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "And the customer needs a flavor with available capacity in the zone.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "In one order, the flavor was listed for the zone and the order was accepted. Then all three workers failed with insufficient capacity, and nothing shows capacity in advance.",
+     "hold": 0.8
+    },
+    {
+     "say": "Other choices can change after the order, such as the number of workers and worker pools, the cluster version and the security group rules. Zones can be added too, though the storage layout set at order stays.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Reading a flavor name",
+   "cues": [
+    {
+     "say": "Flavor names confuse customers, so it helps to read one aloud.",
+     "slide": {
+      "type": "statement",
+      "head": "Read the flavor name",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Take bx2d metal 96 by 384. A customer will ask whether that means 96 cores, and it doesn't. It has 48 physical cores and 96 vCPUs, because the 96 counts hardware threads.",
+     "hold": 0.8
+    },
+    {
+     "say": "The d at the end of the family name matters too. Flavors ending in d include the local NVMe disks that ODF needs, and a flavor without the d can carry the ROVS tag and still be unable to hold ODF storage.",
+     "hold": 0.8
+    },
+    {
+     "say": "Finally, the build time. IBM says a cluster takes 30 to 45 minutes, but one three-worker build was still provisioning workers two hours after it started.",
+     "hold": 0.8
+    },
+    {
+     "say": "Nothing had failed, the bare metal workers just took that long. So if the customer is planning a window for it, tell them to plan for longer than IBM's 45 minutes.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A customer wants live migration to any worker, and simple VNI networking. Which layout?",
+     "slide": {
+      "type": "q",
+      "head": "Live migration to any worker, and VNIs. Which layout?",
+      "opts": [
+       "One zone",
+       "Three zones",
+       "It makes no difference"
+      ],
+      "ok": 0,
+      "why": "In one zone, live migration goes to any worker and VNI networking is simple.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "One zone, because there live migration can go to any worker and VNI networking is simple.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Which of these can't be changed after the order?",
+     "slide": {
+      "type": "q",
+      "head": "Which can't be changed after the order?",
+      "opts": [
+       "The number of workers",
+       "The pod and service networks",
+       "Security group rules"
+      ],
+      "ok": 1,
+      "why": "Workers, pools, zones added, version and security group rules can change.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "The pod and service networks, which are set at order time.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Which flavors can hold ODF storage on ROVS?",
+     "slide": {
+      "type": "q",
+      "head": "Which flavors can hold ODF storage?",
+      "opts": [
+       "Any tagged bare metal flavor",
+       "Only VSI flavors",
+       "Flavors ending in d"
+      ],
+      "ok": 2,
+      "why": "Those flavors include local NVMe disks; one without the d can't hold ODF.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Flavors whose family ends in d, because they include local NVMe disks.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "So before the order, the customer has the two permissions, a region IBM accepts, a zone layout it has chosen on purpose, enough workers, address ranges that won't collide, and a flavor with capacity.",
+     "slide": {
+      "type": "summary",
+      "text": "Check the <em>region</em> and the <em>address ranges</em> before the order, not after.",
+      "next": "Next: Order a ROVS cluster",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "Check the region and the address ranges before the order, not after.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Next comes ordering a ROVS cluster.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

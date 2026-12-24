@@ -1,0 +1,842 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Positioning",
+ "title": "Choose ROVS or ROKS with OpenShift Virtualization",
+ "unit": "m1-u3-rovs-or-roks-with-openshift-virtualization.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "VSI": "vee ess eye",
+  "CI": "see eye",
+  "CD": "see dee",
+  "GPU": "jee pee you",
+  "SAP": "ess ay pee",
+  "HANA": "hana",
+  "SQL": "sequel",
+  "PowerVS": "power vee ess",
+  "OS": "oh ess",
+  "GPUs": "jee pee youz",
+  "SAP-certified": "ess ay pee certified",
+  "NNCP": "en en see pee",
+  "NSX": "en ess ex",
+  "CI/CD": "see eye see dee",
+  "RISE": "rise"
+ },
+ "sketches": {
+  "start": {
+   "w": 440,
+   "h": 220,
+   "shapes": [
+    {
+     "box": [
+      150,
+      10,
+      140,
+      56
+     ],
+     "title": "customer"
+    },
+    {
+     "line": [
+      200,
+      70,
+      90,
+      140
+     ],
+     "arrow": true
+    },
+    {
+     "line": [
+      240,
+      70,
+      350,
+      140
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      10,
+      144,
+      160,
+      60
+     ],
+     "heavy": true,
+     "title": "ROVS"
+    },
+    {
+     "box": [
+      270,
+      144,
+      160,
+      60
+     ],
+     "title": "ROKS"
+    }
+   ]
+  },
+  "licence": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      420,
+      280
+     ],
+     "heavy": true,
+     "title": "ROVS: OVE"
+    },
+    {
+     "box": [
+      40,
+      90,
+      360,
+      56
+     ],
+     "title": "VMs"
+    },
+    {
+     "box": [
+      40,
+      170,
+      360,
+      90
+     ],
+     "title": "VM support",
+     "detail": "container infrastructure"
+    },
+    {
+     "box": [
+      470,
+      10,
+      420,
+      280
+     ],
+     "title": "ROKS: OpenShift"
+    },
+    {
+     "box": [
+      500,
+      90,
+      360,
+      56
+     ],
+     "title": "VMs"
+    },
+    {
+     "box": [
+      500,
+      170,
+      360,
+      90
+     ],
+     "title": "Containers",
+     "detail": "the customer builds"
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 180,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      60
+     ],
+     "heavy": true,
+     "title": "OVE: VMs"
+    },
+    {
+     "box": [
+      10,
+      100,
+      320,
+      60
+     ],
+     "title": "OpenShift: VMs and apps"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "A customer wants to run its VMs on OpenShift in IBM Cloud, and IBM offers two ways to do that.",
+     "slide": {
+      "type": "title",
+      "head": "Choose ROVS or ROKS with OpenShift Virtualization",
+      "sub": "Which one fits",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "One is ROVS. The other is a standard ROKS cluster where the customer installs OpenShift Virtualization itself. Part of qualifying the deal is knowing which one fits.",
+     "hold": 0.6
+    },
+    {
+     "say": "Here you'll compare the two offers and their licences, then learn the answers that point to each, and the red flags that rule ROVS out.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "Two offers, two licences",
+       "Qualifying questions",
+       "Red flags for ROVS"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "OVE, short for OpenShift Virtualization Engine, is the licence ROVS uses.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "OVE",
+        "OpenShift Virtualization Engine, the ROVS licence"
+       ],
+       [
+        "ROKS",
+        "IBM Cloud's managed OpenShift"
+       ],
+       [
+        "VSI",
+        "A virtual server in IBM Cloud VPC"
+       ],
+       [
+        "Nested virtualization",
+        "A VM that runs a hypervisor of its own"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "ROKS is IBM Cloud's managed OpenShift, and it carries a full OpenShift licence.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A VSI is a virtual server in IBM Cloud VPC.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And nested virtualization means a VM that runs a hypervisor of its own.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Two offers on the same technology",
+   "cues": [
+    {
+     "say": "Both offers are current, and both run the same Red Hat technology underneath.",
+     "slide": {
+      "type": "table",
+      "head": "ROVS and ROKS side by side",
+      "cols": [
+       "",
+       "ROVS",
+       "ROKS"
+      ],
+      "rows": [
+       [
+        "Workers",
+        "Bare metal only",
+        "VSI or bare metal"
+       ],
+       [
+        "Worker OS",
+        "RHCOS only",
+        "RHEL or RHCOS"
+       ],
+       [
+        "Network plugin",
+        "OVN-Kubernetes only",
+        "Calico or OVN-Kubernetes"
+       ],
+       [
+        "Virtualization",
+        "IBM's add-on installs it",
+        "The customer installs it"
+       ],
+       [
+        "Ready",
+        "Minutes after the cluster",
+        "Hours"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "table"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "ROVS has bare metal workers only, in every worker pool, while ROKS takes VSI or bare metal workers.",
+     "do": [
+      [
+       "row",
+       0
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "ROVS workers run only RHCOS, Red Hat's node operating system, while ROKS also takes RHEL workers.",
+     "do": [
+      [
+       "row",
+       1
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "ROVS uses only the OVN-Kubernetes network plugin, while ROKS also offers Calico.",
+     "do": [
+      [
+       "row",
+       2
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "On ROVS, IBM's add-on installs OpenShift Virtualization, and on ROKS the customer installs it from OperatorHub.",
+     "do": [
+      [
+       "row",
+       3
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "On ROKS the customer also builds the host networking that ROVS has pre-configured.",
+     "hold": 0.6
+    },
+    {
+     "say": "So ROVS is ready to use once the cluster is up, while ROKS takes setting up, in return for more choice.",
+     "do": [
+      [
+       "row",
+       4
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "One naming trap to avoid is calling the ROKS option the virtualization add-on.",
+     "slide": {
+      "type": "tip",
+      "head": "Two products, two names",
+      "tip": "The add-on is only the part inside ROVS."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "That's IBM's name for the managed component inside ROVS, and a customer who hears it used for both will think they're the same product.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "The licence decides",
+   "cues": [
+    {
+     "say": "Most of the time, the licence settles which offer fits.",
+     "slide": {
+      "type": "diagram",
+      "head": "What each licence covers",
+      "sketch": "licence"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "OVE covers hosting VMs, and container-based infrastructure workloads.",
+     "do": [
+      [
+       "build",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "It doesn't cover container applications the customer builds itself, CI/CD pipelines, serverless, service mesh or tracing. And it doesn't include RHEL guest subscriptions, so every RHEL guest on ROVS needs its own.",
+     "hold": 0.8
+    },
+    {
+     "say": "A full OpenShift licence on ROKS covers VMs and containers on one cluster.",
+     "do": [
+      [
+       "build",
+       [
+        3,
+        4,
+        5
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "OVE is also the only licence ROVS offers. It's charged per instance-hour for each bare metal worker, and there's no bring-your-own licence or Cloud Pak entitlement.",
+     "hold": 0.8
+    },
+    {
+     "say": "So picture a customer that wants to move its VMs now, and later let its developers run their own container applications on the same cluster. That customer needs ROKS.",
+     "hold": 0.8
+    },
+    {
+     "say": "IBM's ROVS order page says as much. Its first panel reads, \"This cluster is designed for virtual machine workloads only.\"",
+     "hold": 0.8
+    },
+    {
+     "say": "Some Red Hat add-on products, Advanced Cluster Management, Advanced Cluster Security, the Quay registry and ODF Essentials, are licensed separately, whichever cluster the customer picks.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Qualifying questions",
+   "cues": [
+    {
+     "say": "After the licence, a few answers on the first call point straight to one option.",
+     "slide": {
+      "type": "statement",
+      "head": "Answers that decide it",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Ask about the region early. ROVS orders are accepted only in some regions, and an order elsewhere is refused, even when the flavors there carry the ROVS tag.",
+     "hold": 0.8
+    },
+    {
+     "say": "If the customer needs VSI workers, Calico, RHEL workers, or storage other than ODF and File Storage for VPC, that points to ROKS, and IBM's own guidance says the same.",
+     "hold": 0.8
+    },
+    {
+     "say": "If a workload needs a GPU, hold back. IBM lists GPU passthrough and vGPU as limited support with no detail, so confirm the exact flavor and configuration with IBM in writing.",
+     "hold": 0.8
+    },
+    {
+     "say": "And IBM's reasons to choose ROVS include complex VMware estates that need networking like NSX or storage like vSAN, bare metal performance, and Kubernetes skills or a wish to build them.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Red flags",
+   "cues": [
+    {
+     "say": "Some answers mean ROVS is the wrong proposal, so ask about them early.",
+     "slide": {
+      "type": "list",
+      "head": "When not to propose ROVS",
+      "items": [
+       "Nested virtualization",
+       "Production SAP",
+       "Shared-disk SQL Server clusters",
+       "Physical estates"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The first is nested virtualization, a hypervisor inside a VM, which IBM doesn't support on ROVS.",
+     "do": [
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A nested hypervisor did run when it was tried, and IBM still doesn't support it, so a working trial is no reason to propose it.",
+     "hold": 0.6
+    },
+    {
+     "say": "The second is production SAP, because SAP doesn't support SAP HANA or SAP business applications on OpenShift Virtualization.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "If the customer's SAP team asks, the answer is, \"SAP doesn't support production SAP on OpenShift Virtualization, so IBM's options for it are PowerVS, RISE with SAP on PowerVS, or VPC with SAP-certified profiles.\"",
+     "hold": 0.8
+    },
+    {
+     "say": "Non-production SAP can still run on ROVS, with Red Hat supporting the platform and SAP not supporting the workload.",
+     "hold": 0.6
+    },
+    {
+     "say": "The third is SQL Server Failover Cluster Instances with a shared disk, which fail on ROVS, while Always On Availability Groups work.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The fourth is a physical or non-VMware estate, because MTV connects to vCenter and has no physical-to-virtual path.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And for plain VMs, with ordinary networking and storage and no Kubernetes skills, IBM points to VSI for VPC instead.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Which statement about the ROVS licence is true?",
+     "slide": {
+      "type": "q",
+      "head": "Which is true of the ROVS licence?",
+      "opts": [
+       "Own entitlement replaces it",
+       "Includes RHEL guest subscriptions",
+       "OVE is the only licence"
+      ],
+      "ok": 2,
+      "why": "OVE is charged per instance-hour per bare metal worker, with no bring-your-own licence.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "OVE is the only licence ROVS offers, so there's no bring-your-own licence.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Can a customer add VSI workers to ROVS later?",
+     "slide": {
+      "type": "q",
+      "head": "Can ROVS get VSI workers later?",
+      "opts": [
+       "No, bare metal only",
+       "Yes, in another pool",
+       "Yes, after a year"
+      ],
+      "ok": 0,
+      "why": "ROVS has no VSI workers, in any worker pool.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "No, ROVS has bare metal workers only, in every worker pool.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "A hypervisor inside a VM worked in a trial. Is it supported?",
+     "slide": {
+      "type": "q",
+      "head": "A nested hypervisor worked in a trial. Supported?",
+      "opts": [
+       "Yes, it worked",
+       "No, IBM won't support it",
+       "Only for development"
+      ],
+      "ok": 1,
+      "why": "A working trial isn't permission to put nested virtualization in production.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "No. A working trial isn't permission to run nested virtualization in production.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "So ROVS and ROKS run the same technology, the licence usually decides between them, answers on region and workers point to one or the other, a GPU needs IBM's answer in writing, and some answers rule ROVS out.",
+     "slide": {
+      "type": "summary",
+      "text": "The <em>licence</em> decides most cases: OVE for VMs, OpenShift adds <em>containers</em>.",
+      "next": "Next: Prepare to order a ROVS cluster",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "The licence decides most cases: OVE for VMs, OpenShift adds containers.",
+     "do": [
+      [
+       "build",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Next comes preparing to order a ROVS cluster.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

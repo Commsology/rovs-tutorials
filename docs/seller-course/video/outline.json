@@ -1,0 +1,2837 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "modules": [
+  {
+   "unit": "m1-u1-what-rovs-is-and-who-is-responsible-for-what",
+   "title": "Who is responsible for what on ROVS",
+   "outcomes": [
+    "Describe the six layers of ROVS and the four that IBM provisions or installs when the cluster is ordered.",
+    "Identify the three operators the virtualization add-on installs, which a customer can't install or switch off.",
+    "Distinguish what IBM is responsible for from what the customer is responsible for, including the control plane and the licences inside VMs.",
+    "Explain how a customer checks the health of the control plane that IBM operates."
+   ],
+   "facts": [
+    {
+     "text": "ROVS is Red Hat OpenShift Virtualization Service on IBM Cloud. It's built on ROKS, which is IBM Cloud's managed OpenShift, and it comes pre-configured for VMs.",
+     "source": "seller-course/m1-u1-what-rovs-is-and-who-is-responsible-for-what.html"
+    },
+    {
+     "text": "When IBM creates the cluster, it installs and wires up the virtualization stack, the host network configuration and the storage backend. The customer doesn't install the virtualization operators.",
+     "source": "seller-course/m1-u1-what-rovs-is-and-who-is-responsible-for-what.html"
+    },
+    {
+     "text": "From the bottom, the six layers are IBM Cloud VPC, bare metal worker nodes, OVN-Kubernetes networking, storage, OpenShift Virtualization and the customer's VMs. IBM provisions or installs the layers from the workers up to OpenShift Virtualization when the cluster is ordered.",
+     "source": "seller-course/m1-u1-what-rovs-is-and-who-is-responsible-for-what.html"
+    },
+    {
+     "text": "This isn't the same as installing OpenShift Virtualization yourself on a standard ROKS cluster. That's a different product experience, with different licensing and more to set up by hand.",
+     "source": "seller-course/m1-u1-what-rovs-is-and-who-is-responsible-for-what.html"
+    },
+    {
+     "text": "The add-on is the part of ROVS that IBM installs and owns. It installs exactly three operators: OpenShift Virtualization, NMState and Node Maintenance. The add-on can't be disabled and has no options.",
+     "source": "seller-course/m1-u1-what-rovs-is-and-who-is-responsible-for-what.html"
+    },
+    {
+     "text": "The customer can't install those three operators from OperatorHub. They are the only three that are blocked.",
+     "source": "seller-course/m1-u1-what-rovs-is-and-who-is-responsible-for-what.html"
+    },
+    {
+     "text": "The Migration Toolkit for Virtualization (MTV) isn't installed with ROVS. It comes from the stock Red Hat catalog and the cluster gives it no owner label, because a person installed it. The customer updates it and removes it. OADP and Veeam Kasten install normally too, and the customer is responsible for licensing, installing and running them.",
+     "source": "seller-course/m1-u1-what-rovs-is-and-who-is-responsible-for-what.html"
+    },
+    {
+     "text": "Nothing in the ROVS licence covers guest operating systems. The OVE licence doesn't include RHEL guest subscriptions either, so every RHEL guest on a ROVS cluster needs its own subscription. The customer provides the licences for everything inside its VMs, including Windows.",
+     "source": "seller-course/m1-u1-what-rovs-is-and-who-is-responsible-for-what.html"
+    },
+    {
+     "text": "IBM runs the control plane in its own account, so it isn't a node the customer can list. A customer who lists nodes sees workers and no masters. This is the ordinary ROKS split: IBM runs the masters and the customer gets the workers. The customer checks the masters with Master status in the IBM Cloud console.",
+     "source": "seller-course/m1-u1-what-rovs-is-and-who-is-responsible-for-what.html"
+    },
+    {
+     "text": "If a customer needs a cluster without the virtualization stack, it orders a standard OpenShift cluster instead of switching the add-on off.",
+     "source": "seller-course/m1-u1-what-rovs-is-and-who-is-responsible-for-what.html"
+    },
+    {
+     "text": "IBM is responsible for the control plane, the bare metal workers and the add-on's three operators. The VMs, the licences inside them and any operator the customer adds are the customer's. The customer chooses when the workers update, and IBM publishes the updates.",
+     "source": "seller-course/m1-u1-what-rovs-is-and-who-is-responsible-for-what.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "Which can a customer install from OperatorHub?",
+     "opts": [
+      "The Migration Toolkit",
+      "The NMState operator",
+      "The Node Maintenance operator"
+     ],
+     "ok": 0,
+     "why": "Only OpenShift Virtualization, NMState and Node Maintenance are blocked; every other operator installs."
+    },
+    {
+     "head": "A customer's admin wants to switch the add-on off. What do you say?",
+     "opts": [
+      "Switch it off after restart",
+      "Not supported; order standard OpenShift",
+      "Use the CLI instead"
+     ],
+     "ok": 1,
+     "why": "The add-on is a core part of ROVS and can't be removed."
+    },
+    {
+     "head": "A customer sees three workers and no masters. What does that mean?",
+     "opts": [
+      "The cluster is broken",
+      "The add-on hides them",
+      "IBM owns the masters"
+     ],
+     "ok": 2,
+     "why": "IBM runs the control plane in its own account; check Master status in IBM Cloud."
+    }
+   ]
+  },
+  {
+   "unit": "m1-u2-vsphere-words-rovs-words",
+   "title": "Translate VMware words into ROVS words",
+   "outcomes": [
+    "Match the vSphere words a VMware admin uses to their closest ROVS words, and name the one with no match.",
+    "Distinguish ROKS, ROVS, the virtualization add-on and OpenShift Virtualization.",
+    "Answer a VMware admin's questions about vCenter, vMotion, VMware Tools and NSX firewall rules."
+   ],
+   "facts": [
+    {
+     "text": "Every comparison between vSphere and ROVS is a rough match for orientation. IBM doesn't describe the products this way. Most matches are close rather than exact.",
+     "source": "seller-course/m1-u2-vsphere-words-rovs-words.html"
+    },
+    {
+     "text": "A PVC is a PersistentVolumeClaim, which is a request for storage from a StorageClass. Each VM disk is backed by one. A namespace groups resources.",
+     "source": "seller-course/m1-u2-vsphere-words-rovs-words.html"
+    },
+    {
+     "text": "There's no single vCenter VM on ROVS. The API server is the control point, and the web console gives the GUI.",
+     "source": "seller-course/m1-u2-vsphere-words-rovs-words.html"
+    },
+    {
+     "text": "Host Profile has no match on ROVS. The workers are IBM's, so there's no MachineConfigPool, which is what self-managed OpenShift uses for host settings. IBM looks after the host configuration.",
+     "source": "seller-course/m1-u2-vsphere-words-rovs-words.html"
+    },
+    {
+     "text": "ROKS is Red Hat OpenShift on IBM Cloud, where IBM runs the control plane. ROVS is a ROKS cluster ordered with the openshift-vs offering, and it's pre-configured for VMs.",
+     "source": "seller-course/m1-u2-vsphere-words-rovs-words.html"
+    },
+    {
+     "text": "The add-on is IBM's openshift-virtualization add-on. It installs and owns the virtualization stack inside ROVS, it can't be disabled and it has no options. OpenShift Virtualization is the Red Hat product underneath. OVE is the licence ROVS uses.",
+     "source": "seller-course/m1-u2-vsphere-words-rovs-words.html"
+    },
+    {
+     "text": "The add-on only exists inside ROVS, where IBM installs it. On a standard ROKS cluster the customer installs OpenShift Virtualization from OperatorHub and builds the host networking configuration that ROVS has pre-configured.",
+     "source": "seller-course/m1-u2-vsphere-words-rovs-words.html"
+    },
+    {
+     "text": "What replaces vMotion is live migration. It moves a running VM from one node to another. On ROVS it works within a single zone only, and moving a VM to another zone means shutting it down first.",
+     "source": "seller-course/m1-u2-vsphere-words-rovs-words.html"
+    },
+    {
+     "text": "What replaces VMware Tools is the QEMU Guest Agent, installed inside the guest operating system. It reports the IP addresses, hostname and OS details to the platform, allows a graceful shutdown and supports filesystem quiescing.",
+     "source": "seller-course/m1-u2-vsphere-words-rovs-words.html"
+    },
+    {
+     "text": "IBM states that network policies are supported with some limitations, and doesn't say which. A standard network policy applies to a VM's primary network and does nothing on a secondary network, which is where most VM topologies in the tutorial series put their VMs. Get IBM's answer in writing before promising microsegmentation.",
+     "source": "seller-course/m1-u2-vsphere-words-rovs-words.html"
+    },
+    {
+     "text": "A namespace is closest to a resource pool and a VM folder together. Resource quotas cap its CPU, memory and storage. The nearest thing to a port group is a CUDN, which a later module covers.",
+     "source": "seller-course/m1-u2-vsphere-words-rovs-words.html"
+    },
+    {
+     "text": "A StorageClass is the type of storage a PVC asks for, so it's closer to a datastore.",
+     "source": "seller-course/m1-u2-vsphere-words-rovs-words.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "Which vSphere idea is a namespace closest to?",
+     "opts": [
+      "A datastore",
+      "Resource pool plus VM folder",
+      "A vDS port group"
+     ],
+     "ok": 1,
+     "why": "A namespace groups resources, and quotas cap its CPU, memory and storage."
+    },
+    {
+     "head": "What backs a VM disk, in place of a VMDK?",
+     "opts": [
+      "A StorageClass",
+      "A container image",
+      "A PVC"
+     ],
+     "ok": 2,
+     "why": "Each VM disk is backed by a PVC; a StorageClass is closer to a datastore."
+    },
+    {
+     "head": "Is there anything like NSX firewall rules?",
+     "opts": [
+      "Network policies, with limitations",
+      "Yes, a like-for-like swap",
+      "No network policies exist"
+     ],
+     "ok": 0,
+     "why": "IBM says network policies are supported with some limitations, and doesn't say which."
+    }
+   ]
+  },
+  {
+   "unit": "m1-u3-rovs-or-roks-with-openshift-virtualization",
+   "title": "Choose ROVS or ROKS with OpenShift Virtualization",
+   "outcomes": [
+    "Compare ROVS with a standard ROKS cluster where the customer installs OpenShift Virtualization, and say what each licence covers.",
+    "Predict which option an answer on region, workers, network plugin, storage or GPUs points to.",
+    "Identify the red flags that mean ROVS is the wrong proposal."
+   ],
+   "facts": [
+    {
+     "text": "Both options are current IBM offers. In the first, IBM installs and manages OpenShift Virtualization for the customer. In the second, the customer orders a standard ROKS cluster and installs OpenShift Virtualization itself.",
+     "source": "seller-course/m1-u3-rovs-or-roks-with-openshift-virtualization.html"
+    },
+    {
+     "text": "In the second option the customer installs OpenShift Virtualization from OperatorHub, and builds the NMState, NNCP and Open vSwitch bridge configuration that ROVS gives it pre-configured. The customer trades the pre-configuration for flexibility.",
+     "source": "seller-course/m1-u3-rovs-or-roks-with-openshift-virtualization.html"
+    },
+    {
+     "text": "Don't call the second option the virtualization add-on. That's IBM's name for the managed component inside ROVS.",
+     "source": "seller-course/m1-u3-rovs-or-roks-with-openshift-virtualization.html"
+    },
+    {
+     "text": "ROVS is licensed under OpenShift Virtualization Engine (OVE). A ROKS cluster carries a full OpenShift licence.",
+     "source": "seller-course/m1-u3-rovs-or-roks-with-openshift-virtualization.html"
+    },
+    {
+     "text": "OVE is the only licence ROVS offers. It's charged per instance-hour per bare metal worker. There's no bring-your-own licence, no Cloud Pak entitlement, and the entitlement parameter can't be used when creating a ROVS cluster or worker pool.",
+     "source": "seller-course/m1-u3-rovs-or-roks-with-openshift-virtualization.html"
+    },
+    {
+     "text": "OVE covers hosting VMs and container-based infrastructure workloads. It doesn't cover container-based user applications, CI/CD pipelines, serverless, service mesh, tracing, or RHEL guest subscriptions. A standard OpenShift subscription includes RHEL guest subscriptions, so on ROVS every RHEL guest needs its own.",
+     "source": "seller-course/m1-u3-rovs-or-roks-with-openshift-virtualization.html"
+    },
+    {
+     "text": "A ROKS OpenShift licence covers VMs and containers on one cluster.",
+     "source": "seller-course/m1-u3-rovs-or-roks-with-openshift-virtualization.html"
+    },
+    {
+     "text": "The first panel of the ROVS order form reads: \"This cluster is designed for virtual machine workloads only.\" It then sends anyone who wants container workloads to a Red Hat OpenShift on IBM Cloud cluster.",
+     "source": "seller-course/m1-u3-rovs-or-roks-with-openshift-virtualization.html"
+    },
+    {
+     "text": "Advanced Cluster Management, Advanced Cluster Security, Quay and ODF Essentials are separately licensed whichever cluster type the customer picks.",
+     "source": "seller-course/m1-u3-rovs-or-roks-with-openshift-virtualization.html"
+    },
+    {
+     "text": "ROVS orders are accepted in five regions. A ROVS order in an unlisted region was refused, even though flavors there carried the ROVS tag.",
+     "source": "seller-course/m1-u3-rovs-or-roks-with-openshift-virtualization.html"
+    },
+    {
+     "text": "IBM lists these reasons to choose ROVS: complex VMware environments that need NSX-like networking or vSAN-like storage, a need for bare metal performance, a wish for a Kubernetes control plane for VMs, an intention to modernize VMs over time, legacy guest operating systems, and Kubernetes skills or a wish to build them.",
+     "source": "seller-course/m1-u3-rovs-or-roks-with-openshift-virtualization.html"
+    },
+    {
+     "text": "ROVS workers are bare metal only, with RHCOS, OVN-Kubernetes and storage from ODF or File Storage for VPC. A customer that needs virtual server (VSI) workers, Calico, RHEL workers, or other storage needs a standard cluster.",
+     "source": "seller-course/m1-u3-rovs-or-roks-with-openshift-virtualization.html"
+    },
+    {
+     "text": "IBM lists GPU passthrough and vGPU as having limited support and gives no detail. Confirm the specific flavor and configuration with IBM in writing before proposing anything.",
+     "source": "seller-course/m1-u3-rovs-or-roks-with-openshift-virtualization.html"
+    },
+    {
+     "text": "Nested virtualization, a VM that runs a hypervisor of its own, isn't supported by IBM on ROVS. A test ran one, and IBM still doesn't support it.",
+     "source": "seller-course/m1-u3-rovs-or-roks-with-openshift-virtualization.html"
+    },
+    {
+     "text": "SAP doesn't support SAP HANA or SAP business applications on OpenShift Virtualization, at any tier. IBM's alternatives are PowerVS, RISE with SAP on PowerVS, or VPC with SAP-certified profiles. Non-production SAP can run on ROVS, with Red Hat supporting the platform and SAP not supporting the workload.",
+     "source": "seller-course/m1-u3-rovs-or-roks-with-openshift-virtualization.html"
+    },
+    {
+     "text": "SQL Server Failover Cluster Instances with a shared disk fail on ROVS. Always On Availability Groups work, and the customer licenses every replica.",
+     "source": "seller-course/m1-u3-rovs-or-roks-with-openshift-virtualization.html"
+    },
+    {
+     "text": "MTV connects to vCenter and has no physical-to-virtual path. RackWare reaches physical servers, Hyper-V, Nutanix and other clouds, but everything published about it targets VPC virtual servers.",
+     "source": "seller-course/m1-u3-rovs-or-roks-with-openshift-virtualization.html"
+    },
+    {
+     "text": "Live migration works only inside one zone, so VMs spread across zones for availability can't move between zones during maintenance.",
+     "source": "seller-course/m1-u3-rovs-or-roks-with-openshift-virtualization.html"
+    },
+    {
+     "text": "No OpenShift Virtualization certification is published for Oracle. It's a commercial question for the customer's Oracle account team, before any migration.",
+     "source": "seller-course/m1-u3-rovs-or-roks-with-openshift-virtualization.html"
+    },
+    {
+     "text": "For ordinary VMs, ordinary networking and storage, and no Kubernetes skills, IBM's own comparison rates ROVS complexity as High and the skills as Kubernetes and OpenShift. For a straightforward lift-and-shift of VMs, IBM points to VSI for VPC.",
+     "source": "seller-course/m1-u3-rovs-or-roks-with-openshift-virtualization.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "Which statement about the ROVS licence is true?",
+     "opts": [
+      "Customer's own entitlement replaces it",
+      "It includes RHEL guest subscriptions",
+      "OVE is the only licence"
+     ],
+     "ok": 2,
+     "why": "OVE is charged per instance-hour per bare metal worker, with no bring-your-own licence."
+    },
+    {
+     "head": "Can a customer add VSI workers to ROVS later?",
+     "opts": [
+      "No, bare metal only",
+      "Yes, in an added pool",
+      "Yes, after a year"
+     ],
+     "ok": 0,
+     "why": "ROVS has no VSI workers, in any worker pool."
+    },
+    {
+     "head": "A hypervisor in a VM worked in a trial. Supported?",
+     "opts": [
+      "Yes, it worked",
+      "No, IBM won't support it",
+      "Yes, for development only"
+     ],
+     "ok": 1,
+     "why": "A working trial isn't permission to put nested virtualization in production."
+    }
+   ]
+  },
+  {
+   "unit": "m2-u1-what-you-need-before-you-order",
+   "title": "Prepare to order a ROVS cluster",
+   "outcomes": [
+    "List the permissions, region and IBM Cloud resources a customer needs in place before it orders a ROVS cluster.",
+    "Explain how the one-zone and three-zone choices differ, and why a production cluster starts with six workers.",
+    "Identify which choices can't be changed after the cluster is ordered.",
+    "Interpret a flavor name to tell a customer how many cores a worker has and whether it can back ODF."
+   ],
+   "facts": [
+    {
+     "text": "A customer needs two IBM Cloud permissions and one of five regions before anything else. It needs the Operator role on Kubernetes Service, and the Editor or Administrator role on VPC Infrastructure Services. It needs both, whether it orders in the console, with the CLI or with Terraform. For the console it needs only a browser.",
+     "source": "seller-course/m2-u1-what-you-need-before-you-order.html"
+    },
+    {
+     "text": "A ROVS order in a region outside the five was refused about a minute into the create. The VPC, keys and storage built before it had to be removed by hand, and a Terraform plan doesn't catch it. The five regions are the list IBM enforces, so check it and not the flavor tag.",
+     "source": "seller-course/m2-u1-what-you-need-before-you-order.html"
+    },
+    {
+     "text": "The customer chooses one zone or three when it orders, and that choice fixes how the storage is laid out for the life of the cluster.",
+     "source": "seller-course/m2-u1-what-you-need-before-you-order.html"
+    },
+    {
+     "text": "One zone. IBM recommends it for virtualization workloads. Live migration can go to any worker, networking with VNIs is simple, storage write latency is lowest, and the customer can add one worker at a time. If the zone fails, the cluster is down, and recovery needs a second cluster.",
+     "source": "seller-course/m2-u1-what-you-need-before-you-order.html"
+    },
+    {
+     "text": "Three zones. IBM recommends it on the ordering page for high availability. IBM gives both recommendations, and they answer different questions. If a zone fails, two of three storage copies remain. Live migration stays inside one zone, each VNI belongs to one zone, every storage write crosses zones, and the customer adds workers in multiples of three.",
+     "source": "seller-course/m2-u1-what-you-need-before-you-order.html"
+    },
+    {
+     "text": "Three workers is the minimum. For a production cluster that uses ODF with three copies, IBM says to start with six. With three, the customer can survive a failure or a maintenance window, but not both at once, and the VMs then hang until a copy comes back.",
+     "source": "seller-course/m2-u1-what-you-need-before-you-order.html"
+    },
+    {
+     "text": "IBM's wording is that a 3-node cluster is only for development, testing or proofs of concept, where downtime and data loss are acceptable.",
+     "source": "seller-course/m2-u1-what-you-need-before-you-order.html"
+    },
+    {
+     "text": "VPC and subnets. One subnet in each zone where there will be workers. IBM recommends 256 addresses per subnet, and a subnet's size can't be changed after it's created.",
+     "source": "seller-course/m2-u1-what-you-need-before-you-order.html"
+    },
+    {
+     "text": "Worker subnets must avoid four ranges the cluster reserves: 172.16.0.0/16, 172.18.0.0/16, 172.19.0.0/16 and 172.20.0.0/16. The pod and service networks are set at order time and can't be changed afterwards. Overlapping an on-premises range the customer later needs to reach means a rebuild.",
+     "source": "seller-course/m2-u1-what-you-need-before-you-order.html"
+    },
+    {
+     "text": "Registry storage. The customer gives the order an IBM Cloud Object Storage instance for the cluster's internal registry, and the cluster creates the bucket.",
+     "source": "seller-course/m2-u1-what-you-need-before-you-order.html"
+    },
+    {
+     "text": "A flavor that's listed isn't free capacity. In one order the flavor was listed for the zone, the order was accepted, and all three workers failed with Insufficient capacity within the selected zone. Nothing shows capacity in advance.",
+     "source": "seller-course/m2-u1-what-you-need-before-you-order.html"
+    },
+    {
+     "text": "The flavor name bx2d.metal.96x384 has 48 physical cores and 96 vCPUs. The 96 in the name counts hardware threads. A flavor family ending in d includes the local NVMe disks that ODF needs.",
+     "source": "seller-course/m2-u1-what-you-need-before-you-order.html"
+    },
+    {
+     "text": "A flavor without the d may still carry the ROVS tag, but it has no additional storage and can't back ODF. ROVS has no VSI workers at all.",
+     "source": "seller-course/m2-u1-what-you-need-before-you-order.html"
+    },
+    {
+     "text": "IBM says a ROVS cluster takes 30 to 45 minutes to build. One three-worker build was still provisioning workers two hours after the create returned, and reached normal some time between two and seven hours. The master was ready within the first hour, and bare metal worker provisioning was the long part. Nothing failed and no error appeared.",
+     "source": "seller-course/m2-u1-what-you-need-before-you-order.html"
+    },
+    {
+     "text": "The customer can change the number of workers, the number of worker pools, the zones it adds, the cluster version and the rules inside its security groups. It can't change the pod and service networks.",
+     "source": "seller-course/m2-u1-what-you-need-before-you-order.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "A customer wants live migration to any worker and VNIs. Which layout?",
+     "opts": [
+      "One zone",
+      "Three zones",
+      "It makes no difference"
+     ],
+     "ok": 0,
+     "why": "In one zone, live migration goes to any worker and VNI networking is simple."
+    },
+    {
+     "head": "Which can't be changed after the order?",
+     "opts": [
+      "The number of workers",
+      "The pod and service networks",
+      "Security group rules"
+     ],
+     "ok": 1,
+     "why": "Workers, pools, zones added, cluster version and security group rules can change."
+    },
+    {
+     "head": "Which flavors can back ODF on ROVS?",
+     "opts": [
+      "Any ROVS-tagged bare metal flavor",
+      "Only VSI flavors",
+      "Flavors ending in d"
+     ],
+     "ok": 2,
+     "why": "Those flavors include local NVMe disks; a flavor without the d can't back ODF."
+    }
+   ]
+  },
+  {
+   "unit": "m2-u2-the-seven-steps-to-create-a-cluster",
+   "title": "Order a ROVS cluster",
+   "outcomes": [
+    "Walk a customer through the seven sections of the ROVS order form in the IBM Cloud console.",
+    "Distinguish the choices the customer makes from the settings IBM fixes.",
+    "Explain the two traps when a customer orders with the CLI or Terraform.",
+    "Predict what the order form's summary estimate leaves out of the real monthly cost."
+   ],
+   "facts": [
+    {
+     "text": "IBM documents the console as the way to order ROVS. The order form opens with a panel of fixed settings, then has seven sections the customer fills in, top to bottom.",
+     "source": "seller-course/m2-u2-the-seven-steps-to-create-a-cluster.html"
+    },
+    {
+     "text": "The order creates bare metal workers in the customer's VPC. IBM installs the add-on, which installs OpenShift Virtualization, NMState and Node Maintenance. The customer chooses the storage once, at order time. An Object Storage instance that the customer supplies backs the cluster's internal registry. A key from a key management service can encrypt the workers' disks and the cluster's secrets.",
+     "source": "seller-course/m2-u2-the-seven-steps-to-create-a-cluster.html"
+    },
+    {
+     "text": "Bare metal workers, RHCOS, the network plugin, the MTU and the virtualization add-on are configured automatically, and they can't be changed after deployment. OVN-Kubernetes is fixed, and Calico isn't available.",
+     "source": "seller-course/m2-u2-the-seven-steps-to-create-a-cluster.html"
+    },
+    {
+     "text": "Outbound traffic protection is disabled on ROVS and can't be enabled. The customer controls outbound traffic with VPC security groups, routing or a firewall appliance.",
+     "source": "seller-course/m2-u2-the-seven-steps-to-create-a-cluster.html"
+    },
+    {
+     "text": "The first panel of the form says: \"This cluster is designed for virtual machine workloads only.\" The same sentence sends container workloads to a standard Red Hat OpenShift on IBM Cloud cluster.",
+     "source": "seller-course/m2-u2-the-seven-steps-to-create-a-cluster.html"
+    },
+    {
+     "text": "Section 1 names the cluster, puts it in a resource group and sets the OpenShift version. The form offers a default and won't accept anything older than 4.21. The customer can upgrade later, so this choice isn't permanent.",
+     "source": "seller-course/m2-u2-the-seven-steps-to-create-a-cluster.html"
+    },
+    {
+     "text": "Section 2 holds the storage choice: ODF or File Storage for VPC. ODF is on and marked Recommended. The CLI and Terraform have no option for this choice. Both are add-ons, so either can be enabled after the cluster is built; moving an existing VM disk means a new disk and a copy. Advanced Cluster Management is licensed separately.",
+     "source": "seller-course/m2-u2-the-seven-steps-to-create-a-cluster.html"
+    },
+    {
+     "text": "Each zone that's switched on needs a subnet in the customer's VPC. IBM recommends three zones for high availability, and each zone multiplies the workers.",
+     "source": "seller-course/m2-u2-the-seven-steps-to-create-a-cluster.html"
+    },
+    {
+     "text": "The flavor 96x384 has 48 cores. The 96 in the flavor name counts threads, two per core. Workers per zone starts at 3. The form opens with worker pool encryption switched on. A customer without a key management service switches it off before it orders.",
+     "source": "seller-course/m2-u2-the-seven-steps-to-create-a-cluster.html"
+    },
+    {
+     "text": "A customer that wants nothing reachable from the internet chooses private endpoint only. Then the cluster's master is reached from the customer's private network, IBM Cloud services or a VPN.",
+     "source": "seller-course/m2-u2-the-seven-steps-to-create-a-cluster.html"
+    },
+    {
+     "text": "The summary estimate covers the workers, the OVE licence fee and ODF. It leaves out networking, bandwidth and every usage-based charge, including the logging, monitoring and protection switched on in the form. The real monthly cost is higher.",
+     "source": "seller-course/m2-u2-the-seven-steps-to-create-a-cluster.html"
+    },
+    {
+     "text": "The CLI creates a ROVS cluster with the openshift-vs offering, but it has no option to choose storage. In one run a create with no storage was accepted, the cluster built and reached normal, and it had no storage classes, so it couldn't hold a single VM disk. Enabling the storage add-ons afterwards fixed it. The console asks for the storage choice, and the CLI and Terraform don't.",
+     "source": "seller-course/m2-u2-the-seven-steps-to-create-a-cluster.html"
+    },
+    {
+     "text": "Terraform builds ROVS only if the configuration sets offering = \"openshift-vs\". A configuration that leaves it out silently builds a standard ROKS cluster. It looks plausible, takes the same time and bills the same bare metal, and it has none of the virtualization add-on. Widely copied IBM Terraform examples leave the offering out.",
+     "source": "seller-course/m2-u2-the-seven-steps-to-create-a-cluster.html"
+    },
+    {
+     "text": "The CLI also creates a single-zone cluster. For three zones the customer uses the console, or adds zones afterwards.",
+     "source": "seller-course/m2-u2-the-seven-steps-to-create-a-cluster.html"
+    },
+    {
+     "text": "The fix for any fixed choice is a new cluster. There's no in-place change and no support path to alter it. The pod and service networks and the offering can't be changed afterwards. A storage add-on can be enabled later.",
+     "source": "seller-course/m2-u2-the-seven-steps-to-create-a-cluster.html"
+    },
+    {
+     "text": "A customer confirms it ordered ROVS and not an ordinary OpenShift cluster by the Offering line in the cluster overview, which reads Red Hat OpenShift Virtualization Service. A standard OpenShift cluster doesn't carry it. A real ROVS cluster reports the openshift-vs offering.",
+     "source": "seller-course/m2-u2-the-seven-steps-to-create-a-cluster.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "Cluster reached normal but no VM disk can be created. Why?",
+     "opts": [
+      "The add-on failed to install",
+      "No storage chosen at order",
+      "Workers are too small"
+     ],
+     "ok": 1,
+     "why": "IBM requires one storage option, but the CLI doesn't enforce it."
+    },
+    {
+     "head": "Which is the customer's choice on the console form?",
+     "opts": [
+      "Worker operating system",
+      "Network plugin",
+      "Workers per zone"
+     ],
+     "ok": 2,
+     "why": "Workers per zone starts at 3; RHCOS and OVN-Kubernetes are fixed."
+    },
+    {
+     "head": "Is the Summary estimate the real monthly cost?",
+     "opts": [
+      "No, it omits usage charges",
+      "Yes, the full cost",
+      "No, it covers only licences"
+     ],
+     "ok": 0,
+     "why": "It excludes networking, bandwidth and usage-based charges, so the real cost is higher."
+    }
+   ]
+  },
+  {
+   "unit": "m2-u3-how-to-check-a-new-cluster-is-healthy",
+   "title": "Verify a new cluster",
+   "outcomes": [
+    "Describe what a healthy new ROVS cluster looks like in the IBM Cloud console and the OpenShift console.",
+    "Distinguish what is missing on purpose from what is broken.",
+    "Interpret a Virtualization Overview that disagrees with the VirtualMachines list."
+   ],
+   "facts": [
+    {
+     "text": "On OpenShift 4.21 there's no Administrator perspective. The perspective switcher offers exactly two entries, Core platform and Virtualization, and the VM views are under Virtualization. A cluster administrator can also reach the VM pages from the Core platform menu.",
+     "source": "seller-course/m2-u3-how-to-check-a-new-cluster-is-healthy.html"
+    },
+    {
+     "text": "On a self-managed cluster the Update channel field names the update stream the customer chose. On ROVS it reads Not available, because IBM looks after the upgrade path. The customer doesn't pick a channel.",
+     "source": "seller-course/m2-u3-how-to-check-a-new-cluster-is-healthy.html"
+    },
+    {
+     "text": "The Instance type column tells the server flavor. It reads mx3d.metal.64x512, which is a bare metal flavor. All three nodes have the role worker, and there's no control-plane node.",
+     "source": "seller-course/m2-u3-how-to-check-a-new-cluster-is-healthy.html"
+    },
+    {
+     "text": "The IBM Cloud console lists a ROVS cluster under Infrastructure, OpenShift virtualization. It doesn't appear under OpenShift, Clusters, and that is the only place a ROVS cluster appears in the console. The cluster's overview page shows four status cards: worker nodes, add-ons, master and ingress. On a healthy cluster all four are healthy.",
+     "source": "seller-course/m2-u3-how-to-check-a-new-cluster-is-healthy.html"
+    },
+    {
+     "text": "The control plane is in IBM's account, so it isn't a node the customer can list. The control plane and the OAuth server run in IBM's account. Three other platform components, machine-api, machine-config and etcd, are absent for the same reason. The customer checks the control plane with Master status in the IBM Cloud console.",
+     "source": "seller-course/m2-u3-how-to-check-a-new-cluster-is-healthy.html"
+    },
+    {
+     "text": "The Virtualization Overview can say 0 VirtualMachines while the VirtualMachines list says 1 Running. The list is right: a command-line check agreed with it. Nothing was collecting the VM metrics that the Overview cards show, because no ServiceMonitor selected the service that publishes them, so the cards read No data. To know what's running, the customer uses the VirtualMachines list.",
+     "source": "seller-course/m2-u3-how-to-check-a-new-cluster-is-healthy.html"
+    },
+    {
+     "text": "A cluster ordered with the CLI can show Normal everywhere and have no storage classes. Enabling the ODF or File Storage for VPC add-on afterwards fixed it. A customer that chose ODF can also check Data Foundation for a Resiliency of Healthy.",
+     "source": "seller-course/m2-u3-how-to-check-a-new-cluster-is-healthy.html"
+    },
+    {
+     "text": "IBM documents a known issue where some NVMe drives on bare metal workers don't mount after provisioning. Nothing fails loudly: ODF comes up with less capacity than the customer paid for. The customer counts the disks on each worker against the flavor's Additional Storage line.",
+     "source": "seller-course/m2-u3-how-to-check-a-new-cluster-is-healthy.html"
+    },
+    {
+     "text": "In the IBM Cloud console a healthy cluster shows state Normal and master status healthy, and the add-ons report healthy. In the OpenShift console every worker is Ready, the version is 4.21 or later, and the Virtualization pages open without asking the customer to install anything.",
+     "source": "seller-course/m2-u3-how-to-check-a-new-cluster-is-healthy.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "Where does a customer check control plane health?",
+     "opts": [
+      "ROLES column in node list",
+      "The etcd cluster operator",
+      "Master status in IBM Cloud"
+     ],
+     "ok": 2,
+     "why": "The node list doesn't report master health."
+    },
+    {
+     "head": "Update channel reads Not available. A fault?",
+     "opts": [
+      "No, IBM owns upgrades",
+      "Yes, no updates possible",
+      "Yes, the add-on is missing"
+     ],
+     "ok": 0,
+     "why": "IBM looks after the upgrade path, so the customer picks no channel."
+    },
+    {
+     "head": "Overview says 0 VMs; the list shows one running. What now?",
+     "opts": [
+      "Trust the Overview",
+      "Trust the list",
+      "Raise a support case"
+     ],
+     "ok": 1,
+     "why": "The Overview cards read metrics that returned no data; the list reads the cluster."
+    }
+   ]
+  },
+  {
+   "unit": "m3-u1-flavor-families-and-how-to-size-a-cluster",
+   "title": "Size a ROVS cluster",
+   "outcomes": [
+    "Interpret a bare metal flavor to tell a customer a worker's cores, threads, memory and local drives.",
+    "Explain what a worker reserves for the platform before any VM runs.",
+    "Calculate how many workers a customer needs by taking the largest of the storage, memory and CPU answers and adding two spares."
+   ],
+   "facts": [
+    {
+     "text": "A flavor is the hardware model of one worker. Its name holds the thread count and the memory, and the order form shows the physical cores. The 96 in bx2d.metal.96x384 counts hardware threads, two to a core, so the worker has 48 cores and 96 threads. mx3d.metal.64x512 is 32 cores and 64 threads, and 512 in the name is memory in gigabytes.",
+     "source": "seller-course/m3-u1-flavor-families-and-how-to-size-a-cluster.html"
+    },
+    {
+     "text": "ODF is the storage that ROVS builds from the workers' local drives. On the worker pool card, Additional storage reads 8 by 3.2 TB: eight local NVMe drives of 3.2 TB each. A flavor with no additional storage can't back ODF.",
+     "source": "seller-course/m3-u1-flavor-families-and-how-to-size-a-cluster.html"
+    },
+    {
+     "text": "IBM lists three families of bare metal worker for OpenShift Virtualization. All three have 48 cores and 8 local NVMe drives. They differ in memory. A customer whose VMs hold a lot of memory needs fewer workers on the largest family.",
+     "source": "seller-course/m3-u1-flavor-families-and-how-to-size-a-cluster.html"
+    },
+    {
+     "text": "A family that ends in d, such as bx2d, includes the local drives. The same name without the d, such as cx2.metal.96x192, reports no additional storage, and it can't back ODF.",
+     "source": "seller-course/m3-u1-flavor-families-and-how-to-size-a-cluster.html"
+    },
+    {
+     "text": "A flavor needs the openshift-vs tag to be used for a ROVS cluster, and the tag doesn't check for drives. In one zone, every bare metal flavor on offer carried it, including two with no local drives.",
+     "source": "seller-course/m3-u1-flavor-families-and-how-to-size-a-cluster.html"
+    },
+    {
+     "text": "OpenShift, the virtualization stack and the storage all run on the same workers as the VMs. They reserve part of each worker before the first VM starts. On workers with four local drives and no VMs, the platform requested 24 to 29 threads and 53 to 62 GiB per worker. Storage was most of it: 18 to 25 threads and 36 to 50 GiB.",
+     "source": "seller-course/m3-u1-flavor-families-and-how-to-size-a-cluster.html"
+    },
+    {
+     "text": "The allocatable figure that OpenShift reports for each worker showed almost the whole machine as available, because the reservation is in what the platform requests, not in what the system holds back. The allocatable figure hid roughly 40% of the CPU that the platform had requested.",
+     "source": "seller-course/m3-u1-flavor-families-and-how-to-size-a-cluster.html"
+    },
+    {
+     "text": "IBM's planning page says to reserve about 10 vCPU and 32 GB per node. That page is written for OpenShift Virtualization on standard VPC clusters, not for ROVS, so the measured ROVS figure is higher.",
+     "source": "seller-course/m3-u1-flavor-families-and-how-to-size-a-cluster.html"
+    },
+    {
+     "text": "Each storage service reserves a fixed share of its worker, and there is one for each local drive. The count was taken on workers with four drives, so a flavor with eight, such as bx2d, needs its own measurement.",
+     "source": "seller-course/m3-u1-flavor-families-and-how-to-size-a-cluster.html"
+    },
+    {
+     "text": "To size, work out the number of workers three ways, for storage, memory and CPU. The cluster has to satisfy all three, so the largest number wins. The answers aren't added.",
+     "source": "seller-course/m3-u1-flavor-families-and-how-to-size-a-cluster.html"
+    },
+    {
+     "text": "The worked example assumes 1,700 VMs of 100 GB of disk, 7 GiB of memory and 2 vCPU each, with 10% growth and 15% extra for snapshots, clones and copy space, applied only to the storage answer. These are the chapter's assumptions, not a customer's.",
+     "source": "seller-course/m3-u1-flavor-families-and-how-to-size-a-cluster.html"
+    },
+    {
+     "text": "Storage: 33 workers. Each worker has four drives of 7,153 GiB, stored three times, and IBM advises staying under about 70% full, which leaves about 6.5 TiB usable per worker. The VMs need 210 TiB.",
+     "source": "seller-course/m3-u1-flavor-families-and-how-to-size-a-cluster.html"
+    },
+    {
+     "text": "Memory: 29 workers. Memory isn't overcommitted by default. Each VM takes its 7 GiB plus about 0.3 GiB of overhead, and about 60 VMs fit on a worker once the platform's share is taken out. The overhead covers the virtualization process that runs each VM.",
+     "source": "seller-course/m3-u1-flavor-families-and-how-to-size-a-cluster.html"
+    },
+    {
+     "text": "CPU: 10 workers. By default ROVS reserves one tenth of a core for each vCPU, so a 2-vCPU VM requests 0.2 of a core. That is a scheduling limit, not a promise of speed. For a CPU-bound workload, size on physical cores, with a hyperthreading multiplier of about 1.25.",
+     "source": "seller-course/m3-u1-flavor-families-and-how-to-size-a-cluster.html"
+    },
+    {
+     "text": "Two spare workers, not one. One spare covers a failure but not a failure during planned maintenance. Replacing a bare metal worker takes hours, much longer than replacing a virtual server. With two spares, the example still fits after two workers are lost. The example needs 33 plus 2, which is 35 workers.",
+     "source": "seller-course/m3-u1-flavor-families-and-how-to-size-a-cluster.html"
+    },
+    {
+     "text": "A customer can build a cluster with more than one worker pool. IBM notes that live migration between different bare metal flavors has limits, so a customer shouldn't assume a VM can move freely between them.",
+     "source": "seller-course/m3-u1-flavor-families-and-how-to-size-a-cluster.html"
+    },
+    {
+     "text": "A quota on a project limits the total CPU, memory and storage its VMs can use. It is the nearest thing to a resource pool limit in vCenter, as an approximate comparison.",
+     "source": "seller-course/m3-u1-flavor-families-and-how-to-size-a-cluster.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "A buyer wants cx2.metal.96x192 for ODF. What do you say?",
+     "opts": [
+      "It has no local drives",
+      "Primary disk works instead",
+      "The ROVS tag proves it"
+     ],
+     "ok": 0,
+     "why": "The tag only says a flavor can be used for ROVS; the d shows drives."
+    },
+    {
+     "head": "Storage 33, memory 29, CPU 10, two spares. How many workers?",
+     "opts": [
+      "29",
+      "35",
+      "72"
+     ],
+     "ok": 1,
+     "why": "The largest answer, 33, plus two spares. The answers aren't added."
+    },
+    {
+     "head": "How does a customer size a CPU-bound database?",
+     "opts": [
+      "It doesn't; CPU never decides",
+      "From a one-tenth reservation",
+      "Physical cores times 1.25"
+     ],
+     "ok": 2,
+     "why": "The default reservation is a scheduling limit; threads never give a full core."
+    }
+   ]
+  },
+  {
+   "unit": "m3-u2-live-migration",
+   "title": "Explain live migration",
+   "outcomes": [
+    "Explain to a customer how a live migration moves a running VM without restarting its guest.",
+    "Identify the conditions a VM must meet to live migrate.",
+    "Predict what happens to a VM's address, and to its users, when it moves.",
+    "Describe why a busy VM's migration can be cancelled, and where a VM can and can't go."
+   ],
+   "facts": [
+    {
+     "text": "A live migration moves a running VM from one worker to another without restarting it. ROVS starts a new pod, the container that carries the VM, on the target worker, and copies the VM's memory across while the VM keeps running. Then execution switches to the new pod and the old one ends.",
+     "source": "seller-course/m3-u2-live-migration.html"
+    },
+    {
+     "text": "A test VM with 2 GiB of memory and no load switched over in about one second. The VM never left the running state, so its guest operating system didn't restart. The time depends on the VM's memory size, how fast it changes memory, and the network between the workers.",
+     "source": "seller-course/m3-u2-live-migration.html"
+    },
+    {
+     "text": "Both workers use the same disk during the move, which is why every disk of the VM has to be reachable from two workers at once. A disk that only one worker can reach can't be moved. The storage term for a shared disk is ReadWriteMany, and the virtualization storage class on ROVS provides it by default.",
+     "source": "seller-course/m3-u2-live-migration.html"
+    },
+    {
+     "text": "One disk is enough to stop the VM. A VM with a shared boot disk and one data disk that isn't shared can't move at all. A drain, which tells a worker's VMs to move off before maintenance, stalls in this state.",
+     "source": "seller-course/m3-u2-live-migration.html"
+    },
+    {
+     "text": "A migration also needs a worker in the same zone that has room. Without free capacity on another worker, a migration waits.",
+     "source": "seller-course/m3-u2-live-migration.html"
+    },
+    {
+     "text": "VMs on IBM's other block storage class moved as readily as VMs on the virtualization class, but IBM validated only the virtualization class for VMs. A successful move doesn't show that a VM is on the right class, so check the class name.",
+     "source": "seller-course/m3-u2-live-migration.html"
+    },
+    {
+     "text": "On the default cluster network the VM's address is its pod's address. The target worker runs a new pod, so the VM gets a new address. In a test it changed from 172.17.1.220 to 172.17.0.58, and nothing in the migration status flagged it. A client that held the old address could no longer reach the VM.",
+     "source": "seller-course/m3-u2-live-migration.html"
+    },
+    {
+     "text": "Behind a Service, a fixed address inside the cluster that forwards to the VM, the address clients use stays the same. One migration of a test VM behind a Service cost 4 failed test requests out of 229, about 3.6 seconds, while the Service moved to the new pod. Then it recovered by itself.",
+     "source": "seller-course/m3-u2-live-migration.html"
+    },
+    {
+     "text": "On a network that carries the VM's own address, the address follows the VM. That means an address from the customer's VPC subnet, or an address on a private network inside the cluster. A VM with a VPC subnet address needs its network attachment set for the whole cluster. An attachment tied to one worker leaves the VM with no network on another worker.",
+     "source": "seller-course/m3-u2-live-migration.html"
+    },
+    {
+     "text": "At most 5 migrations run in a cluster at once, and at most 2 leave any one worker. The rest wait their turn.",
+     "source": "seller-course/m3-u2-live-migration.html"
+    },
+    {
+     "text": "The two settings that would speed up a stuck copy, automatic convergence and post-copy, are both off. A VM that changes memory faster than the network can copy it runs out its time limit and the migration is cancelled. The VM stays where it was. The customer can reduce the VM's workload during maintenance, or raise the time limit.",
+     "source": "seller-course/m3-u2-live-migration.html"
+    },
+    {
+     "text": "The migration limit is 150 seconds for each GiB of memory on the test cluster, and many pages quote 800. At 150, a 64 GiB VM has about 2.7 hours, and at 800 it would have about 14 hours. Read the value on the customer's cluster before planning a maintenance window around it.",
+     "source": "seller-course/m3-u2-live-migration.html"
+    },
+    {
+     "text": "On ROVS, live migration works inside a single zone. Moving a VM to a worker in another zone needs a shutdown, and the VM restarts there. That comes from IBM's documentation. There is nothing like long-distance vMotion between sites. A customer that wants VMs to survive the loss of a zone needs a second cluster.",
+     "source": "seller-course/m3-u2-live-migration.html"
+    },
+    {
+     "text": "IBM recommends a single zone for virtualization. A worker in one zone can only hand its VMs to other workers in the same zone.",
+     "source": "seller-course/m3-u2-live-migration.html"
+    },
+    {
+     "text": "IBM notes that migration between different bare metal flavors has limits. A customer with two worker pools of different flavors shouldn't assume a VM can move freely between them.",
+     "source": "seller-course/m3-u2-live-migration.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "Which pair must be true for a VM to live migrate?",
+     "opts": [
+      "Any zone will do",
+      "Shared disks; same-zone room",
+      "A Service sits in front"
+     ],
+     "ok": 1,
+     "why": "Both workers use every disk during the move, and migration stays in one zone."
+    },
+    {
+     "head": "One migration behind a Service cost 4 failed requests in 229. Meaning?",
+     "opts": [
+      "No failed requests",
+      "About 3.6 minutes of failures",
+      "About 3.6 seconds of failures"
+     ],
+     "ok": 2,
+     "why": "The failed requests lasted about 3.6 seconds while the Service moved."
+    },
+    {
+     "head": "A 64 GiB VM's migration hits its time limit. What can the customer do?",
+     "opts": [
+      "Reduce workload or raise limit",
+      "Nothing; ROVS forces completion",
+      "Change its storage class"
+     ],
+     "ok": 0,
+     "why": "The settings that would force a migration to finish are off."
+    }
+   ]
+  },
+  {
+   "unit": "m3-u3-node-maintenance-and-updates",
+   "title": "Plan node maintenance",
+   "outcomes": [
+    "Identify who updates the control plane, the add-on, the guests, the workers and ODF.",
+    "Describe how a customer reloads workers safely, one at a time with a drain first.",
+    "Predict what happens to VMs when a worker is drained, reloaded or fails."
+   ],
+   "facts": [
+    {
+     "text": "IBM updates the API server, the cluster's database and the controllers on a regular schedule. The control plane is highly available, and VMs run on the workers, so a control plane update doesn't affect running VMs.",
+     "source": "seller-course/m3-u3-node-maintenance-and-updates.html"
+    },
+    {
+     "text": "The add-on is IBM's managed component that installs and updates the virtualization operators. IBM applies patch updates automatically, with at least a week's notice. The customer doesn't approve them. A minor upgrade is a command against the add-on, and the cluster is upgraded first.",
+     "source": "seller-course/m3-u3-node-maintenance-and-updates.html"
+    },
+    {
+     "text": "The customer patches the operating systems inside its VMs, as it patches a VMware guest. IBM publishes fix packs for the workers, and the customer chooses when each worker is reloaded.",
+     "source": "seller-course/m3-u3-node-maintenance-and-updates.html"
+    },
+    {
+     "text": "ODF is separate. A customer updates it as an add-on, which restarts the storage processes, so plan it like a worker reload.",
+     "source": "seller-course/m3-u3-node-maintenance-and-updates.html"
+    },
+    {
+     "text": "To apply a fix pack to a bare metal worker, the customer reloads it. IBM's description is that a reload deletes the data, reimages the worker and reinstalls Kubernetes with the latest patch version.",
+     "source": "seller-course/m3-u3-node-maintenance-and-updates.html"
+    },
+    {
+     "text": "In three measured reloads, the worker's NVMe drives kept their data. The storage processes on that worker were offline for 26 to 70 minutes, and the data ran on two copies instead of three for that time.",
+     "source": "seller-course/m3-u3-node-maintenance-and-updates.html"
+    },
+    {
+     "text": "If a second worker goes down while the first is still out, only one copy is left, and storage stops serving the data it holds. Two reloads at once on a three-worker cluster leaves one copy, and VMs with data there hang.",
+     "source": "seller-course/m3-u3-node-maintenance-and-updates.html"
+    },
+    {
+     "text": "A self-managed OpenShift cluster has a setting that limits how many workers update at once. ROVS doesn't use it. The customer reloads one worker, waits for storage to report healthy, and then reloads the next.",
+     "source": "seller-course/m3-u3-node-maintenance-and-updates.html"
+    },
+    {
+     "text": "A drain tells the worker's VMs to move or stop, and the worker takes no new ones. The reload itself doesn't drain the worker or wait for live migrations.",
+     "source": "seller-course/m3-u3-node-maintenance-and-updates.html"
+    },
+    {
+     "text": "In one measured run, a fix-pack reload of a worker that ran nine VMs, all able to live migrate, stopped all nine VMs with the worker, and no migration completed. A VM protected by disaster recovery replication was down for 32 minutes, until IBM brought the worker back.",
+     "source": "seller-course/m3-u3-node-maintenance-and-updates.html"
+    },
+    {
+     "text": "A drain moved seven running VMs off a worker in 54 seconds, and every migration succeeded. On a worker with 13 VMs, a drain took 3 minutes 23 seconds. Twelve VMs moved by live migration, and one that was set to be shut down was recreated. After a drain, the customer checks that no VM is left on the worker, then reloads it.",
+     "source": "seller-course/m3-u3-node-maintenance-and-updates.html"
+    },
+    {
+     "text": "Each VM has a setting for what happens when its worker is drained. A VM that is set to migrate but can't, for example because one disk isn't shared, blocks the drain. The move is refused, the drain stalls, and the worker stays closed to new VMs until the customer steps in. The migrate-if-possible setting lets the drain finish, and the VMs that can't move take an outage.",
+     "source": "seller-course/m3-u3-node-maintenance-and-updates.html"
+    },
+    {
+     "text": "A VM that sets nothing follows the cluster-wide setting. One test cluster read migrate, because someone had set it. A second, untouched cluster read shut down, and draining it recreated the VM with no migration. The product's own documentation says the default is to migrate with several workers, so the value isn't the same everywhere. Read it on each cluster.",
+     "source": "seller-course/m3-u3-node-maintenance-and-updates.html"
+    },
+    {
+     "text": "A VM set to be started only by hand is shut down by a drain and stays stopped until someone starts it.",
+     "source": "seller-course/m3-u3-node-maintenance-and-updates.html"
+    },
+    {
+     "text": "When one worker was rebooted twice, a VM set to always run went down for 213 and 229 seconds, about three and a half minutes. It restarted after the worker came back.",
+     "source": "seller-course/m3-u3-node-maintenance-and-updates.html"
+    },
+    {
+     "text": "A VM set to always run isn't moved to another worker by itself when a worker stays down. It stays down until the failed worker's entry is removed from the cluster, and nothing removes it automatically by default. Then it restarts on a healthy worker and boots from its disk, and it hangs if storage has lost copies. VMware HA does this by itself, and nothing on ROVS does that by default.",
+     "source": "seller-course/m3-u3-node-maintenance-and-updates.html"
+    },
+    {
+     "text": "IBM gives a ROVS customer no way to power a worker off, so a worker that stays down couldn't be reproduced.",
+     "source": "seller-course/m3-u3-node-maintenance-and-updates.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "Who patches the API server, and are running VMs affected?",
+     "opts": [
+      "Customer, with VM restarts",
+      "IBM; short outage",
+      "IBM; VMs unaffected"
+     ],
+     "ok": 2,
+     "why": "The control plane is highly available, and VMs run on the workers."
+    },
+    {
+     "head": "Why reload one worker at a time?",
+     "opts": [
+      "Second reload leaves one copy",
+      "Reloads take only minutes",
+      "Storage rebuilds from scratch"
+     ],
+     "ok": 0,
+     "why": "A worker out leaves two copies; a second out leaves one, and storage stops serving."
+    },
+    {
+     "head": "A VM set to migrate has an unshared disk. What does the drain do?",
+     "opts": [
+      "Shuts VM down and finishes",
+      "Stalls, move refused",
+      "Migrates it anyway"
+     ],
+     "ok": 1,
+     "why": "The VM stays put and the worker stays closed until someone steps in."
+    }
+   ]
+  },
+  {
+   "unit": "m4-u1-openshift-data-foundation-on-local-nvme-drives",
+   "title": "Explain where VM disks live",
+   "outcomes": [
+    "Describe where VM disks live on ROVS and what ODF does with the workers' local NVMe drives.",
+    "Predict what a worker failure does to VM disks as copies are lost.",
+    "Explain how much space a customer can safely fill.",
+    "Identify which storage class a VM disk uses and what changes day to day."
+   ],
+   "facts": [
+    {
+     "text": "ROVS stores VM disks on OpenShift Data Foundation, called ODF. It takes the local NVMe drives, fast solid-state drives, inside the bare metal workers and pools them into storage that every worker can use. ODF is built on Ceph, an open-source storage system.",
+     "source": "seller-course/m4-u1-openshift-data-foundation-on-local-nvme-drives.html"
+    },
+    {
+     "text": "The order form has two storage options, ODF and File Storage for VPC, and at least one is required. ODF is pre-selected, with the Advanced plan, local storage and the Performance resource profile. Both are IBM add-ons, so a customer can also enable one after the order.",
+     "source": "seller-course/m4-u1-openshift-data-foundation-on-local-nvme-drives.html"
+    },
+    {
+     "text": "A ROVS cluster doesn't deploy or use VPC Block Storage volumes at all. The only other storage choice on the order form is File Storage for VPC.",
+     "source": "seller-course/m4-u1-openshift-data-foundation-on-local-nvme-drives.html"
+    },
+    {
+     "text": "Because the drives are inside the workers, IBM warns that data can become unavailable when a worker fails. As an approximate comparison, ODF plays the role of vSAN: it pools the hosts' local disks into shared storage, and the storage and the compute fail together.",
+     "source": "seller-course/m4-u1-openshift-data-foundation-on-local-nvme-drives.html"
+    },
+    {
+     "text": "ODF keeps three copies of each piece of data, on three different workers in a single-zone cluster. A write counts as done once the first copy and at least one more have confirmed it. In three zones the three copies go to three different zones, so every write crosses a zone boundary.",
+     "source": "seller-course/m4-u1-openshift-data-foundation-on-local-nvme-drives.html"
+    },
+    {
+     "text": "With three of three copies, everything is normal. With two, I/O carries on and ODF rebuilds the missing copy in the background. With one, ODF stops serving the data it holds, and the VMs with data there hang. With none, that data is lost.",
+     "source": "seller-course/m4-u1-openshift-data-foundation-on-local-nvme-drives.html"
+    },
+    {
+     "text": "One worker in maintenance plus one failure leaves one copy. A three-worker cluster is a test setup for this reason, and IBM's guidance for production is to start with six workers.",
+     "source": "seller-course/m4-u1-openshift-data-foundation-on-local-nvme-drives.html"
+    },
+    {
+     "text": "IBM advises keeping a cluster under about 70% full in normal use. The rest isn't spare capacity. ODF uses it to rebuild copies when a worker goes away.",
+     "source": "seller-course/m4-u1-openshift-data-foundation-on-local-nvme-drives.html"
+    },
+    {
+     "text": "ODF raises an alert at 75% on any one drive. At 85% it sets a near-full flag. At 90% it stops rebuilding data onto that drive. At 95% it marks the drive full, blocks all writes and reports an error.",
+     "source": "seller-course/m4-u1-openshift-data-foundation-on-local-nvme-drives.html"
+    },
+    {
+     "text": "IBM says the usable capacity that the console shows for local storage isn't accurate and can be disregarded. The customer works it out from the drives instead.",
+     "source": "seller-course/m4-u1-openshift-data-foundation-on-local-nvme-drives.html"
+    },
+    {
+     "text": "ODF ships three storage classes. A storage class decides how a disk's data is stored. The virtualization class is \"Tuned for disk I/O patterns such as random reads, writes, and sustained throughput\" and \"Validated for virtualization lifecycle operations such as start, stop, live migration, and snapshots.\" The generic class is \"Not explicitly validated for virtual machine workload operations\" and \"Supported, but not recommended for VM disks.\"",
+     "source": "seller-course/m4-u1-openshift-data-foundation-on-local-nvme-drives.html"
+    },
+    {
+     "text": "The file class is for shared file systems that many container pods use at once. For a VMware admin it is the nearest thing to an NFS datastore.",
+     "source": "seller-course/m4-u1-openshift-data-foundation-on-local-nvme-drives.html"
+    },
+    {
+     "text": "Both block classes offer the same access modes, and live migration works on both. Nothing in a disk's settings tells the two classes apart, so an audit has to look at the class name.",
+     "source": "seller-course/m4-u1-openshift-data-foundation-on-local-nvme-drives.html"
+    },
+    {
+     "text": "A new data disk has to be shared across workers, like the boot disk. One disk that isn't shared stops the whole VM from live migrating.",
+     "source": "seller-course/m4-u1-openshift-data-foundation-on-local-nvme-drives.html"
+    },
+    {
+     "text": "A disk grows while the VM runs. In one test a disk was grown from 30 GiB to 35 GiB, and the new size showed within about 25 seconds, with no restart. Inside the guest, the partition and the file system stayed at the old size until an admin extended them. A disk can't be shrunk.",
+     "source": "seller-course/m4-u1-openshift-data-foundation-on-local-nvme-drives.html"
+    },
+    {
+     "text": "A disk's class and access mode can't be changed. To move a disk to the right class, the admin creates a new disk and copies the data.",
+     "source": "seller-course/m4-u1-openshift-data-foundation-on-local-nvme-drives.html"
+    },
+    {
+     "text": "ROVS doesn't run a Ceph toolbox. Storage health and capacity come from the console, under Storage, Data Foundation, and under Observe, Dashboards.",
+     "source": "seller-course/m4-u1-openshift-data-foundation-on-local-nvme-drives.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "A customer's cluster loses one worker. What does ODF do?",
+     "opts": [
+      "Carries on from two copies",
+      "Stops all writes",
+      "Restores from IBM's backups"
+     ],
+     "ok": 0,
+     "why": "It rebuilds the third copy in the background."
+    },
+    {
+     "head": "How far should a customer trust the console's usable capacity?",
+     "opts": [
+      "Fully, after three copies",
+      "Not for planning",
+      "After 70% full"
+     ],
+     "ok": 1,
+     "why": "IBM says to disregard it; the customer works it out from the drives."
+    },
+    {
+     "head": "Which ODF class suits one file system many pods mount?",
+     "opts": [
+      "The virtualization class",
+      "The generic block class",
+      "The file class"
+     ],
+     "ok": 2,
+     "why": "The virtualization class is for VM disks."
+    }
+   ]
+  },
+  {
+   "unit": "m4-u2-snapshots-and-clones",
+   "title": "Explain snapshots and clones",
+   "outcomes": [
+    "Describe what a snapshot holds and what a restore needs.",
+    "Explain why a snapshot isn't a backup.",
+    "Describe how new VMs are cloned from a golden image.",
+    "Predict how File Storage for VPC and disaster recovery change what a customer can expect."
+   ],
+   "facts": [
+    {
+     "text": "A snapshot is a point-in-time copy of a VM's disks, made by the storage. A customer takes one before a change, such as a patch, so it can go back.",
+     "source": "seller-course/m4-u2-snapshots-and-clones.html"
+    },
+    {
+     "text": "A snapshot holds the VM's disks and not its memory, and a restore also returns the VM's settings. A restore doesn't bring back running programs, as a VMware snapshot with memory can.",
+     "source": "seller-course/m4-u2-snapshots-and-clones.html"
+    },
+    {
+     "text": "On a small, mostly empty test disk a snapshot was ready in 3.5 seconds, and a restore finished in 2.4 seconds. The time grows with the data written since the last checkpoint, so a customer should time its own.",
+     "source": "seller-course/m4-u2-snapshots-and-clones.html"
+    },
+    {
+     "text": "A snapshot is crash-consistent by default, like a power cut. If the guest agent runs inside the VM, the guest's file systems are frozen first, and the snapshot is application-consistent.",
+     "source": "seller-course/m4-u2-snapshots-and-clones.html"
+    },
+    {
+     "text": "IBM says snapshots are supported on ROVS but limited by storage capacity.",
+     "source": "seller-course/m4-u2-snapshots-and-clones.html"
+    },
+    {
+     "text": "A ROVS restore needs the VM stopped first. A VMware admin can revert a running VM.",
+     "source": "seller-course/m4-u2-snapshots-and-clones.html"
+    },
+    {
+     "text": "Red Hat's 4.21 documentation says: \"You can only restore from an offline VM snapshot.\" A snapshot taken while the VM ran isn't a restore source. A backup routine that only snapshots running VMs produces snapshots it can't restore, and nothing says so until someone tries.",
+     "source": "seller-course/m4-u2-snapshots-and-clones.html"
+    },
+    {
+     "text": "In a test, a file was written, snapshotted, then deleted. After the restore it was back and its checksum matched. The VM's CPU, memory and network settings return to the snapshot's too.",
+     "source": "seller-course/m4-u2-snapshots-and-clones.html"
+    },
+    {
+     "text": "A snapshot sits on the same ODF storage as the VM it protects, and ODF sits on the same workers. A failure that takes the storage takes the VM and its snapshots together. A snapshot is for rolling back a mistake.",
+     "source": "seller-course/m4-u2-snapshots-and-clones.html"
+    },
+    {
+     "text": "Whatever a customer chooses for backup, at least one copy has to leave the cluster, and leave the region. A backup in the same region doesn't survive the event that most disaster recovery plans are written for.",
+     "source": "seller-course/m4-u2-snapshots-and-clones.html"
+    },
+    {
+     "text": "A VMware snapshot is a chain of difference files, and its performance drops as the chain grows. A ROVS snapshot is independent, so there is no chain. A VMware snapshot can include memory, and a ROVS snapshot can't. A VMware VM can be running during a revert, and a ROVS VM has to be stopped.",
+     "source": "seller-course/m4-u2-snapshots-and-clones.html"
+    },
+    {
+     "text": "The golden image is a sealed operating system disk that is imported once, and kept up to date from a container registry on a schedule. A pointer, called a data source, names the current version. It is roughly the equivalent of a content library in vCenter.",
+     "source": "seller-course/m4-u2-snapshots-and-clones.html"
+    },
+    {
+     "text": "Every new VM gets its own copy of the golden disk, so changes inside one VM never reach another. On the virtualization storage class the clone is made by the storage, from a snapshot, and it is close to instant. In one test a 30 GiB boot disk was ready in 2 seconds, and a 30 GiB clone of a custom image took about 40 seconds.",
+     "source": "seller-course/m4-u2-snapshots-and-clones.html"
+    },
+    {
+     "text": "When the golden image is updated, VMs that already run keep their own clones. Only VMs created afterwards get the new image.",
+     "source": "seller-course/m4-u2-snapshots-and-clones.html"
+    },
+    {
+     "text": "If the customer chose File Storage for VPC instead of ODF, IBM's pages disagree: one storage comparison says snapshots and cloning aren't supported, and another says support differs from ODF. In a test, a VM snapshot and restore worked, and so did a clone from one File Storage disk to another, once the storage driver had an extra IBM Cloud access role. IBM also limits file snapshots to one a minute for each file share, which can delay making several VMs from the same boot disk at once.",
+     "source": "seller-course/m4-u2-snapshots-and-clones.html"
+    },
+    {
+     "text": "A VM whose disk came from the golden-image clone can't be protected by ODF Regional DR until the clone is flattened into an independent disk.",
+     "source": "seller-course/m4-u2-snapshots-and-clones.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "What does a snapshot hold?",
+     "opts": [
+      "Disks and memory",
+      "The VM's disks only",
+      "All VMs in the project"
+     ],
+     "ok": 1,
+     "why": "A snapshot has no memory state; a restore also returns settings."
+    },
+    {
+     "head": "Why aren't nightly snapshots a backup?",
+     "opts": [
+      "They're too large to keep",
+      "Can't run on running VMs",
+      "They share the VM's storage"
+     ],
+     "ok": 2,
+     "why": "One loss takes both the VM and its snapshots."
+    },
+    {
+     "head": "The golden image is updated. What happens to ten running VMs?",
+     "opts": [
+      "Nothing; own clones",
+      "They update at restart",
+      "All ten shut down"
+     ],
+     "ok": 0,
+     "why": "Each has its own clone. Only new VMs get the new image."
+    }
+   ]
+  },
+  {
+   "unit": "m4-u3-how-fast-the-storage-is-and-what-tunes-it",
+   "title": "Explain storage speed",
+   "outcomes": [
+    "Explain why a write to a VM disk costs more than a read.",
+    "Identify what a customer can and can't tune for disk performance on ROVS.",
+    "Describe how a customer measures its own storage against its vSphere VM."
+   ],
+   "facts": [
+    {
+     "text": "Every write to a VM disk is stored on three different drives before it counts as done. A read comes from one.",
+     "source": "seller-course/m4-u3-how-fast-the-storage-is-and-what-tunes-it.html"
+    },
+    {
+     "text": "The write isn't acknowledged until the first copy and at least one more have confirmed it. A 4 KB write from the guest becomes three 4 KB writes. That is called write amplification.",
+     "source": "seller-course/m4-u3-how-fast-the-storage-is-and-what-tunes-it.html"
+    },
+    {
+     "text": "A read is served by one drive, the one that holds the primary copy, so read latency is close to one access to an NVMe drive.",
+     "source": "seller-course/m4-u3-how-fast-the-storage-is-and-what-tunes-it.html"
+    },
+    {
+     "text": "The copies travel between workers over the cluster's network, so each write also crosses the network. A customer can't change the worker network layout on ROVS, because IBM fixes the network settings.",
+     "source": "seller-course/m4-u3-how-fast-the-storage-is-and-what-tunes-it.html"
+    },
+    {
+     "text": "In one test, the same class had two 20 GiB disks, one in Block mode and one in Filesystem mode. Filesystem mode gave more read operations a second on a small random test: 63,110 against 47,411. Block mode is still the right choice for VM disks on this class, because it is the class default and Block mode is what lets a VM live migrate, not because it is faster.",
+     "source": "seller-course/m4-u3-how-fast-the-storage-is-and-what-tunes-it.html"
+    },
+    {
+     "text": "A 4-vCPU VM with four busy disks gave 65,053 operations a second in total. After the I/O thread setting was switched to automatic and the VM restarted, it gave about 97,000. With one busy disk the same change made no clear difference. By default a VM has no dedicated I/O thread.",
+     "source": "seller-course/m4-u3-how-fast-the-storage-is-and-what-tunes-it.html"
+    },
+    {
+     "text": "The ODF resource profile is the setting for how much CPU and memory ODF reserves for storage. Switching from Performance to Balanced gave about 20% fewer read operations a second, and the slowest 1% of reads took about seven times longer: 22.9 ms against 3.3 ms. It was one VM and one disk.",
+     "source": "seller-course/m4-u3-how-fast-the-storage-is-and-what-tunes-it.html"
+    },
+    {
+     "text": "In the console, Configure performance in the Actions menu of the Storage cluster page changes the profile. Performance mode needs 129 CPUs and 264 GiB for 24 storage processes. Balanced mode needs 72 CPUs and 177 GiB, and lean mode needs 56 CPUs and 135 GiB. Performance is the profile that ROVS selects by default. Every change restarts the storage processes.",
+     "source": "seller-course/m4-u3-how-fast-the-storage-is-and-what-tunes-it.html"
+    },
+    {
+     "text": "The per-VM settings a customer can tune are the I/O thread setting, the disk type and the cache settings, which are fields in the customer's own VM definition.",
+     "source": "seller-course/m4-u3-how-fast-the-storage-is-and-what-tunes-it.html"
+    },
+    {
+     "text": "A vSphere admin can cap a virtual disk's operations a second. No supported way was found on ROVS. The disk has no such field, and no Red Hat or IBM page says the ODF console sets one. To keep a noisy workload from its neighbors, the customer gives it its own disks or its own cluster, with capacity sized for it.",
+     "source": "seller-course/m4-u3-how-fast-the-storage-is-and-what-tunes-it.html"
+    },
+    {
+     "text": "IBM and Red Hat publish no expected figures for operations a second. The speed depends on the hardware, the ODF version and the workload. The customer compares its ROVS VM with its own vSphere VM, using the same four tests on both and changing only the disk.",
+     "source": "seller-course/m4-u3-how-fast-the-storage-is-and-what-tunes-it.html"
+    },
+    {
+     "text": "Test 1 uses small blocks, 32 requests in flight and 70% reads. Tests 2 and 3 send one request at a time, and measure latency, including the slowest 1%. Test 4 reads large blocks in sequence.",
+     "source": "seller-course/m4-u3-how-fast-the-storage-is-and-what-tunes-it.html"
+    },
+    {
+     "text": "The tool is called fio, and it runs inside the VM. Run each test three times, with the same block size, depth, runtime and disk size on both platforms. Write the whole disk once before the read tests.",
+     "source": "seller-course/m4-u3-how-fast-the-storage-is-and-what-tunes-it.html"
+    },
+    {
+     "text": "The write tests destroy the data on the disk they run against. Use a new, empty data disk, never the root disk, and check the disk's name first.",
+     "source": "seller-course/m4-u3-how-fast-the-storage-is-and-what-tunes-it.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "Why does a write cost more than a read?",
+     "opts": [
+      "Writes use slower drives",
+      "Reads cached in the VM",
+      "Each write stored three times"
+     ],
+     "ok": 2,
+     "why": "A write is stored on three drives; a read is served by one."
+    },
+    {
+     "head": "A customer runs write tests on a VM's root disk. Result?",
+     "opts": [
+      "Data is destroyed",
+      "Existing data is left alone",
+      "Test refused without a snapshot"
+     ],
+     "ok": 0,
+     "why": "The tests write to the raw disk, so they need a new, empty data disk."
+    },
+    {
+     "head": "What do Balanced versus Performance profiles show?",
+     "opts": [
+      "Nothing changed, same reads",
+      "Fewer reads, much slower tail",
+      "Lower latency, same reads"
+     ],
+     "ok": 1,
+     "why": "About 20% fewer reads a second; slowest 1% went from 3.3 ms to 22.9 ms."
+    }
+   ]
+  },
+  {
+   "unit": "m5-u1-three-ways-to-connect-vms",
+   "title": "Choose a VM network",
+   "outcomes": [
+    "Name the three networks a VM can use on ROVS and say what each gives a customer and takes away.",
+    "Explain why a Layer 3 network isn't for VMs.",
+    "Predict which network a customer's needs point to, including keeping an address when migrating from VMware."
+   ],
+   "facts": [
+    {
+     "text": "A VM joins the cluster's own default network. Every pod and VM joins it. The VM doesn't get an address on a subnet in the customer's VPC from it.",
+     "source": "seller-course/m5-u1-three-ways-to-connect-vms.html"
+    },
+    {
+     "text": "An administrator defines an extra network once for the whole cluster. The tutorial chapters call this a ClusterUserDefinedNetwork, or CUDN. It then appears in every project the administrator selects. A UserDefinedNetwork, or UDN, is the same idea for a single project. A project is the OpenShift word for a group of VMs and other objects that one team owns.",
+     "source": "seller-course/m5-u1-three-ways-to-connect-vms.html"
+    },
+    {
+     "text": "A secondary network is an extra interface next to the default one. A primary network replaces the default network for the VMs in a project.",
+     "source": "seller-course/m5-u1-three-ways-to-connect-vms.html"
+    },
+    {
+     "text": "A localnet network connects a VM to a VPC subnet. A Layer 2 network is one private segment that spans all workers, so its VMs behave as if they share one switch. A Layer 3 network gives each worker its own address range.",
+     "source": "seller-course/m5-u1-three-ways-to-connect-vms.html"
+    },
+    {
+     "text": "Red Hat says OpenShift Virtualization supports only the Layer 2 and localnet shapes. On a Layer 3 network a VM's address comes from the range of the worker it runs on, so a VM that live-migrates to another worker lands in a different range and needs a new address.",
+     "source": "seller-course/m5-u1-three-ways-to-connect-vms.html"
+    },
+    {
+     "text": "A VM on a localnet network behaves like any other server on that subnet. The VPC does the routing. Other VPC resources reach the VM directly. An on-premises network reaches it through Transit Gateway or Direct Link without extra routes, because the VM's address is a VPC address. The customer chooses the VM's address.",
+     "source": "seller-course/m5-u1-three-ways-to-connect-vms.html"
+    },
+    {
+     "text": "In-cluster network policy doesn't cover a localnet interface. The VPC security group on the VM's virtual network interface (VNI) controls the traffic instead. The VNI belongs to one zone, so the VM stays in that zone.",
+     "source": "seller-course/m5-u1-three-ways-to-connect-vms.html"
+    },
+    {
+     "text": "A NetworkPolicy covers a pod's primary network, which is the default network. Localnet is always a secondary network, so the policy doesn't see it.",
+     "source": "seller-course/m5-u1-three-ways-to-connect-vms.html"
+    },
+    {
+     "text": "A secondary Layer 2 network is a private segment. All VMs on it talk to each other across all workers. Nothing on it reaches the VPC, the internet or the customer's data center unless the customer adds a path. The segment needs no VPC resources, no VNI and no VLAN attachment, and a VM live-migrates without anything moving with it.",
+     "source": "seller-course/m5-u1-three-ways-to-connect-vms.html"
+    },
+    {
+     "text": "Ways out of a secondary Layer 2 segment are a second interface on a localnet network, which needs a VNI for each VM, a router pod between the segment and a localnet network, which is a single point of failure that the customer owns, or a primary Layer 2 network.",
+     "source": "seller-course/m5-u1-three-ways-to-connect-vms.html"
+    },
+    {
+     "text": "A VM whose only interface is on a secondary Layer 2 segment can't use the cluster's DNS service or install packages at first boot. And \"no path out\" isn't \"protected\": every project that the network selects shares one flat segment with no filtering. A NetworkPolicy doesn't cover that interface, and the segment isn't a security boundary.",
+     "source": "seller-course/m5-u1-three-ways-to-connect-vms.html"
+    },
+    {
+     "text": "A primary Layer 2 network replaces the default network. The cluster hands the VM its address, and the address stays for the life of the VM. NetworkPolicy works on the VM's main interface. A VM on this network reaches the VPC when the cluster advertises the network's address range and the VPC has routes to it. That takes more setup than localnet.",
+     "source": "seller-course/m5-u1-three-ways-to-connect-vms.html"
+    },
+    {
+     "text": "The Migration Toolkit for Virtualization, MTV, keeps a VMware VM's address only on a primary Layer 2 network. The setting is called Preserve static IPs. It needs the source VM powered on and the VMware guest tools running in it. On localnet and on secondary Layer 2 networks, a migrated VM gets a new address.",
+     "source": "seller-course/m5-u1-three-ways-to-connect-vms.html"
+    },
+    {
+     "text": "A project can join a primary network only when someone creates the project. An existing project can't be switched. Decide this before the migration plan is written.",
+     "source": "seller-course/m5-u1-three-ways-to-connect-vms.html"
+    },
+    {
+     "text": "One cluster can run all three networks in different projects. The choice is per workload. As an approximate mapping for orientation, not an IBM statement, localnet is like a port group backed by a VLAN, and a secondary Layer 2 network is like an NSX overlay segment.",
+     "source": "seller-course/m5-u1-three-ways-to-connect-vms.html"
+    },
+    {
+     "text": "Localnet inherits VPC routing, Transit Gateway and Direct Link and needs the least new setup. The costs are no in-cluster policy on that interface, one zone, and a new address for each migrated VM.",
+     "source": "seller-course/m5-u1-three-ways-to-connect-vms.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "A VM's only interface is on a secondary Layer 2 network. What can it reach?",
+     "opts": [
+      "Same-segment VMs only",
+      "Subnets in the customer's VPC",
+      "The internet, by default route"
+     ],
+     "ok": 0,
+     "why": "No route to VPC subnets, the internet or on-premises without extra setup."
+    },
+    {
+     "head": "Which needs no VPC resources at all?",
+     "opts": [
+      "Localnet network",
+      "Secondary Layer 2 network",
+      "Advertised primary Layer 2"
+     ],
+     "ok": 1,
+     "why": "Localnet needs a VNI and a VLAN attachment; advertised primary Layer 2 needs routes."
+    },
+    {
+     "head": "Default plus localnet interface. Which does NetworkPolicy cover?",
+     "opts": [
+      "Both interfaces",
+      "Only the localnet interface",
+      "Only the default network"
+     ],
+     "ok": 2,
+     "why": "A NetworkPolicy covers a pod's primary network, and localnet is secondary."
+    }
+   ]
+  },
+  {
+   "unit": "m5-u2-a-vm-with-a-real-vpc-address-and-what-happens-when-it-moves",
+   "title": "Give a VM a VPC address",
+   "outcomes": [
+    "Describe what a customer sets up to give a VM an address on its VPC subnet.",
+    "Predict what happens to the address when a VM moves between workers, between zones or from VMware.",
+    "Identify the two settings that most often cut a VM off.",
+    "Explain how a localnet VM is reached from the VPC, the data center and the internet."
+   ],
+   "facts": [
+    {
+     "text": "A VM gets a VPC address through a short chain. The customer creates the VPC end and the cluster-side network, called a localnet network, which attaches the VM to the subnet. IBM builds the part in between.",
+     "source": "seller-course/m5-u2-a-vm-with-a-real-vpc-address-and-what-happens-when-it-moves.html"
+    },
+    {
+     "text": "A VNI, a virtual network interface, is the VPC-side identity of the VM's interface. It lives on a subnet and holds a private address, a MAC address and security groups.",
+     "source": "seller-course/m5-u2-a-vm-with-a-real-vpc-address-and-what-happens-when-it-moves.html"
+    },
+    {
+     "text": "A VLAN attachment connects the VNI to the cluster on a VLAN ID, a number that tags this network's traffic. The localnet network on the cluster side must use the same number. The console accepts 1 to 500, and IBM's localnet page narrows the range to 2 to 500.",
+     "source": "seller-course/m5-u2-a-vm-with-a-real-vpc-address-and-what-happens-when-it-moves.html"
+    },
+    {
+     "text": "When IBM builds a worker, it creates two VNIs on it, and the virtualization add-on builds the virtual switch that carries VM traffic. The customer reads them and leaves them alone. IBM says any change to those two VNIs is unsupported and can break the cluster's connectivity. A standard OpenShift cluster needs an administrator to build the switch and bridge mapping.",
+     "source": "seller-course/m5-u2-a-vm-with-a-real-vpc-address-and-what-happens-when-it-moves.html"
+    },
+    {
+     "text": "The customer can hold an address on the subnet before the VM exists, so it knows the VM's address in advance.",
+     "source": "seller-course/m5-u2-a-vm-with-a-real-vpc-address-and-what-happens-when-it-moves.html"
+    },
+    {
+     "text": "In the IBM Cloud console, VNI attachments in the cluster's left menu lists the VNIs attached to the cluster, and the Attach VNIs button adds one. The customer chooses the subnet first. On the VM's Network tab, the Network column shows the localnet network, and the Type is Bridge, which puts the VM on the subnet as itself, with no address translation.",
+     "source": "seller-course/m5-u2-a-vm-with-a-real-vpc-address-and-what-happens-when-it-moves.html"
+    },
+    {
+     "text": "A pinned attachment ties the VNI to one worker. A floating attachment belongs to the whole cluster and follows the VM between workers in the same zone. With a pinned attachment, a VM that moves loses its VNI. Neither kind moves between zones.",
+     "source": "seller-course/m5-u2-a-vm-with-a-real-vpc-address-and-what-happens-when-it-moves.html"
+    },
+    {
+     "text": "A new VPC security group starts empty. A group with no rules drops all traffic in both directions. The VM boots and takes its address, and then it can't reach its own subnet gateway. A public gateway is for reaching the internet and doesn't affect the local gateway.",
+     "source": "seller-course/m5-u2-a-vm-with-a-real-vpc-address-and-what-happens-when-it-moves.html"
+    },
+    {
+     "text": "A live migration to another worker in the same zone keeps the address if the VNI is floating. A move to another zone needs the VM shut down first, because a VNI can't move between zones.",
+     "source": "seller-course/m5-u2-a-vm-with-a-real-vpc-address-and-what-happens-when-it-moves.html"
+    },
+    {
+     "text": "On localnet the migration tool, the Migration Toolkit for Virtualization, doesn't keep addresses, so each VM gets a new one. Preserve static IPs works only on a primary Layer 2 network, and only when the source VM is powered on and runs the VMware guest tools. A customer that must keep addresses and also wants VPC addresses has to choose, or split the estate.",
+     "source": "seller-course/m5-u2-a-vm-with-a-real-vpc-address-and-what-happens-when-it-moves.html"
+    },
+    {
+     "text": "A new address means the customer updates DNS, firewall rules, licence bindings and anything else with a hard-coded address. Plan that work before the migration, and size it for every VM.",
+     "source": "seller-course/m5-u2-a-vm-with-a-real-vpc-address-and-what-happens-when-it-moves.html"
+    },
+    {
+     "text": "Other VPC resources reach a localnet VM directly, subject to the security group on its VNI.",
+     "source": "seller-course/m5-u2-a-vm-with-a-real-vpc-address-and-what-happens-when-it-moves.html"
+    },
+    {
+     "text": "Connecting a VPC to a Transit Gateway announces all of the VPC's address ranges, called prefixes. The VM's address sits inside one, so the customer adds no route for it. When a data center must reach several VPCs, the usual design binds the Direct Link gateway to a Transit Gateway. A VM on a Layer 2 network is different: its range exists only inside the cluster, and the VPC needs a custom route.",
+     "source": "seller-course/m5-u2-a-vm-with-a-real-vpc-address-and-what-happens-when-it-moves.html"
+    },
+    {
+     "text": "The internet reaches a localnet VM through a floating IP on the VNI, or a public gateway on the subnet for outbound traffic.",
+     "source": "seller-course/m5-u2-a-vm-with-a-real-vpc-address-and-what-happens-when-it-moves.html"
+    },
+    {
+     "text": "A connection also advertises address prefixes that have no subnet in them. The customer audits its VPC's prefixes before connecting, because an unused prefix can collide with a range on-premises.",
+     "source": "seller-course/m5-u2-a-vm-with-a-real-vpc-address-and-what-happens-when-it-moves.html"
+    },
+    {
+     "text": "An address on its own proves nothing. VPC DHCP can still answer when the VLAN numbers on the two sides differ. A ping to the subnet gateway proves the chain. The localnet network hands out nothing itself: the VM asks by DHCP with the VNI's MAC address, or the guest is configured with the reserved address.",
+     "source": "seller-course/m5-u2-a-vm-with-a-real-vpc-address-and-what-happens-when-it-moves.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "A localnet VM must move to another zone. What happens?",
+     "opts": [
+      "Live migration works",
+      "Shut down first",
+      "It takes a new address"
+     ],
+     "ok": 1,
+     "why": "A floating VNI follows the VM only within one zone."
+    },
+    {
+     "head": "How does a localnet VM get its address?",
+     "opts": [
+      "Cluster pool the customer defines",
+      "Migration tool copies it",
+      "VPC DHCP or set address"
+     ],
+     "ok": 2,
+     "why": "The localnet network hands out nothing; the VM asks the VPC."
+    },
+    {
+     "head": "A VM shows its reserved address. Does that prove the path works?",
+     "opts": [
+      "No; test with traffic",
+      "Yes, the address proves it",
+      "Yes, but only if floating"
+     ],
+     "ok": 0,
+     "why": "VPC DHCP can answer even when VLAN IDs differ; a ping proves the chain."
+    }
+   ]
+  },
+  {
+   "unit": "m5-u3-the-fixed-mtu-settings-and-why-they-matter",
+   "title": "Explain the MTU on ROVS",
+   "outcomes": [
+    "State the two fixed packet sizes on a ROVS cluster and explain the 100-byte difference.",
+    "Predict which interface of a VM gets which size.",
+    "Answer a customer who asks to change the MTU, including during a VMware migration.",
+    "Identify what a proposal states and what the customer asks IBM first."
+   ],
+   "facts": [
+    {
+     "text": "MTU, the maximum transmission unit, is the largest packet an interface carries, counted in bytes. Many networks use 1500. ROVS uses much larger packets.",
+     "source": "seller-course/m5-u3-the-fixed-mtu-settings-and-why-they-matter.html"
+    },
+    {
+     "text": "The workers' network interfaces carry packets up to 9000 bytes.",
+     "source": "seller-course/m5-u3-the-fixed-mtu-settings-and-why-they-matter.html"
+    },
+    {
+     "text": "The overlay is a virtual network that runs on top of the workers' real network. The cluster's network software, OVN, uses it for the default network and for Layer 2 networks at 8900. The overlay wraps every packet in a tunnel header called Geneve, and the header takes the 100-byte difference. A VM on the overlay sees 8900, not 9000.",
+     "source": "seller-course/m5-u3-the-fixed-mtu-settings-and-why-they-matter.html"
+    },
+    {
+     "text": "Two ROVS clusters built independently showed the same two numbers. In a test, the largest packet that crossed between two VMs on the overlay carried 8872 bytes of data, which is 8900 minus 28 bytes of headers.",
+     "source": "seller-course/m5-u3-the-fixed-mtu-settings-and-why-they-matter.html"
+    },
+    {
+     "text": "A localnet network joins the worker's 9000-byte network directly with no tunnel, so it doesn't lose the 100 bytes. The network definition names 9000, and a localnet VM's interface read 9000.",
+     "source": "seller-course/m5-u3-the-fixed-mtu-settings-and-why-they-matter.html"
+    },
+    {
+     "text": "A Layer 2 overlay's definition names no size, and the interface takes the cluster's value, 8900. A VM with one localnet interface and one overlay interface shows 9000 on one and 8900 on the other. That is expected, and neither value should be changed.",
+     "source": "seller-course/m5-u3-the-fixed-mtu-settings-and-why-they-matter.html"
+    },
+    {
+     "text": "IBM sets both values when it builds the cluster and says they must not be changed. IBM's limits page lists the MTU with the other fixed settings: the only network plug-in is OVN-Kubernetes, and the MTU is pre-set.",
+     "source": "seller-course/m5-u3-the-fixed-mtu-settings-and-why-they-matter.html"
+    },
+    {
+     "text": "Guides written for standard clusters often set a VM's MTU to 1400. That number belongs to a cluster with a standard-size underlay, the real network beneath the overlay. ROVS's underlay isn't 1500 bytes, so the chapter advises against forcing a smaller value inside guests.",
+     "source": "seller-course/m5-u3-the-fixed-mtu-settings-and-why-they-matter.html"
+    },
+    {
+     "text": "Advice for Ceph, the storage system under ODF, to separate its public and cluster networks doesn't apply on ROVS. Network layout, including the MTU, isn't something the customer tunes to speed up storage.",
+     "source": "seller-course/m5-u3-the-fixed-mtu-settings-and-why-they-matter.html"
+    },
+    {
+     "text": "The migration tool, the Migration Toolkit for Virtualization, has a setting for the network that carries the VM data. The MTU of the VMware migration network has to match the MTU of the cluster's transfer network. The cluster's value can't change, so any adjustment is made on the VMware side.",
+     "source": "seller-course/m5-u3-the-fixed-mtu-settings-and-why-they-matter.html"
+    },
+    {
+     "text": "A larger packet size isn't the same as higher throughput. In one test, between two pods on the same worker, the default network carried 58.3 Gbit/s and a Layer 2 secondary network about 20 Gbit/s. That was one cluster, one worker and one network connection, so treat it as a direction and measure the customer's own workload.",
+     "source": "seller-course/m5-u3-the-fixed-mtu-settings-and-why-they-matter.html"
+    },
+    {
+     "text": "A proposal states the two values as fixed: ROVS fixes the packet size at 9000 on the workers and 8900 on the overlay, and IBM doesn't allow a change. The order form has no packet size setting, and ROVS doesn't use 1500.",
+     "source": "seller-course/m5-u3-the-fixed-mtu-settings-and-why-they-matter.html"
+    },
+    {
+     "text": "The course has no measured result for how packet size behaves on a path through a VPN or Direct Link to the customer's own network. Ask IBM before promising a customer that large packets cross that path unchanged.",
+     "source": "seller-course/m5-u3-the-fixed-mtu-settings-and-why-they-matter.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "What accounts for the 100-byte difference?",
+     "opts": [
+      "IBM's management traffic reserve",
+      "Security group overhead",
+      "The Geneve header"
+     ],
+     "ok": 2,
+     "why": "The overlay wraps each packet in a tunnel header taken from the 9000 bytes."
+    },
+    {
+     "head": "Which VM network keeps the full 9000 bytes?",
+     "opts": [
+      "Localnet",
+      "Layer 2 overlay",
+      "Default network"
+     ],
+     "ok": 0,
+     "why": "Localnet has no tunnel. The default and Layer 2 overlay both read 8900."
+    },
+    {
+     "head": "Can a customer tune the MTU to speed up storage?",
+     "opts": [
+      "Yes, raise overlay to 9000",
+      "No, not a tuning lever",
+      "Yes, only at order time"
+     ],
+     "ok": 1,
+     "why": "The MTU is pre-set and must not be changed."
+    }
+   ]
+  },
+  {
+   "unit": "m6-u1-who-is-responsible-for-which-operator",
+   "title": "Who is responsible for each operator",
+   "outcomes": [
+    "Identify the three operators the add-on installs and updates, and why a customer can't install, disable or configure them.",
+    "Describe how the add-on's patch updates and version upgrades work.",
+    "Explain how a customer tells whose an operator is, and who is responsible for operators it adds."
+   ],
+   "facts": [
+    {
+     "text": "An operator is software that installs and runs one product inside an OpenShift cluster. On ROVS, the IBM-managed virtualization add-on installs three of them when the cluster is created.",
+     "source": "seller-course/m6-u1-who-is-responsible-for-which-operator.html"
+    },
+    {
+     "text": "OpenShift Virtualization is the part that runs the VMs. NMState sets up the network on the bare metal servers. Node Maintenance clears a server of running VMs before someone works on it.",
+     "source": "seller-course/m6-u1-who-is-responsible-for-which-operator.html"
+    },
+    {
+     "text": "The customer can't install these three from OperatorHub, the catalog of operators in the console. IBM blocks it, and a policy on the cluster refuses to create them unless they carry the add-on's label.",
+     "source": "seller-course/m6-u1-who-is-responsible-for-which-operator.html"
+    },
+    {
+     "text": "As a rough comparison, OpenShift Virtualization is roughly the hypervisor, and Node Maintenance is roughly maintenance mode.",
+     "source": "seller-course/m6-u1-who-is-responsible-for-which-operator.html"
+    },
+    {
+     "text": "The add-on is on from creation, it can't be turned off, and it has no settings. The console has no option to turn it off, and the command to do it returns an error. IBM says that disabling is \"not supported on Virtualization Service clusters (Phase 1)\", and IBM publishes nothing about a later phase.",
+     "source": "seller-course/m6-u1-who-is-responsible-for-which-operator.html"
+    },
+    {
+     "text": "A customer who wants a cluster without the virtualization stack orders a standard OpenShift cluster instead. If a customer's checklist says \"configure the add-on\", there is nothing to configure.",
+     "source": "seller-course/m6-u1-who-is-responsible-for-which-operator.html"
+    },
+    {
+     "text": "The add-on's operators update automatically, so the customer doesn't approve a patch and can't put it off for good. IBM tells the customer at least one week before it rolls a patch out to production.",
+     "source": "seller-course/m6-u1-who-is-responsible-for-which-operator.html"
+    },
+    {
+     "text": "When a customer upgrades its cluster, the cluster goes first and then the add-on. An add-on at version n works with clusters at versions n and n+1, so a cluster that's one version ahead is still inside the supported range while the add-on catches up. IBM recommends bringing the add-on version up to match the cluster.",
+     "source": "seller-course/m6-u1-who-is-responsible-for-which-operator.html"
+    },
+    {
+     "text": "Only the three add-on operators are blocked. Anything else a customer installs from OperatorHub is theirs: they install it, update it, watch it and repair it.",
+     "source": "seller-course/m6-u1-who-is-responsible-for-which-operator.html"
+    },
+    {
+     "text": "That includes the Migration Toolkit for Virtualization. IBM doesn't install it, and its own subscription can upgrade it later, so the customer is responsible for it from the day it's installed. OADP and Veeam Kasten, the backup tools, are the same.",
+     "source": "seller-course/m6-u1-who-is-responsible-for-which-operator.html"
+    },
+    {
+     "text": "The storage, OpenShift Data Foundation, is neither group. It comes with its own IBM add-on, and the customer chooses it when ordering the cluster.",
+     "source": "seller-course/m6-u1-who-is-responsible-for-which-operator.html"
+    },
+    {
+     "text": "Every operator the add-on installs carries a label that names the add-on, and the operators it installed came from IBM's own catalog. An operator without that label was installed by a person, so it's the customer's. The installed list shows both kinds, so it can't settle the question.",
+     "source": "seller-course/m6-u1-who-is-responsible-for-which-operator.html"
+    },
+    {
+     "text": "IBM's runbook for Regional DR lists OADP and others as optional operators, and says: \"You are responsible for managing these operators, including but not limited to updating, monitoring, recovery, and re-installation.\"",
+     "source": "seller-course/m6-u1-who-is-responsible-for-which-operator.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "A checklist says configure the add-on, then install NMState. Verdict?",
+     "opts": [
+      "Neither; add-on does both",
+      "Do both, in order",
+      "Configure, skip the install"
+     ],
+     "ok": 0,
+     "why": "The add-on has no settings, and IBM blocks installing NMState from OperatorHub."
+    },
+    {
+     "head": "Which does IBM install and update for a ROVS customer?",
+     "opts": [
+      "The Migration Toolkit",
+      "Node Maintenance",
+      "The OADP operator"
+     ],
+     "ok": 1,
+     "why": "It's one of the add-on's three operators; the others are the customer's."
+    },
+    {
+     "head": "Who updates and reinstalls OADP in a Regional DR setup?",
+     "opts": [
+      "IBM, as the service owner",
+      "Red Hat, as the publisher",
+      "The customer"
+     ],
+     "ok": 2,
+     "why": "IBM's runbook says the customer is responsible for these operators."
+    }
+   ]
+  },
+  {
+   "unit": "m6-u2-what-the-migration-toolkit-does-and-how-a-migration-is-planned",
+   "title": "Plan a VMware migration",
+   "outcomes": [
+    "Explain what the Migration Toolkit for Virtualization does and which sources it can migrate.",
+    "Name the three things a customer sets up before a migration.",
+    "Describe the four parts of a migration plan.",
+    "Compare cold and warm migrations and predict whether a migrated VM keeps its address."
+   ],
+   "facts": [
+    {
+     "text": "The Migration Toolkit for Virtualization, MTV for short, is a Red Hat operator. The console menu calls it \"Migration for Virtualization\". It connects to the customer's vCenter, lists the VMs, copies their disks, converts each VM so it runs on OpenShift Virtualization, and starts it.",
+     "source": "seller-course/m6-u2-what-the-migration-toolkit-does-and-how-a-migration-is-planned.html"
+    },
+    {
+     "text": "It isn't vMotion, which moves a running VM unchanged. The toolkit talks to vCenter, so it reaches VMware and nothing else. It has no path for physical servers. The tutorial points to RackWare RMM for Hyper-V, Nutanix, physical servers and machines in other clouds.",
+     "source": "seller-course/m6-u2-what-the-migration-toolkit-does-and-how-a-migration-is-planned.html"
+    },
+    {
+     "text": "On ROVS the customer installs the toolkit and owns it afterwards. A new ROVS cluster runs OpenShift 4.21 or later, which needs toolkit version 2.11 or later. IBM's migration tutorial is written for toolkit version 2.9, which doesn't support OpenShift 4.21. The supported versions are in Red Hat's matrix.",
+     "source": "seller-course/m6-u2-what-the-migration-toolkit-does-and-how-a-migration-is-planned.html"
+    },
+    {
+     "text": "Three things have to be in place before any plan can run: the network, name lookup and the disk kit. A plan can be built without them, and then it fails.",
+     "source": "seller-course/m6-u2-what-the-migration-toolkit-does-and-how-a-migration-is-planned.html"
+    },
+    {
+     "text": "The cluster's workers must reach vCenter and every VMware host. A customer migrating from IBM Cloud for VMware Solutions joins the two with a Transit Gateway, not the internet.",
+     "source": "seller-course/m6-u2-what-the-migration-toolkit-does-and-how-a-migration-is-planned.html"
+    },
+    {
+     "text": "The cluster must be able to look up the names of the VMware hosts, not only vCenter's. This is the most common setup failure, because the toolkit copies disks from the hosts, not from vCenter.",
+     "source": "seller-course/m6-u2-what-the-migration-toolkit-does-and-how-a-migration-is-planned.html"
+    },
+    {
+     "text": "The disk kit is VMware's Virtual Disk Development Kit, VDDK. It's a download from Broadcom under Broadcom's licence, so neither IBM nor Red Hat can ship it. The customer's team downloads it, builds it into an image and tells the toolkit where the image is.",
+     "source": "seller-course/m6-u2-what-the-migration-toolkit-does-and-how-a-migration-is-planned.html"
+    },
+    {
+     "text": "Red Hat's documentation says the kit is required for warm migrations and for VMs backed by vSAN, and optional only for cold migrations. IBM's page calls the image optional. The console warns about it without blocking the plan, so a plan can be created and then fail during the run.",
+     "source": "seller-course/m6-u2-what-the-migration-toolkit-does-and-how-a-migration-is-planned.html"
+    },
+    {
+     "text": "Without the disk kit, the toolkit downloads the disk as an ordinary file from the VMware datastore. That was slow. A cold migration of a 10 GiB VM took about 37 minutes without it, and 3.5 to 4 minutes with it.",
+     "source": "seller-course/m6-u2-what-the-migration-toolkit-does-and-how-a-migration-is-planned.html"
+    },
+    {
+     "text": "A cold migration shuts the VM down for the copy, and a warm one keeps it running. A warm migration needs the disk kit and change tracking on every disk, and VMware Tools running in the guest. The console describes a warm migration as minimal downtime, not zero downtime.",
+     "source": "seller-course/m6-u2-what-the-migration-toolkit-does-and-how-a-migration-is-planned.html"
+    },
+    {
+     "text": "A plan has four parts: the VMs, a network map, a storage map and the migration type, cold or warm. It says where each VM's network and disks go.",
+     "source": "seller-course/m6-u2-what-the-migration-toolkit-does-and-how-a-migration-is-planned.html"
+    },
+    {
+     "text": "One plan can hold up to 500 VMs or 500 disks. IBM suggests around 100 VMs per plan. Several moderate plans can run at the same time, they finish faster than one large plan, and a failure affects fewer VMs.",
+     "source": "seller-course/m6-u2-what-the-migration-toolkit-does-and-how-a-migration-is-planned.html"
+    },
+    {
+     "text": "VM disks should go to the storage class made for them, the one whose name ends in \"-virtualization\". On the cluster used for this course, two plans named the general class instead. Nothing failed and nothing warned. IBM says the general class is \"not explicitly validated for virtual machine workload operations\".",
+     "source": "seller-course/m6-u2-what-the-migration-toolkit-does-and-how-a-migration-is-planned.html"
+    },
+    {
+     "text": "A migrated VM keeps its IP address only on a layer 2 primary network, and only if the source VM is powered on with VMware Tools running. On the other designs this course teaches, including a VM on a VPC subnet, the migrated VM gets a new address. DNS records, firewall rules and licences tied to the old address then have to change.",
+     "source": "seller-course/m6-u2-what-the-migration-toolkit-does-and-how-a-migration-is-planned.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "A cold migration of a 10 GiB VM took 37 minutes. Likeliest gap?",
+     "opts": [
+      "The storage map",
+      "The disk kit",
+      "The network map"
+     ],
+     "ok": 1,
+     "why": "With the kit, a similar migration took 3.5 to 4 minutes."
+    },
+    {
+     "head": "What does a warm migration need that cold doesn't?",
+     "opts": [
+      "Source VM powered off first",
+      "A second ROVS cluster",
+      "Disk kit, change tracking"
+     ],
+     "ok": 2,
+     "why": "Warm fails without the kit, and needs VMware Tools in the guest."
+    },
+    {
+     "head": "How many VMs can one plan hold at most?",
+     "opts": [
+      "500 VMs or 500 disks",
+      "100 VMs",
+      "As many as CPUs allow"
+     ],
+     "ok": 0,
+     "why": "IBM suggests around 100 VMs per plan; that's advice, not the limit."
+    }
+   ]
+  },
+  {
+   "unit": "m6-u3-demo-a-vmware-to-rovs-migration",
+   "title": "Demonstrate a VMware migration",
+   "outcomes": [
+    "Walk a customer through building a VMware migration plan in the console.",
+    "Describe how a migration is validated, started and watched until it completes.",
+    "Explain what the customer's team still has to do after the plan says Succeeded."
+   ],
+   "facts": [
+    {
+     "text": "The tour follows a real migration in the OpenShift console. Northgate is a made-up customer, and northgate-web-01 is its web server VM, running on VMware, with one 5 GiB disk.",
+     "source": "seller-course/m6-u3-demo-a-vmware-to-rovs-migration.html"
+    },
+    {
+     "text": "Before a plan can be built, the customer's team installs the Migration Toolkit for Virtualization and saves a connection to the VMware vCenter. That connection is called the source provider. The cluster the toolkit runs on is the target provider, which the toolkit names \"host\".",
+     "source": "seller-course/m6-u3-demo-a-vmware-to-rovs-migration.html"
+    },
+    {
+     "text": "The plan names the source provider, the target provider and the target project where the VM will land. The wizard lists the VMs it found in vCenter, and the power column shows whether a VM is on or off. A cold migration shuts VMs down anyway.",
+     "source": "seller-course/m6-u3-demo-a-vmware-to-rovs-migration.html"
+    },
+    {
+     "text": "A network map pairs each VMware network with a network on the cluster. An existing map can be reused only if no other plan owns it, and the toolkit copies it for this plan. In the demo, the VMware network went to the cluster's Default network, which is the pod network. A VM mapped this way gets a new address from the cluster.",
+     "source": "seller-course/m6-u3-demo-a-vmware-to-rovs-migration.html"
+    },
+    {
+     "text": "The VM's disk lands on the storage class chosen in the plan. In the demo it was ocs-storagecluster-ceph-rbd, the general class. For VM disks a customer should choose the class whose name ends in \"-virtualization\". The toolkit gives no warning if the general class is chosen.",
+     "source": "seller-course/m6-u3-demo-a-vmware-to-rovs-migration.html"
+    },
+    {
+     "text": "Warm migration keeps the VM running during the copy, and it's down only for the final cutover. The screen says plainly it's not zero downtime. Warm needs the disk kit, VMware Tools running in the VM and change tracking on. The demo used cold.",
+     "source": "seller-course/m6-u3-demo-a-vmware-to-rovs-migration.html"
+    },
+    {
+     "text": "Create plan saves the plan, and it doesn't move anything. The toolkit then checks the plan, with the status Validating, against the source and the target. This is where setup gaps show up. The Start button appears when the status reads Ready for migration.",
+     "source": "seller-course/m6-u3-demo-a-vmware-to-rovs-migration.html"
+    },
+    {
+     "text": "The dialog states: \"VMs included in cold migrations are shut down during migration.\" Starting is a decision for the customer's change window, because the VM goes offline for the copy.",
+     "source": "seller-course/m6-u3-demo-a-vmware-to-rovs-migration.html"
+    },
+    {
+     "text": "The Disk transfer column shows how much of the disk has been copied, for example 0 / 5120 MB at the start and 5120 / 5120 MB and 1 / 1 Disks when the plan says Complete. The whole migration of this 5 GiB VM took about three minutes. That's one small VM, so it says little about how long a customer's whole estate would take.",
+     "source": "seller-course/m6-u3-demo-a-vmware-to-rovs-migration.html"
+    },
+    {
+     "text": "When the VM exists on the cluster and is starting, the Operating system line reads \"Guest agent is required\". The console learns the operating system from a small program running inside the VM, the guest agent, which isn't reporting yet.",
+     "source": "seller-course/m6-u3-demo-a-vmware-to-rovs-migration.html"
+    },
+    {
+     "text": "The plan showed \"VDDK init image not ready\". The toolkit reads VMware disks with an image built from VMware's disk kit, and that image sits in the cluster's own registry. The target project had no permission to pull it.",
+     "source": "seller-course/m6-u3-demo-a-vmware-to-rovs-migration.html"
+    },
+    {
+     "text": "Preserve static IPs asks the toolkit to give the VM its old address. It had to be switched off, because the VM had no VMware Tools reporting its addresses and the network map pointed at the cluster's default network. The option works only on a layer 2 primary network, with the source powered on and VMware Tools running.",
+     "source": "seller-course/m6-u3-demo-a-vmware-to-rovs-migration.html"
+    },
+    {
+     "text": "Succeeded means the VM was copied, not that the service works. The customer's team checks the address, DNS and the guest agent, then adds access rules and backup. If the VM got a new address, DNS has to change. Without the guest agent, the console can't show the VM's address or shut it down gracefully. Deleting the VMware copy before those checks leaves no way back.",
+     "source": "seller-course/m6-u3-demo-a-vmware-to-rovs-migration.html"
+    },
+    {
+     "text": "The demo can't say how long 200 VMs will take. Real time depends on disk sizes, the network between VMware and the cluster, whether the disk kit is set up, and how many VMs run at once.",
+     "source": "seller-course/m6-u3-demo-a-vmware-to-rovs-migration.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "What does the status Validating mean?",
+     "opts": [
+      "The disk is being copied",
+      "The VM is starting up",
+      "The toolkit checks the plan"
+     ],
+     "ok": 2,
+     "why": "Nothing has moved yet; setup gaps show up here."
+    },
+    {
+     "head": "What happens to a VM in a cold migration at Start?",
+     "opts": [
+      "Shut down for the copy",
+      "Copied while running",
+      "Paused for the last seconds"
+     ],
+     "ok": 0,
+     "why": "The confirmation dialog says so; warm migration keeps the VM running."
+    },
+    {
+     "head": "Which two settings had to be fixed before the plan ran?",
+     "opts": [
+      "Plan name and migration type",
+      "Image access and static IPs",
+      "VM size and network map"
+     ],
+     "ok": 1,
+     "why": "The project couldn't pull the disk-kit image, and preserve static IPs had to go off."
+    }
+   ]
+  },
+  {
+   "unit": "m7-u1-four-layers-of-protection",
+   "title": "Protect VMs on ROVS",
+   "outcomes": [
+    "Name the four layers of protection on ROVS and say which failure each one covers.",
+    "Explain what a snapshot can't do.",
+    "Identify what no layer on ROVS can promise."
+   ],
+   "facts": [
+    {
+     "text": "On ROVS the things that go wrong are different in size: a worker fails, someone makes a bad change, the whole cluster is lost, or the region is. Each one needs a different protection.",
+     "source": "seller-course/m7-u1-four-layers-of-protection.html"
+    },
+    {
+     "text": "ODF's three copies are part of high availability, which covers a worker failing or being taken out for maintenance. It doesn't bring back a VM that was deleted. A snapshot or a backup taken earlier does.",
+     "source": "seller-course/m7-u1-four-layers-of-protection.html"
+    },
+    {
+     "text": "Layer 1 is high availability: what ROVS does for a VM when one server goes wrong. It works inside one cluster. Nothing inside a single ROVS cluster survives the loss of that cluster.",
+     "source": "seller-course/m7-u1-four-layers-of-protection.html"
+    },
+    {
+     "text": "Spreading a cluster over several zones isn't disaster recovery either. IBM recommends single-zone deployments for virtualization, because storage copies across zones add delay to every VM write. A zone spread doesn't survive the loss of a region.",
+     "source": "seller-course/m7-u1-four-layers-of-protection.html"
+    },
+    {
+     "text": "Layer 2 is a VM snapshot. It records a VM's disks at one moment so the VM can go back to it, for example before a patch or a configuration change. A snapshot lives on the same storage cluster as the VM it protects. If that storage is lost, the snapshot goes with it.",
+     "source": "seller-course/m7-u1-four-layers-of-protection.html"
+    },
+    {
+     "text": "Red Hat's rule is: \"You can only restore from an offline VM snapshot.\" A snapshot taken while the VM was running is not a restore source, and nothing warns the customer until the restore is tried. The VM must also be stopped for the restore.",
+     "source": "seller-course/m7-u1-four-layers-of-protection.html"
+    },
+    {
+     "text": "In a test on one small disk, a snapshot took 3.5 seconds and a restore took 2.4 seconds, and a file deleted after the snapshot came back. Those times are for that disk only.",
+     "source": "seller-course/m7-u1-four-layers-of-protection.html"
+    },
+    {
+     "text": "Layer 3 is a backup: a copy kept off the cluster, and it has to leave the region too. ROVS has no backup service to switch on. IBM scopes backup and restore on ROVS to ODF and OpenShift Virtualization features, so the customer chooses and installs a tool.",
+     "source": "seller-course/m7-u1-four-layers-of-protection.html"
+    },
+    {
+     "text": "OADP is Red Hat's backup component. Veeam Kasten is IBM's documented path for production VM protection: schedules, retention, a freeze of the guest's file systems, and export off the cluster. It needs an enterprise licence beyond five worker nodes.",
+     "source": "seller-course/m7-u1-four-layers-of-protection.html"
+    },
+    {
+     "text": "IBM Cloud Backup and Recovery is IBM's own service. IBM calls its OpenShift Virtualization backup a preview for testing, offered in one region only, and no IBM page names ROVS. It did back up and restore a VM on a ROVS cluster, as a proof of concept.",
+     "source": "seller-course/m7-u1-four-layers-of-protection.html"
+    },
+    {
+     "text": "A backup in the same region doesn't survive what most disaster recovery plans are written for. ODF runs on the workers' local drives and fails with the workers. At least one copy has to leave the cluster and the region.",
+     "source": "seller-course/m7-u1-four-layers-of-protection.html"
+    },
+    {
+     "text": "Layer 4 is Regional DR, for losing the cluster or the region without a long rebuild. It needs a second cluster in a second region, plus a small hub cluster that controls the failover. ODF copies the VM disks to the second cluster at intervals. IBM's documented example is five minutes.",
+     "source": "seller-course/m7-u1-four-layers-of-protection.html"
+    },
+    {
+     "text": "A person starts the Regional DR failover, and the recovery is crash-consistent, as if the power had been cut. The VMs get new addresses because the second cluster has a different VPC and subnets.",
+     "source": "seller-course/m7-u1-four-layers-of-protection.html"
+    },
+    {
+     "text": "No layer on ROVS gives a recovery point of zero, because synchronous replication isn't available, or an automatic failover to another region. Regional DR is asynchronous, so writes since the last copy can be lost. Synchronous replication needs Metro DR or a stretched cluster, and neither is available on ROVS.",
+     "source": "seller-course/m7-u1-four-layers-of-protection.html"
+    },
+    {
+     "text": "Backups copied to another region cost Object Storage and a backup product licence, and recovery takes hours. Regional DR recovers faster and costs a second full cluster running all the time. Snapshots go down with the cluster.",
+     "source": "seller-course/m7-u1-four-layers-of-protection.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "Which fits several hours of downtime at the lowest cost?",
+     "opts": [
+      "Backups in another region",
+      "Regional DR, always running",
+      "Snapshots on the cluster"
+     ],
+     "ok": 0,
+     "why": "They cost Object Storage and a licence; recovery takes hours."
+    },
+    {
+     "head": "What can a snapshot be relied on for?",
+     "opts": [
+      "Recovering after cluster loss",
+      "Rollback before a change",
+      "Recovering after region loss"
+     ],
+     "ok": 1,
+     "why": "It sits on the VM's own storage, so it doesn't survive a lost cluster."
+    },
+    {
+     "head": "Which statement about Regional DR on ROVS is true?",
+     "opts": [
+      "Failover happens by itself",
+      "VMs keep their IP addresses",
+      "It needs a second cluster"
+     ],
+     "ok": 2,
+     "why": "Failover is a person's decision, and VMs get new addresses."
+    }
+   ]
+  },
+  {
+   "unit": "m7-u2-demo-back-up-and-restore-with-oadp",
+   "title": "Demonstrate backup and restore with OADP",
+   "outcomes": [
+    "Walk a customer through an OADP backup and restore in the console.",
+    "Explain why a Completed backup can still leave the VM's disk inside the cluster.",
+    "Identify what the test proved and what it didn't cover."
+   ],
+   "facts": [
+    {
+     "text": "OADP is Red Hat's backup tool for OpenShift, built on the open-source Velero project. A backup copies a whole project, with its VMs and everything else in it, to an Object Storage bucket. The customer installs OADP from OperatorHub.",
+     "source": "seller-course/m7-u2-demo-back-up-and-restore-with-oadp.html"
+    },
+    {
+     "text": "The tour follows Northgate, a made-up customer, backing up its project seller-course-demo. The project holds one VM, northgate-web-01, with a 5 GiB disk. The cluster is a ROVS cluster with ODF, and OADP is version 1.6.2.",
+     "source": "seller-course/m7-u2-demo-back-up-and-restore-with-oadp.html"
+    },
+    {
+     "text": "A backup covers a project, not a single VM. The includedNamespaces value says which project, and a namespace is a project. The form says an empty list means every project on the cluster.",
+     "source": "seller-course/m7-u2-demo-back-up-and-restore-with-oadp.html"
+    },
+    {
+     "text": "The snapshotMoveData checkbox in the Create Backup form decides whether the disk's contents are copied out of the cluster. With it unticked, the disk is kept only as a snapshot in the cluster's own storage. The form doesn't say so, and the backup will still finish as Completed.",
+     "source": "seller-course/m7-u2-demo-back-up-and-restore-with-oadp.html"
+    },
+    {
+     "text": "The backups list shows Phase: InProgress and then Completed. It gives a phase, and doesn't show how much data has been copied or where it went.",
+     "source": "seller-course/m7-u2-demo-back-up-and-restore-with-oadp.html"
+    },
+    {
+     "text": "Backup 1, with snapshotMoveData unticked, and backup 2, with it ticked, both show Completed with no errors or warnings. Nothing on that screen tells them apart.",
+     "source": "seller-course/m7-u2-demo-back-up-and-restore-with-oadp.html"
+    },
+    {
+     "text": "Snapshot data movement copies the contents of the disk's snapshot out to the bucket. Without it, OADP takes the snapshot and leaves it in the cluster's own storage. File-level backup is a different mode, which copies files from inside a volume instead of using a snapshot.",
+     "source": "seller-course/m7-u2-demo-back-up-and-restore-with-oadp.html"
+    },
+    {
+     "text": "Backup 1's bucket held 433 KB, all metadata, and the disk existed only as a snapshot in the cluster's own storage. If the cluster or its storage is lost, that backup has no disk to restore. With data movement on, about 1 GB reached the bucket for the 5 GiB disk, because the data is compressed and deduplicated on the way.",
+     "source": "seller-course/m7-u2-demo-back-up-and-restore-with-oadp.html"
+    },
+    {
+     "text": "A ROVS VM's disk is a block volume, and file-level backup can't read one, so it skips the disk with a warning and the backup still shows Completed. In a test, the restored VM came back Running with a blank disk. The warnings are in the logs, not in the list.",
+     "source": "seller-course/m7-u2-demo-back-up-and-restore-with-oadp.html"
+    },
+    {
+     "text": "The test deleted the project, then restored backup 2 by setting the backupName field. The restore reports Completed, with detail \"Completed with 10 warnings and no errors\". The list shows only the word, so a customer's team has to open the restore to read its warnings.",
+     "source": "seller-course/m7-u2-demo-back-up-and-restore-with-oadp.html"
+    },
+    {
+     "text": "After the restore, all 5 GiB came back, the VM started, and the guest reported Fedora Linux 43. The VM learns it from the guest agent, so the line means the VM booted from the restored disk and the guest is answering.",
+     "source": "seller-course/m7-u2-demo-back-up-and-restore-with-oadp.html"
+    },
+    {
+     "text": "IBM's resilience design page describes OADP as the metadata half of a two-region disaster recovery design. The same page has a separate section that presents it as backup of both metadata and persistent data, including VM disks. Those pages are written for a standard OpenShift cluster where the customer installs OpenShift Virtualization, not for ROVS. Veeam Kasten is the other tool IBM documents for VM backup.",
+     "source": "seller-course/m7-u2-demo-back-up-and-restore-with-oadp.html"
+    },
+    {
+     "text": "The test ran on ROVS 4.22 with OADP 1.6.2. Backup 2 put the disk data in the bucket, and a restore on the same cluster, into a deleted project, brought the VM back and it booted. The test didn't cover a restore onto a new cluster.",
+     "source": "seller-course/m7-u2-demo-back-up-and-restore-with-oadp.html"
+    },
+    {
+     "text": "A customer's team tells which backup moved the disk by checking whether snapshotMoveData was ticked and how much data reached the bucket. 433 KB meant metadata only, and about 1 GB meant the 5 GiB disk had moved.",
+     "source": "seller-course/m7-u2-demo-back-up-and-restore-with-oadp.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "Two backups both show Completed. How to tell which moved the disk?",
+     "opts": [
+      "Look for a list warning",
+      "Check setting, bucket data",
+      "Compare backup names"
+     ],
+     "ok": 1,
+     "why": "The list gives no warning when the disk stays in the cluster."
+    },
+    {
+     "head": "Which Create Backup setting copies disk contents to the bucket?",
+     "opts": [
+      "includedNamespaces",
+      "includeClusterResources",
+      "snapshotMoveData"
+     ],
+     "ok": 2,
+     "why": "includedNamespaces picks the project; includeClusterResources adds cluster-wide objects."
+    },
+    {
+     "head": "Backup 1 shows Completed, then storage is lost. What remains?",
+     "opts": [
+      "VM definition only",
+      "Whole VM and disk",
+      "VM and half its disk"
+     ],
+     "ok": 0,
+     "why": "The bucket held 433 KB of metadata; the disk was only a snapshot."
+    }
+   ]
+  },
+  {
+   "unit": "m7-u3-a-two-region-disaster-recovery-design",
+   "title": "Design disaster recovery for ROVS",
+   "outcomes": [
+    "Describe how Regional DR is laid out across two clusters and a hub.",
+    "Interpret what the failover tests showed and what they didn't.",
+    "Identify what a customer must accept: a second cluster, new addresses, a manual failover and operators it owns."
+   ],
+   "facts": [
+    {
+     "text": "Two numbers decide the design, and the customer agrees them first. The recovery point objective, RPO, is how much data the customer can afford to lose. The recovery time objective, RTO, is how long it can afford to be down.",
+     "source": "seller-course/m7-u3-a-two-region-disaster-recovery-design.html"
+    },
+    {
+     "text": "Backups taken every few hours lose everything since the last one, and a rebuild takes hours. Regional DR copies the disks at intervals, and IBM's documented example is five minutes. The RTO still isn't zero, because a guest has to boot and its application has to start.",
+     "source": "seller-course/m7-u3-a-two-region-disaster-recovery-design.html"
+    },
+    {
+     "text": "A backup in Object Storage protects the data, and it doesn't get the application running again. Building a new ROVS cluster to restore into takes 30 to 45 minutes before the storage, the networking and the restore start.",
+     "source": "seller-course/m7-u3-a-two-region-disaster-recovery-design.html"
+    },
+    {
+     "text": "ODF Regional DR copies VM disks between two ROVS clusters in two regions. A third cluster, the hub, runs Red Hat Advanced Cluster Management, RHACM, which manages both clusters and starts a failover.",
+     "source": "seller-course/m7-u3-a-two-region-disaster-recovery-design.html"
+    },
+    {
+     "text": "The hub doesn't run VMs and doesn't run ODF, so it doesn't need bare metal. In the tutorial series it's a standard cluster on virtual servers. Ticking the ACM option on the ROVS order form would put that management workload on the most expensive servers in the estate. IBM's minimum for the hub is three workers with at least 16 vCPU and 64 GB of memory available.",
+     "source": "seller-course/m7-u3-a-two-region-disaster-recovery-design.html"
+    },
+    {
+     "text": "ROVS is available in five regions. If both clusters run VMs, both regions come from that list.",
+     "source": "seller-course/m7-u3-a-two-region-disaster-recovery-design.html"
+    },
+    {
+     "text": "One protected VM failed over to the second cluster in 81 seconds. A second VM, failed over five times, was ready on the other cluster 46 to 80 seconds after each request.",
+     "source": "seller-course/m7-u3-a-two-region-disaster-recovery-design.html"
+    },
+    {
+     "text": "In three of the five failovers, a file written before the last confirmed copy was intact, and a marker written after it was lost. Regional DR copies at intervals, so the loss is up to one interval.",
+     "source": "seller-course/m7-u3-a-two-region-disaster-recovery-design.html"
+    },
+    {
+     "text": "In the first failover on a new disk, a file written nine minutes earlier didn't arrive even though the system had reported a copy after the write, and the cause wasn't found.",
+     "source": "seller-course/m7-u3-a-two-region-disaster-recovery-design.html"
+    },
+    {
+     "text": "All the clusters in the tests were in one region, so a region loss wasn't shown.",
+     "source": "seller-course/m7-u3-a-two-region-disaster-recovery-design.html"
+    },
+    {
+     "text": "A VM whose disk was cloned from a golden image doesn't mirror until the clone is flattened. Skipping this leaves the VM unprotected, with no warning.",
+     "source": "seller-course/m7-u3-a-two-region-disaster-recovery-design.html"
+    },
+    {
+     "text": "Failover is an explicit action by an administrator in the RHACM console. The second cluster has its own VPC and subnets, so the VMs get new addresses. The customer plans the DNS and firewall changes in advance. Recovery is crash-consistent: the VM starts as if its power had been cut.",
+     "source": "seller-course/m7-u3-a-two-region-disaster-recovery-design.html"
+    },
+    {
+     "text": "The second cluster is a full ROVS cluster that runs and bills continuously, and it's the largest cost. RHACM is a separate purchase.",
+     "source": "seller-course/m7-u3-a-two-region-disaster-recovery-design.html"
+    },
+    {
+     "text": "IBM's Regional DR runbook says that for the optional operators, \"You are responsible for managing these operators, including but not limited to updating, monitoring, recovery, and re-installation.\"",
+     "source": "seller-course/m7-u3-a-two-region-disaster-recovery-design.html"
+    },
+    {
+     "text": "A worker reload can strip the labels that let the two clusters talk, and replication then stops without any alarm. IBM documents that worker upgrades can remove labels like these. The customer's team checks after every reload, lists the labels and puts back any that are missing.",
+     "source": "seller-course/m7-u3-a-two-region-disaster-recovery-design.html"
+    },
+    {
+     "text": "Regional DR requires a second ROVS cluster in another region and a hub cluster to control both. Three zones don't survive the loss of a region, and a bucket in the same region doesn't either. A recovery point of zero needs synchronous replication, and that isn't available on ROVS.",
+     "source": "seller-course/m7-u3-a-two-region-disaster-recovery-design.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "A customer can lose five minutes and must be back within an hour. Which design?",
+     "opts": [
+      "Hourly backups to another region",
+      "Doing nothing",
+      "Regional DR, second cluster"
+     ],
+     "ok": 2,
+     "why": "Backups lose everything since the last one; a rebuild takes hours."
+    },
+    {
+     "head": "What happened to data when protected VMs failed over?",
+     "opts": [
+      "Writes after last copy lost",
+      "Everything was always kept",
+      "Every earlier file was kept"
+     ],
+     "ok": 0,
+     "why": "Regional DR copies at intervals, so the loss is up to one interval."
+    },
+    {
+     "head": "Who updates the optional operators in a Regional DR setup?",
+     "opts": [
+      "IBM, as the service owner",
+      "The customer",
+      "Red Hat, as the publisher"
+     ],
+     "ok": 1,
+     "why": "IBM's runbook says the customer is responsible for updating and reinstalling them."
+    }
+   ]
+  },
+  {
+   "unit": "m8-u1-access-and-encryption-iam-key-protect-and-secrets-manager",
+   "title": "Control access and encryption",
+   "outcomes": [
+    "Explain how IBM Cloud IAM and OpenShift roles combine to decide who can do what on a cluster.",
+    "Identify the four encryption controls and what each protects.",
+    "Describe what Secrets Manager does and what a customer must set up for it.",
+    "Predict what happens when identities, roles or keys are reused or removed."
+   ],
+   "facts": [
+    {
+     "text": "IBM Cloud access management, IAM, decides who can find the cluster and gives three broad roles inside it. OpenShift's own roles can limit a person to one project.",
+     "source": "seller-course/m8-u1-access-and-encryption-iam-key-protect-and-secrets-manager.html"
+    },
+    {
+     "text": "A role from IAM covers the whole cluster unless its policy names one project. An OpenShift role can add permissions but can't take away what IAM gave. So the pattern that works is to give people nothing from IAM except the right to find the cluster, and then grant what they need inside OpenShift, project by project.",
+     "source": "seller-course/m8-u1-access-and-encryption-iam-key-protect-and-secrets-manager.html"
+    },
+    {
+     "text": "Inside the cluster IAM gives three roles. Manager gives full administrator rights over the cluster. Writer gives the standard edit role. Reader gives the standard view role. There is no narrower IAM role.",
+     "source": "seller-course/m8-u1-access-and-encryption-iam-key-protect-and-secrets-manager.html"
+    },
+    {
+     "text": "Writer reads every secret in the cluster: other teams' database passwords, API keys, and the vSphere credentials that the migration tool stores. It can also change the virtualization settings that IBM owns. Reader lists VMs in every project, and doesn't read secrets.",
+     "source": "seller-course/m8-u1-access-and-encryption-iam-key-protect-and-secrets-manager.html"
+    },
+    {
+     "text": "IBM Cloud gives two kinds of role on a cluster. A platform role only lets a person find the cluster. A service access role, such as Manager, decides what the person can do inside it. An identity with Manager and no platform role didn't show in the cluster list, and could still administer the cluster when it signed in to the cluster's address. The question to ask is who holds a service access role on the cluster.",
+     "source": "seller-course/m8-u1-access-and-encryption-iam-key-protect-and-secrets-manager.html"
+    },
+    {
+     "text": "A customer connects its company's sign-in system to IBM Cloud through a SAML identity provider. This is called federation. The cluster only trusts IBM Cloud, so the customer can't attach its directory to the cluster directly.",
+     "source": "seller-course/m8-u1-access-and-encryption-iam-key-protect-and-secrets-manager.html"
+    },
+    {
+     "text": "OpenShift knows a federated person by email address. Two sign-in systems that send the same email address become one OpenShift user, who gets both people's access.",
+     "source": "seller-course/m8-u1-access-and-encryption-iam-key-protect-and-secrets-manager.html"
+    },
+    {
+     "text": "Removing a person from IAM removes the roles IAM granted within minutes. A role that an administrator created by hand inside OpenShift stays.",
+     "source": "seller-course/m8-u1-access-and-encryption-iam-key-protect-and-secrets-manager.html"
+    },
+    {
+     "text": "A service ID, an IAM identity for a program, can sign in to the cluster with an API key. A trusted profile, another kind of IAM identity, couldn't use the cluster's API through its IAM role in the tutorial's test.",
+     "source": "seller-course/m8-u1-access-and-encryption-iam-key-protect-and-secrets-manager.html"
+    },
+    {
+     "text": "Encryption is four separate controls. Each covers different data, and each has its own key.",
+     "source": "seller-course/m8-u1-access-and-encryption-iam-key-protect-and-secrets-manager.html"
+    },
+    {
+     "text": "Worker pool encryption encrypts worker pool data with a root key from the customer's key management service. This course doesn't list which disks it covers, so confirm that with IBM before promising a customer that it covers a particular disk.",
+     "source": "seller-course/m8-u1-access-and-encryption-iam-key-protect-and-secrets-manager.html"
+    },
+    {
+     "text": "Cluster encryption encrypts the cluster's secrets, the Kubernetes Secret objects, with a root key held in IBM Key Protect, IBM's key management service. It doesn't cover the VM disks held in ODF.",
+     "source": "seller-course/m8-u1-access-and-encryption-iam-key-protect-and-secrets-manager.html"
+    },
+    {
+     "text": "ODF encryption at rest is its own setting on the ODF add-on. It is off by default and needs a different key service, IBM Hyper Protect Crypto Services. A Key Protect root key can't be reused for it. Whether it can be turned on after the storage already holds data hasn't been tested.",
+     "source": "seller-course/m8-u1-access-and-encryption-iam-key-protect-and-secrets-manager.html"
+    },
+    {
+     "text": "Inside the guest, LUKS on Linux or BitLocker on Windows encrypts the disk and keeps the key in the customer's hands, not the platform's.",
+     "source": "seller-course/m8-u1-access-and-encryption-iam-key-protect-and-secrets-manager.html"
+    },
+    {
+     "text": "The ROVS order form opens with worker pool encryption and cluster encryption both switched on, with a key service selected. A customer without a key management service switches them off before it orders.",
+     "source": "seller-course/m8-u1-access-and-encryption-iam-key-protect-and-secrets-manager.html"
+    },
+    {
+     "text": "A disaster recovery cluster in a second region needs its own root key in its own region. Otherwise a loss of the production region also takes away the key that the recovery cluster depends on.",
+     "source": "seller-course/m8-u1-access-and-encryption-iam-key-protect-and-secrets-manager.html"
+    },
+    {
+     "text": "IBM Cloud Secrets Manager stores a customer's secrets and certificates. IBM doesn't create an instance with the cluster. It needs its own instance, a service-to-service authorization and a registration with the cluster. The ordering form lets the customer register one.",
+     "source": "seller-course/m8-u1-access-and-encryption-iam-key-protect-and-secrets-manager.html"
+    },
+    {
+     "text": "With Secrets Manager registered, secrets on the cluster refresh from it once a day. Without one, the default Ingress certificates still renew every 90 days, but the customer looks after any other secret itself. This is from IBM's Red Hat OpenShift documentation, not from a tested chapter.",
+     "source": "seller-course/m8-u1-access-and-encryption-iam-key-protect-and-secrets-manager.html"
+    },
+    {
+     "text": "A Kubernetes Secret handed to a VM at first boot is a delivery mechanism, not a vault: anyone inside the guest can read it. A key baked into a golden image, the master disk that new VMs are cloned from, ends up in every VM cloned from it. Inject the key at first boot from a Kubernetes Secret and rotate it on a schedule.",
+     "source": "seller-course/m8-u1-access-and-encryption-iam-key-protect-and-secrets-manager.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "A developer gets IBM Cloud Writer; a project role limits them. Result?",
+     "opts": [
+      "Can change every project",
+      "Limited to that one project",
+      "Cannot sign in"
+     ],
+     "ok": 0,
+     "why": "IAM's role covers the whole cluster; OpenShift roles only add permissions."
+    },
+    {
+     "head": "Which statement about encryption is accurate?",
+     "opts": [
+      "One switch covers everything",
+      "Cluster covers secrets only",
+      "Guest encryption is impossible"
+     ],
+     "ok": 1,
+     "why": "ODF encryption at rest is its own setting, and the guest can encrypt itself."
+    },
+    {
+     "head": "Two providers send the same email. How does OpenShift treat them?",
+     "opts": [
+      "Two users, kept apart",
+      "Blocks both until chosen",
+      "One user, both accesses"
+     ],
+     "ok": 2,
+     "why": "OpenShift knows a federated person by email address."
+    }
+   ]
+  },
+  {
+   "unit": "m8-u2-monitoring-logging-and-transit-gateway",
+   "title": "Monitor VMs and connect networks",
+   "outcomes": [
+    "Describe what monitoring and logging a ROVS cluster already has and what the customer adds.",
+    "Identify what IBM Cloud Monitoring and IBM Cloud Logs see, and what needs an agent inside the VM.",
+    "Explain how Transit Gateway and Direct Link connect the cluster to other networks, and how long Direct Link takes."
+   ],
+   "facts": [
+    {
+     "text": "A ROVS cluster arrives with platform monitoring and the virtualization alert rules. IBM manages the platform's own monitoring, which can't be turned off.",
+     "source": "seller-course/m8-u2-monitoring-logging-and-transit-gateway.html"
+    },
+    {
+     "text": "Monitoring for the customer's own workloads is off until the customer turns it on. Cluster logging isn't installed.",
+     "source": "seller-course/m8-u2-monitoring-logging-and-transit-gateway.html"
+    },
+    {
+     "text": "The platform's own Prometheus, the metrics store built into OpenShift, isn't a long-term store. On the cluster checked, it kept 10 GB, with no time-based setting.",
+     "source": "seller-course/m8-u2-monitoring-logging-and-transit-gateway.html"
+    },
+    {
+     "text": "The ROVS licence covers user workload monitoring, platform logging and OpenShift GitOps for VMs only. It doesn't cover them for a container application on the same cluster.",
+     "source": "seller-course/m8-u2-monitoring-logging-and-transit-gateway.html"
+    },
+    {
+     "text": "An agent runs on every worker and reads the VM metrics from the worker, outside the guest operating system, so IBM Cloud Monitoring shows every VM with nothing installed in it. The customer presses Connect for monitoring on the cluster's page in the console and needs a Monitoring instance in the cluster's region. Two ready-made dashboards then show the VMs, and five recommended alerts are on offer.",
+     "source": "seller-course/m8-u2-monitoring-logging-and-transit-gateway.html"
+    },
+    {
+     "text": "IBM Cloud Monitoring is billed by time series, where one series is one measurement tracked over time. One VM with one disk and one network interface produced 59 series. Across 25 running VMs, the virtualization metrics came to 3,903 series, about 156 for each VM.",
+     "source": "seller-course/m8-u2-monitoring-logging-and-transit-gateway.html"
+    },
+    {
+     "text": "On the 64-core workers, IBM's default settings for the agent didn't work. The agent pods ran out of memory and restarted in a loop. After the memory was raised, a message size limit made two workers send no metrics while everything looked healthy. Both needed a setting change.",
+     "source": "seller-course/m8-u2-monitoring-logging-and-transit-gateway.html"
+    },
+    {
+     "text": "The alert named Virtual Machine Instances Not Running ignores a VM that someone stopped. The memory alert uses a metric that stays near 5 percent whatever the guest does, so the customer has to change it. An alert with no notification channel shows in the console but sends nothing.",
+     "source": "seller-course/m8-u2-monitoring-logging-and-transit-gateway.html"
+    },
+    {
+     "text": "Connecting the cluster to IBM Cloud Logs collects container logs, including the launcher pod, the container that runs a VM. That answers why a VM won't start. It doesn't collect the guest's system logs, an application's log file or Windows events. There is no agentless way to get those, and they need a logging agent inside each VM.",
+     "source": "seller-course/m8-u2-monitoring-logging-and-transit-gateway.html"
+    },
+    {
+     "text": "IBM Cloud Logs needs a Logs instance in the same account as the cluster, two IBM Cloud Object Storage buckets, one for data and one for metrics, and a service-to-service authorization between Logs and Object Storage. A cluster connects to one Logs instance at a time.",
+     "source": "seller-course/m8-u2-monitoring-logging-and-transit-gateway.html"
+    },
+    {
+     "text": "The Logs buckets can have no retention policy, no archive policy and no object lock. A compliance-minded account that applies retention by default breaks Logs in a way that looks like a permissions error.",
+     "source": "seller-course/m8-u2-monitoring-logging-and-transit-gateway.html"
+    },
+    {
+     "text": "Without Transit Gateway, each VPC is an island. The customer adds each network as a connection, and Transit Gateway exchanges routes between them over IBM's own network.",
+     "source": "seller-course/m8-u2-monitoring-logging-and-transit-gateway.html"
+    },
+    {
+     "text": "Connecting the cluster's VPC makes the gateway announce all of the VPC's address ranges, called prefixes, so a localnet VM is reachable with no extra step. A VM on a private Layer 2 network, a private segment inside the cluster, isn't announced, and needs a custom route in the right routing table.",
+     "source": "seller-course/m8-u2-monitoring-logging-and-transit-gateway.html"
+    },
+    {
+     "text": "IBM says a transit gateway needs at least two connections before traffic flows. A gateway with fewer than two connections for 45 days or more can be reclaimed.",
+     "source": "seller-course/m8-u2-monitoring-logging-and-transit-gateway.html"
+    },
+    {
+     "text": "A local Transit Gateway attaches VPC connections in its own region only. A connection across regions needs a global gateway.",
+     "source": "seller-course/m8-u2-monitoring-logging-and-transit-gateway.html"
+    },
+    {
+     "text": "Direct Link is a private circuit between the customer's data center and IBM Cloud. Transit Gateway is the router that connects it to the VPCs. Direct Link Dedicated is a single-tenant port, at 1, 2, 5 or 10 Gbps. Direct Link Connect is a shared partner port, from 50 Mbps up to 5 Gbps. IBM gives about 1.5 ms local-area latency for both.",
+     "source": "seller-course/m8-u2-monitoring-logging-and-transit-gateway.html"
+    },
+    {
+     "text": "IBM says Direct Link deployment can take 30 to 60 days overall for either offering, depending on location and the carrier circuit. IBM says the product doesn't provide redundancy. A customer that needs it orders two connections on diverse routers.",
+     "source": "seller-course/m8-u2-monitoring-logging-and-transit-gateway.html"
+    },
+    {
+     "text": "ROVS runs in five regions only. The customer checks that its Direct Link landing point and its cluster region fit together before it commits to a circuit.",
+     "source": "seller-course/m8-u2-monitoring-logging-and-transit-gateway.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "Which needs an agent inside the VM?",
+     "opts": [
+      "VM CPU on dashboards",
+      "App logs and Windows events",
+      "Launcher pod container logs"
+     ],
+     "ok": 1,
+     "why": "VM metrics come from the cluster agent; launcher logs come from cluster logging."
+    },
+    {
+     "head": "What does a customer add for a localnet VM's address on Transit Gateway?",
+     "opts": [
+      "A route for each VM",
+      "Direct Link in each zone",
+      "Nothing; prefixes advertised"
+     ],
+     "ok": 2,
+     "why": "Connecting the VPC advertises all its prefixes. Layer 2 needs a custom route."
+    },
+    {
+     "head": "What does IBM say about a gateway with fewer than two connections?",
+     "opts": [
+      "No traffic; may be reclaimed",
+      "It bridges one network",
+      "Traffic flows inside one region"
+     ],
+     "ok": 0,
+     "why": "A gateway needs at least two connections before traffic flows."
+    }
+   ]
+  },
+  {
+   "unit": "m8-u3-managing-many-clusters-with-acm-and-automating-with-ansible",
+   "title": "Operate many clusters and automate VM requests",
+   "outcomes": [
+    "Describe what Red Hat Advanced Cluster Management adds, what it costs and what the hub needs.",
+    "Explain what Ansible adds, who installs it and where it runs.",
+    "Identify what an automated VM request needs to work and what ACM and Ansible add to the bill."
+   ],
+   "facts": [
+    {
+     "text": "Red Hat Advanced Cluster Management, ACM, runs on one cluster called the hub. The hub manages the other clusters, called managed clusters. It gives one place to see and manage several clusters.",
+     "source": "seller-course/m8-u3-managing-many-clusters-with-acm-and-automating-with-ansible.html"
+    },
+    {
+     "text": "Multi-cluster observability gathers each cluster's metrics, with ready-made VM dashboards and a right-sizing view. It is off until the customer enables it, and it needs object storage. The hub also directs failover in the two-region design. As an approximate mapping for orientation, not an IBM statement, it's like Aria Operations reporting across several vCenters.",
+     "source": "seller-course/m8-u3-managing-many-clusters-with-acm-and-automating-with-ansible.html"
+    },
+    {
+     "text": "ACM is licensed separately. It sits in neither the ROVS licence nor a full OpenShift licence.",
+     "source": "seller-course/m8-u3-managing-many-clusters-with-acm-and-automating-with-ansible.html"
+    },
+    {
+     "text": "Red Hat's design needs a third cluster for the hub, and the hub runs no VMs. The ROVS order flow has a plan, ACM for Virtualization, that makes the new cluster the hub. The chapter leaves it unselected on a cluster that will run VMs. IBM marks that plan \"Coming soon\", so confirm with IBM what it covers.",
+     "source": "seller-course/m8-u3-managing-many-clusters-with-acm-and-automating-with-ansible.html"
+    },
+    {
+     "text": "IBM says ACM on an IBM Cloud cluster is installed with the ACM add-on, and that installing it from OperatorHub isn't supported. The add-on needs a billing plan and the customer's acceptance of the licence.",
+     "source": "seller-course/m8-u3-managing-many-clusters-with-acm-and-automating-with-ansible.html"
+    },
+    {
+     "text": "The add-on can report Ready when nothing was installed. On one shared test cluster the add-on reported Ready while no ACM operator existed. The reliable check is that the hub's main object, the MultiClusterHub, shows Running.",
+     "source": "seller-course/m8-u3-managing-many-clusters-with-acm-and-automating-with-ansible.html"
+    },
+    {
+     "text": "The hub needs an IBM Cloud access management trusted profile, an identity the cluster uses instead of an API key for its resources, before the add-on goes in. Once added to a cluster, a trusted profile can't be removed, and the cluster can't go back to using an API key.",
+     "source": "seller-course/m8-u3-managing-many-clusters-with-acm-and-automating-with-ansible.html"
+    },
+    {
+     "text": "IBM's general minimum for the hub is three workers with 6 vCPU and 64 GB each. For Regional DR, IBM states a higher minimum, 16 vCPU and 64 GB.",
+     "source": "seller-course/m8-u3-managing-many-clusters-with-acm-and-automating-with-ansible.html"
+    },
+    {
+     "text": "Ansible, Red Hat's automation tool, automates VM creation, power operations and deletion. The customer installs and licenses it. IBM doesn't manage any part of it, and there's no Ansible add-on to switch on.",
+     "source": "seller-course/m8-u3-managing-many-clusters-with-acm-and-automating-with-ansible.html"
+    },
+    {
+     "text": "A collection, a bundle of Ansible modules, creates a VM, powers it on and off, waits for it and deletes it. The collection signs in to the cluster as a service account, an OpenShift identity for a program. Ansible Automation Platform, AAP, adds a request form, called a survey, and an approval step. As an approximate mapping, not an IBM statement, that's like a vRealize Automation catalogue item with an approval policy.",
+     "source": "seller-course/m8-u3-managing-many-clusters-with-acm-and-automating-with-ansible.html"
+    },
+    {
+     "text": "AAP needs a separate Red Hat subscription. Red Hat's certified collection comes from Automation Hub and needs a subscription. The upstream collection, kubevirt.core, is public.",
+     "source": "seller-course/m8-u3-managing-many-clusters-with-acm-and-automating-with-ansible.html"
+    },
+    {
+     "text": "AAP doesn't run on the ROVS cluster. The tutorial's reading of the ROVS licence is that hosting AAP there is container-based user application hosting, which the licence doesn't cover. AAP runs elsewhere and calls the cluster's API. Confirm this with IBM for a contract.",
+     "source": "seller-course/m8-u3-managing-many-clusters-with-acm-and-automating-with-ansible.html"
+    },
+    {
+     "text": "The automation signs in as a service account with only the rights it needs. Giving it the cluster's top administrator role is more than the job needs. A single edit role in one project fails on the first task if the job must create a project, because creating a project is a cluster-wide right. It also needs to read the boot images, which sit in a different project.",
+     "source": "seller-course/m8-u3-managing-many-clusters-with-acm-and-automating-with-ansible.html"
+    },
+    {
+     "text": "\"Ready\" means the pod that runs the VM, called the launcher, is up. The guest is still booting, and its address appears only when the guest agent reports it. Automation that needs the address waits for the guest agent. The default wait is 120 seconds, which a slow disk clone can exceed.",
+     "source": "seller-course/m8-u3-managing-many-clusters-with-acm-and-automating-with-ansible.html"
+    },
+    {
+     "text": "Deleting a VM deletes the disks its own template created. A disk created separately and any snapshots stay, and keep costing storage. The decommission job has to delete them explicitly.",
+     "source": "seller-course/m8-u3-managing-many-clusters-with-acm-and-automating-with-ansible.html"
+    },
+    {
+     "text": "Beyond the ROVS price, managing many clusters and automating VM requests with an approval step needs an ACM licence, a hub cluster of at least three workers and an AAP subscription, plus a host or cluster of the customer's choice to run AAP. The collection that creates VMs is free to install.",
+     "source": "seller-course/m8-u3-managing-many-clusters-with-acm-and-automating-with-ansible.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "Does ACM come with the ROVS price?",
+     "opts": [
+      "Yes, inside the ROVS licence",
+      "Yes, in three zones",
+      "No, a separate purchase"
+     ],
+     "ok": 2,
+     "why": "IBM's licence comparison lists ACM under neither licence."
+    },
+    {
+     "head": "The ACM add-on shows Ready. Can the customer import clusters?",
+     "opts": [
+      "Not yet; check MultiClusterHub",
+      "Yes",
+      "Yes, after re-accepting licence"
+     ],
+     "ok": 0,
+     "why": "The add-on can report Ready with nothing installed."
+    },
+    {
+     "head": "Automation says VM ready, but no IP yet. Wrong?",
+     "opts": [
+      "Yes, something has failed",
+      "No; launcher is just up",
+      "Yes, the network is missing"
+     ],
+     "ok": 1,
+     "why": "The guest is still booting; the address comes from the guest agent."
+    }
+   ]
+  },
+  {
+   "unit": "m9-u1-discovery-the-questions-that-qualify-a-rovs-deal",
+   "title": "Qualify a ROVS deal",
+   "outcomes": [
+    "Ask the discovery questions that qualify a ROVS opportunity, in the right order.",
+    "Identify the answers that rule ROVS out or send the customer to a different option.",
+    "Interpret a customer's expectations about failover, addresses and zones."
+   ],
+   "facts": [
+    {
+     "text": "The first question is: besides the VMs, will your own teams run container applications that they build on this platform, now or in the next year or two? The answer decides between ROVS and a ROKS cluster where the customer installs OpenShift Virtualization itself, so ask it before anything else.",
+     "source": "seller-course/m9-u1-discovery-the-questions-that-qualify-a-rovs-deal.html"
+    },
+    {
+     "text": "If the answer is yes, a standard ROKS cluster, where the customer installs OpenShift Virtualization from OperatorHub, fits better. Its OpenShift licence covers VMs and containers on one cluster. ROVS uses the OpenShift Virtualization Engine licence, called OVE, which covers VMs and the container-based infrastructure around them. It doesn't cover container applications the customer builds, CI/CD pipelines, serverless or service mesh.",
+     "source": "seller-course/m9-u1-discovery-the-questions-that-qualify-a-rovs-deal.html"
+    },
+    {
+     "text": "ROVS takes no bring-your-own licence, so a customer that wants to use its own OpenShift entitlement needs a standard cluster. IBM's own order page says that a ROVS cluster is designed for virtual machine workloads only.",
+     "source": "seller-course/m9-u1-discovery-the-questions-that-qualify-a-rovs-deal.html"
+    },
+    {
+     "text": "Don't call the ROKS option the virtualization add-on. That is IBM's name for the managed component inside ROVS.",
+     "source": "seller-course/m9-u1-discovery-the-questions-that-qualify-a-rovs-deal.html"
+    },
+    {
+     "text": "Nested virtualization, a VM that runs a hypervisor of its own, isn't supported by IBM on ROVS, even though one ran in a test.",
+     "source": "seller-course/m9-u1-discovery-the-questions-that-qualify-a-rovs-deal.html"
+    },
+    {
+     "text": "SAP doesn't support SAP HANA or SAP business applications on OpenShift Virtualization, at any tier. IBM's alternatives are PowerVS, RISE with SAP on PowerVS, or VPC with SAP-certified profiles. Development and test SAP can run on ROVS, where Red Hat supports the platform and SAP doesn't support the workload.",
+     "source": "seller-course/m9-u1-discovery-the-questions-that-qualify-a-rovs-deal.html"
+    },
+    {
+     "text": "SQL Server Failover Cluster Instances that share a disk fail on ROVS. Always On Availability Groups work, and the customer licenses every replica.",
+     "source": "seller-course/m9-u1-discovery-the-questions-that-qualify-a-rovs-deal.html"
+    },
+    {
+     "text": "The Migration Toolkit for Virtualization connects to vCenter and has no route for physical servers or other hypervisors. RackWare reaches those, but everything published about it lands the servers on VPC virtual servers.",
+     "source": "seller-course/m9-u1-discovery-the-questions-that-qualify-a-rovs-deal.html"
+    },
+    {
+     "text": "IBM lists GPU passthrough and vGPU as limited support with no detail. Get the exact flavor and configuration from IBM in writing before promising anything.",
+     "source": "seller-course/m9-u1-discovery-the-questions-that-qualify-a-rovs-deal.html"
+    },
+    {
+     "text": "No OpenShift Virtualization certification is published for Oracle. Whether Oracle supports the customer's databases is a commercial question for its Oracle account team, to answer before any migration.",
+     "source": "seller-course/m9-u1-discovery-the-questions-that-qualify-a-rovs-deal.html"
+    },
+    {
+     "text": "ROVS orders are accepted in five regions only. A ROVS order in an unlisted region was refused, even though the flavors there carried the ROVS tag.",
+     "source": "seller-course/m9-u1-discovery-the-questions-that-qualify-a-rovs-deal.html"
+    },
+    {
+     "text": "ROVS has bare metal workers only, with RHCOS, the OVN-Kubernetes network software and storage from ODF or File Storage for VPC. A customer that needs virtual server workers, Calico, RHEL workers or other storage needs a standard cluster.",
+     "source": "seller-course/m9-u1-discovery-the-questions-that-qualify-a-rovs-deal.html"
+    },
+    {
+     "text": "IBM rates ROVS complexity as high, and the skills it asks for are Kubernetes and OpenShift. For a customer with ordinary VMs, ordinary networking and storage, and no Kubernetes skills, IBM points to VSI for VPC.",
+     "source": "seller-course/m9-u1-discovery-the-questions-that-qualify-a-rovs-deal.html"
+    },
+    {
+     "text": "On VMware, HA restarts a failed host's VMs by itself. Nothing on ROVS does that by default. A VM that is set to always run waits for its worker to return, or for the worker's entry to be removed. After a worker reboot, test VMs were back about three and a half minutes later. A worker that stays down wasn't reproduced, so don't promise a figure.",
+     "source": "seller-course/m9-u1-discovery-the-questions-that-qualify-a-rovs-deal.html"
+    },
+    {
+     "text": "ROVS gives no recovery point of zero and no automatic failover to another region. Regional DR copies the disks at intervals, IBM's documented example is five minutes, and a person starts the failover. It needs a second cluster in a second region.",
+     "source": "seller-course/m9-u1-discovery-the-questions-that-qualify-a-rovs-deal.html"
+    },
+    {
+     "text": "A VM keeps its address through a migration only on a primary Layer 2 network. The toolkit also needs the source VM powered on, with VMware Tools running in it. On other designs the migrated VM gets a new address.",
+     "source": "seller-course/m9-u1-discovery-the-questions-that-qualify-a-rovs-deal.html"
+    },
+    {
+     "text": "Live migration works inside one zone only. Moving a VM to another zone needs a shutdown.",
+     "source": "seller-course/m9-u1-discovery-the-questions-that-qualify-a-rovs-deal.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "Which question do you ask first on a discovery call?",
+     "opts": [
+      "Will teams build containers?",
+      "VM count and sizes",
+      "Which region it prefers"
+     ],
+     "ok": 0,
+     "why": "The licence decides, and the answer can end the ROVS proposal."
+    },
+    {
+     "head": "Which of four workloads can you propose for ROVS?",
+     "opts": [
+      "All four",
+      "Only the 30 Linux VMs",
+      "Only the three special ones"
+     ],
+     "ok": 1,
+     "why": "Nested virtualization, production SAP HANA and shared-disk SQL Server clusters don't fit."
+    },
+    {
+     "head": "A customer runs Oracle in 60 VMs. What do you say?",
+     "opts": [
+      "Oracle supports any bare metal",
+      "Only the ROKS option works",
+      "Ask its Oracle account team"
+     ],
+     "ok": 2,
+     "why": "No certification is published; it's a commercial question before migration."
+    }
+   ]
+  },
+  {
+   "unit": "m9-u2-common-objections-and-honest-answers",
+   "title": "Answer customer objections",
+   "outcomes": [
+    "Answer six objections customers raise about ROVS using only facts the course teaches.",
+    "Explain when ROVS is not the right fit and what the customer does instead.",
+    "Identify what a backup test and a demo can and can't tell a customer."
+   ],
+   "facts": [
+    {
+     "text": "ROVS uses the OpenShift Virtualization Engine licence, called OVE. It covers VMs and the container-based infrastructure around them. It doesn't cover container applications the customer builds, CI/CD pipelines, serverless, service mesh or tracing. The licence covers user workload monitoring, platform logging and OpenShift GitOps for VMs only.",
+     "source": "seller-course/m9-u2-common-objections-and-honest-answers.html"
+    },
+    {
+     "text": "If the containers are the customer's own, ROVS isn't the right fit. A standard ROKS cluster, IBM's managed OpenShift, carries an OpenShift licence for VMs and containers on one cluster. The customer installs OpenShift Virtualization from OperatorHub and builds the host network configuration that ROVS has set up already. In return it can choose virtual server or bare metal workers, the network plugin and the storage.",
+     "source": "seller-course/m9-u2-common-objections-and-honest-answers.html"
+    },
+    {
+     "text": "ROVS gives a cluster that IBM has configured for VMs, ready minutes after the cluster comes up, with fixed choices: bare metal workers, OVN-Kubernetes, and storage from ODF or File Storage for VPC. Call the alternative ROKS with OpenShift Virtualization installed by the customer, not the virtualization add-on.",
+     "source": "seller-course/m9-u2-common-objections-and-honest-answers.html"
+    },
+    {
+     "text": "The order form's summary estimate covers the workers, the OVE licence fee and ODF. It leaves out networking, bandwidth and every usage-based charge, including the logging, monitoring and protection switched on in the same form.",
+     "source": "seller-course/m9-u2-common-objections-and-honest-answers.html"
+    },
+    {
+     "text": "On top of the estimate: IBM Cloud Monitoring is billed by time series, about 156 series for each VM in the measured case. A backup tool and its Object Storage bucket are extra, and Veeam Kasten needs an enterprise licence beyond five worker nodes. A second cluster for disaster recovery runs and bills all the time, and Red Hat Advanced Cluster Management, ACM, is licensed separately. The licences inside the VMs belong to the customer: Windows, and RHEL, because the OVE licence includes no RHEL guest subscriptions.",
+     "source": "seller-course/m9-u2-common-objections-and-honest-answers.html"
+    },
+    {
+     "text": "A cluster of three workers is for development, testing and proofs of concept. IBM says a production cluster with three copies of the data starts with six workers, and the sizing method adds two spare workers. The course lists no prices. The architect builds the full bill from the customer's estate.",
+     "source": "seller-course/m9-u2-common-objections-and-honest-answers.html"
+    },
+    {
+     "text": "Outbound traffic protection is a platform control that blocks traffic leaving the cluster unless it is allowed. IBM's limits page says it is disabled on ROVS and can't be enabled. That is the reverse of the default on standard ROKS clusters from OpenShift 4.15. The customer controls outbound traffic with VPC security groups, routing or a firewall appliance. If its security standard requires the platform's own control, ROVS isn't the right fit.",
+     "source": "seller-course/m9-u2-common-objections-and-honest-answers.html"
+    },
+    {
+     "text": "ODF and File Storage for VPC are both add-ons, so the customer can enable either one after the cluster is built. A disk's storage class can't be changed, so moving an existing VM disk means creating a new disk and copying the data. What can't change later is the pod and service networks, the size of a subnet, and the ODF layout set by one zone or three.",
+     "source": "seller-course/m9-u2-common-objections-and-honest-answers.html"
+    },
+    {
+     "text": "ODF is the recommended storage. IBM's pages disagree on whether File Storage for VPC supports snapshots and clones. A customer that depends on them gets IBM's position in writing before it orders.",
+     "source": "seller-course/m9-u2-common-objections-and-honest-answers.html"
+    },
+    {
+     "text": "OADP is Red Hat's backup tool for OpenShift. The customer installs it, and it copies a project's VMs and disks to an Object Storage bucket. Snapshot data movement is a checkbox in the Create Backup form. When it is off, OADP takes a snapshot and leaves it in the cluster's own storage. The backup still shows Completed, with no error or warning. In the test, that bucket held 433 KB of metadata and no disk.",
+     "source": "seller-course/m9-u2-common-objections-and-honest-answers.html"
+    },
+    {
+     "text": "A backup in file-level mode skips a ROVS VM's disk, because the disk is a block volume. The backup showed Completed with warnings that only the logs list, and the restored VM came back Running with a blank disk.",
+     "source": "seller-course/m9-u2-common-objections-and-honest-answers.html"
+    },
+    {
+     "text": "With data movement on, about 1 GB reached the bucket for a 5 GiB disk, and a restore into a deleted project on the same cluster brought the VM back and it booted. A restore onto a new cluster wasn't tested. A bucket in the same region as the cluster doesn't survive the loss of that region. IBM documents Veeam Kasten for VM backup too.",
+     "source": "seller-course/m9-u2-common-objections-and-honest-answers.html"
+    },
+    {
+     "text": "The demo moved one 5 GiB VM, cold, in about three minutes. A cold migration of a 10 GiB VM took about 37 minutes without VMware's disk kit, and 3.5 to 4 minutes with it. Time depends on disk sizes, the network between VMware and the cluster, whether the disk kit is set up, and how many VMs run at once.",
+     "source": "seller-course/m9-u2-common-objections-and-honest-answers.html"
+    },
+    {
+     "text": "One migration plan holds up to 500 VMs or 500 disks, and IBM suggests around 100 VMs per plan. Several moderate plans can run at the same time, they finish faster than one large plan, and a failure affects fewer VMs. A warm migration keeps the VM running during the copy, and the console calls it minimal downtime, not zero.",
+     "source": "seller-course/m9-u2-common-objections-and-honest-answers.html"
+    },
+    {
+     "text": "IBM says a cluster takes 30 to 45 minutes to build, and one three-worker build took between two and seven hours. A Direct Link circuit can take 30 to 60 days. Before the first plan the customer sets up the network path to VMware, name lookup for the VMware hosts and the disk kit. After a migration it checks the VM's address, DNS and guest agent. Give a date only after a pilot migration that uses the customer's real network and the disk kit.",
+     "source": "seller-course/m9-u2-common-objections-and-honest-answers.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "A customer wants CI/CD pipelines on the same cluster. What do you say?",
+     "opts": [
+      "OVE covers them",
+      "ROKS with OpenShift Virtualization",
+      "ROVS plus its own entitlement"
+     ],
+     "ok": 1,
+     "why": "OVE doesn't cover CI/CD pipelines, and ROVS accepts no bring-your-own entitlement."
+    },
+    {
+     "head": "Which firm requirement means ROVS isn't the right fit?",
+     "opts": [
+      "Six workers for production",
+      "Choosing File Storage",
+      "Outbound traffic protection on"
+     ],
+     "ok": 2,
+     "why": "It's disabled on ROVS and can't be enabled."
+    },
+    {
+     "head": "A restore on the same cluster and region worked. What does it show?",
+     "opts": [
+      "Disk moved; test new cluster",
+      "Backups survive region loss",
+      "Nothing about the disk's source"
+     ],
+     "ok": 0,
+     "why": "A new-cluster restore and a region loss weren't tested."
+    }
+   ]
+  },
+  {
+   "unit": "m9-u3-from-qualified-to-proposal",
+   "title": "Propose ROVS",
+   "outcomes": [
+    "List the six things a seller hands an architect for a ROVS proposal.",
+    "Identify the choices that can't be changed after the order.",
+    "Explain what a proposal states as fixed, what it never promises and what needs IBM in writing.",
+    "Decide when to bring in an architect, the customer's teams, IBM or someone outside IBM."
+   ],
+   "facts": [
+    {
+     "text": "The architect designs the cluster from what the seller learned in discovery. A missing item means a guess in the design, and some guesses can't be undone after the order.",
+     "source": "seller-course/m9-u3-from-qualified-to-proposal.html"
+    },
+    {
+     "text": "Estate size is the number of VMs, and for each group of similar VMs the disk, memory and vCPU, from the customer's vSphere inventory. Include the largest VMs, because an average hides them. Add the guest operating systems, because the customer licenses Windows and RHEL itself.",
+     "source": "seller-course/m9-u3-from-qualified-to-proposal.html"
+    },
+    {
+     "text": "Zones: IBM recommends one zone for virtualization and three zones on the ordering page for high availability. Say whether the customer expects VMs to move between zones, because live migration works inside one zone only.",
+     "source": "seller-course/m9-u3-from-qualified-to-proposal.html"
+    },
+    {
+     "text": "Storage choice is ODF, which uses the workers' local drives, or File Storage for VPC. Add how fast the customer's busiest disks must be. No speed is published, so the customer measures its own.",
+     "source": "seller-course/m9-u3-from-qualified-to-proposal.html"
+    },
+    {
+     "text": "Network design covers which networks the VMs need, whether any VM must keep its address, how the cluster will connect to the customer's data center, and the address ranges the customer already uses, so the cluster's ranges don't collide with them.",
+     "source": "seller-course/m9-u3-from-qualified-to-proposal.html"
+    },
+    {
+     "text": "Protection needs are how much data the customer can lose, called the recovery point objective, and how long it can be down, called the recovery time objective. Add the backup tool it prefers and whether it needs a second region.",
+     "source": "seller-course/m9-u3-from-qualified-to-proposal.html"
+    },
+    {
+     "text": "Timeline is the go-live date, any Direct Link circuit, the time to build a cluster, and when each team can move its VMs.",
+     "source": "seller-course/m9-u3-from-qualified-to-proposal.html"
+    },
+    {
+     "text": "Fixed at order: one zone or three; the pod and service networks; the size of each subnet, where IBM recommends 256 addresses. Zones can be added later, but the storage layout is set when the cluster is first deployed, so moving from one zone to three means a rebuild. Worker subnets must also avoid four ranges the cluster reserves. The fix is a new cluster. Storage isn't on this list: ODF and File Storage for VPC are add-ons the customer can enable later.",
+     "source": "seller-course/m9-u3-from-qualified-to-proposal.html"
+    },
+    {
+     "text": "A Terraform configuration that doesn't set the ROVS offering builds a standard ROKS cluster, with no error and the same bill. The CLI and Terraform ask no storage question, and a cluster ordered that way can reach Normal with no storage classes. A customer confirms it has ROVS by the Offering line in the cluster overview.",
+     "source": "seller-course/m9-u3-from-qualified-to-proposal.html"
+    },
+    {
+     "text": "Fixed by IBM: bare metal workers, RHCOS, OVN-Kubernetes, the MTU, outbound traffic protection off, the OVE licence and the virtualization add-on. Changeable after the build: the number of workers, the number of worker pools, the cluster version and the rules inside the security groups.",
+     "source": "seller-course/m9-u3-from-qualified-to-proposal.html"
+    },
+    {
+     "text": "A customer that will connect to its data center over Direct Link or a VPN checks its own address plan against the pod and service networks before it orders.",
+     "source": "seller-course/m9-u3-from-qualified-to-proposal.html"
+    },
+    {
+     "text": "A proposal states as fixed: bare metal workers, the five regions, OVN-Kubernetes, the MTU, 9000 bytes on the workers and 8900 on the overlay, outbound traffic protection off, and the OVE licence with what it covers.",
+     "source": "seller-course/m9-u3-from-qualified-to-proposal.html"
+    },
+    {
+     "text": "The proposal shows the whole bill: the platform price, and then networking, usage-based services such as monitoring, backup, any second cluster, ACM if wanted, and the licences inside the VMs.",
+     "source": "seller-course/m9-u3-from-qualified-to-proposal.html"
+    },
+    {
+     "text": "A proposal never promises a number of operations a second, because none is published. It never promises addresses kept on a VPC subnet, a recovery point of zero, an automatic failover to another region, VMs moving between zones, or a migration date taken from a demo.",
+     "source": "seller-course/m9-u3-from-qualified-to-proposal.html"
+    },
+    {
+     "text": "A flavor that is listed isn't free capacity, and nothing shows capacity in advance. In one order the flavor was listed, the order was accepted, and all three workers failed with insufficient capacity.",
+     "source": "seller-course/m9-u3-from-qualified-to-proposal.html"
+    },
+    {
+     "text": "Get from IBM in writing first: whether a GPU works on the flavor and configuration the customer wants; which limits apply to network policies, if the customer wants to replace NSX firewall rules; the support position on File Storage for VPC snapshots and clones; whether ODF encryption at rest can be turned on after the storage holds data; and how large packets behave on a path through a VPN or Direct Link.",
+     "source": "seller-course/m9-u3-from-qualified-to-proposal.html"
+    },
+    {
+     "text": "An architect handles sizing for very large VMs, a CPU-bound database or a spread of VM sizes, because the platform's reserved share comes from measurement on the customer's own flavor. An architect also handles maintenance and failure: a migration of a busy VM is cancelled at its time limit and the VM stays put, and a failover plan needs a second cluster, a small hub cluster and a customer owner for the disaster recovery operators.",
+     "source": "seller-course/m9-u3-from-qualified-to-proposal.html"
+    },
+    {
+     "text": "An architect and the customer's network team handle addresses, when VMs must keep their addresses, which needs a primary Layer 2 network, or when VMs need to be reached from the data center. The customer's security team handles encryption and access: worker pool, cluster, ODF and in-guest encryption are four separate controls with different keys, and the IBM Cloud Writer role reads every secret.",
+     "source": "seller-course/m9-u3-from-qualified-to-proposal.html"
+    },
+    {
+     "text": "IBM, in writing, answers questions on a GPU, limited-support features and anything IBM labels as pre-release. Someone outside IBM answers for Oracle, the customer's Oracle account team, for production SAP, with the alternatives PowerVS, RISE with SAP on PowerVS, or VPC with SAP-certified profiles, and for servers that aren't on VMware, a route other than the Migration Toolkit for Virtualization, such as RackWare.",
+     "source": "seller-course/m9-u3-from-qualified-to-proposal.html"
+    },
+    {
+     "text": "IBM says Direct Link deployment can take 30 to 60 days overall for either offering. Transit Gateway is the router that joins the circuit to the VPCs, and it doesn't build the circuit.",
+     "source": "seller-course/m9-u3-from-qualified-to-proposal.html"
+    }
+   ],
+   "checks": [
+    {
+     "head": "The architect sizes 2,000 VMs. What else is needed?",
+     "opts": [
+      "Host count, average size",
+      "Licence type and renewal date",
+      "Per-group sizes and largest VMs"
+     ],
+     "ok": 2,
+     "why": "Sizing counts storage, memory and CPU; averages hide the large VMs."
+    },
+    {
+     "head": "Which can a customer change after the build?",
+     "opts": [
+      "Number of workers",
+      "Pod and service networks",
+      "Size of each subnet"
+     ],
+     "ok": 0,
+     "why": "Worker pools, version, security group rules and storage add-ons change too."
+    },
+    {
+     "head": "A Terraform file copied from an IBM example. What do you confirm?",
+     "opts": [
+      "It sets three zones",
+      "It sets the ROVS offering",
+      "It sets the storage choice"
+     ],
+     "ok": 1,
+     "why": "Without it Terraform silently builds a standard ROKS cluster."
+    }
+   ]
+  }
+ ]
+}

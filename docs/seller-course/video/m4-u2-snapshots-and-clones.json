@@ -1,0 +1,805 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Storage",
+ "title": "Explain snapshots and clones",
+ "unit": "m4-u2-snapshots-and-clones.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "GiB": "gibby bytes",
+  "DR": "dee are",
+  "CPU": "see pee you"
+ },
+ "sketches": {
+  "start": {
+   "w": 460,
+   "h": 210,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      180,
+      56
+     ],
+     "title": "VM"
+    },
+    {
+     "line": [
+      200,
+      38,
+      270,
+      38
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      280,
+      10,
+      170,
+      56
+     ],
+     "title": "snapshot"
+    },
+    {
+     "box": [
+      10,
+      130,
+      180,
+      56
+     ],
+     "heavy": true,
+     "title": "golden"
+    },
+    {
+     "line": [
+      200,
+      158,
+      270,
+      158
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      280,
+      130,
+      170,
+      56
+     ],
+     "title": "new VM"
+    }
+   ]
+  },
+  "restore": {
+   "w": 900,
+   "h": 280,
+   "shapes": [
+    {
+     "box": [
+      10,
+      30,
+      260,
+      120
+     ],
+     "title": "Stop",
+     "detail": "the VM"
+    },
+    {
+     "line": [
+      280,
+      90,
+      320,
+      90
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      330,
+      30,
+      260,
+      120
+     ],
+     "heavy": true,
+     "title": "Restore",
+     "detail": "offline snapshot"
+    },
+    {
+     "line": [
+      600,
+      90,
+      640,
+      90
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      650,
+      30,
+      240,
+      120
+     ],
+     "title": "Start",
+     "detail": "file is back"
+    }
+   ]
+  },
+  "same": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      520,
+      280
+     ],
+     "title": ""
+    },
+    {
+     "box": [
+      40,
+      80,
+      200,
+      100
+     ],
+     "title": "VM disk"
+    },
+    {
+     "box": [
+      290,
+      80,
+      210,
+      100
+     ],
+     "title": "snapshot"
+    },
+    {
+     "text": "lost together",
+     "at": [
+      150,
+      250
+     ],
+     "hand": true
+    },
+    {
+     "box": [
+      600,
+      80,
+      280,
+      100
+     ],
+     "heavy": true,
+     "title": "backup",
+     "detail": "another region"
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "title": "disks only"
+    },
+    {
+     "box": [
+      10,
+      96,
+      320,
+      56
+     ],
+     "title": "stop to restore"
+    },
+    {
+     "box": [
+      10,
+      182,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "not a backup"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "A VMware admin who relies on snapshots and templates asks you what ROVS offers in their place.",
+     "slide": {
+      "type": "title",
+      "head": "Explain snapshots and clones",
+      "sub": "Roll back, and start new VMs",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "ROVS has both, and they work differently enough that a customer's backup plan can fail without anyone noticing.",
+     "hold": 0.6
+    },
+    {
+     "say": "Snapshots and restores come first, then why a snapshot isn't a backup, how new VMs are cloned, and two cases that change the picture.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "Snapshots and restores",
+       "Why a snapshot isn't a backup",
+       "Clones of a golden image",
+       "File Storage and disaster recovery"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "A snapshot is a point-in-time copy of a VM's disks, made by the storage.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "Snapshot",
+        "A point-in-time copy of a VM's disks"
+       ],
+       [
+        "Golden image",
+        "A sealed operating system disk, imported once"
+       ],
+       [
+        "Clone",
+        "A new VM's own copy of a disk"
+       ],
+       [
+        "Guest agent",
+        "Software inside the VM that freezes its file systems"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A golden image is a sealed operating system disk that's imported once and kept up to date.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A clone is a new VM's own copy of a disk.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And the guest agent is software inside the VM that can freeze its file systems before a snapshot.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Snapshots and restores",
+   "cues": [
+    {
+     "say": "A customer takes a snapshot before a change, such as a patch, so it can roll back if the change goes wrong, though that only works if the VM was stopped for the snapshot.",
+     "slide": {
+      "type": "statement",
+      "head": "Disks, not memory"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "It holds the VM's disks only, not disks and memory, so unlike a VMware snapshot with memory, a restore doesn't bring back running programs.",
+     "hold": 0.6
+    },
+    {
+     "say": "It covers one VM, not all the VMs in the project, and a restore also returns the VM's settings, such as its CPU count, memory size and network.",
+     "hold": 0.6
+    },
+    {
+     "say": "It's fast. On a small, mostly empty test disk, a snapshot took 3.5 seconds and a restore 2.4 seconds, though a customer should time its own, because the time grows with the data written.",
+     "hold": 0.6
+    },
+    {
+     "say": "By default a snapshot is crash-consistent, like a power cut. If the guest agent runs, it freezes the file systems first, and the snapshot is consistent for applications.",
+     "hold": 0.8
+    },
+    {
+     "say": "A restore needs the VM stopped, where a VMware admin can revert a running VM.",
+     "slide": {
+      "type": "diagram",
+      "head": "Restoring a VM",
+      "sketch": "restore"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "And Red Hat's documentation says only a snapshot taken while the VM was stopped can be restored.",
+     "do": [
+      [
+       "build",
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "With the VM stopped and an offline snapshot, the restore brings everything back.",
+     "do": [
+      [
+       "build",
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "In the test, a deleted file came back after the restore, with a matching checksum.",
+     "hold": 0.8
+    },
+    {
+     "say": "The offline rule shows up in nightly snapshot routines.",
+     "slide": {
+      "type": "tip",
+      "head": "Snapshot stopped VMs",
+      "tip": "Only those snapshots can be restored."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Picture an admin who snapshots every running VM each night. When one VM is damaged, there may be no snapshot that can be restored, and nothing warns anyone until someone tries a restore. So they stop the VM before the snapshot, or rely on a backup tool.",
+     "hold": 2.0
+    }
+   ]
+  },
+  {
+   "title": "Why a snapshot isn't a backup",
+   "cues": [
+    {
+     "say": "A customer may also call its snapshots a backup, and they aren't one, because of where they're stored.",
+     "slide": {
+      "type": "diagram",
+      "head": "Same storage as the VM",
+      "sketch": "same"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A snapshot sits on the same ODF storage as the VM, and ODF sits on the same workers.",
+     "hold": 0.6
+    },
+    {
+     "say": "Because they share the VM's storage, one failure that takes the storage takes the VM and its snapshots together.",
+     "do": [
+      [
+       "build",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A real backup needs at least one copy that leaves the cluster, and leaves the region.",
+     "do": [
+      [
+       "build",
+       [
+        4
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Snapshots aren't too large to keep, though space limits how many, and they can be taken of running VMs. The problem is where they're stored.",
+     "hold": 0.6
+    },
+    {
+     "say": "If the customer pushes back, a plain answer is, \"A snapshot is for rolling back a mistake. For a backup, a copy has to leave the cluster and the region.\"",
+     "hold": 0.6
+    },
+    {
+     "say": "One difference from VMware helps here. A VMware snapshot is a chain of difference files that slows as it grows, and a ROVS snapshot is independent, with no chain, though that comparison is ours rather than IBM's.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Clones of a golden image",
+   "cues": [
+    {
+     "say": "For templates, ROVS uses a golden image, kept up to date from a container registry on a schedule, roughly like a content library in vCenter.",
+     "slide": {
+      "type": "statement",
+      "head": "A private clone for each VM"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Every new VM gets its own clone of that image, so changes inside one VM never reach another.",
+     "hold": 0.6
+    },
+    {
+     "say": "On the virtualization storage class, the storage makes the clone from a snapshot, and in one test a 30 GiB boot disk was ready in 2 seconds.",
+     "hold": 0.6
+    },
+    {
+     "say": "So if a customer creates ten VMs from an image and the image is later updated, nothing happens to those ten. They don't update at their next restart and they aren't shut down, because each keeps its own clone. Only VMs created afterwards get the new image.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "File Storage and disaster recovery",
+   "cues": [
+    {
+     "say": "Two cases change what a customer can expect, and the first is a customer that chose File Storage for VPC instead of ODF.",
+     "slide": {
+      "type": "tip",
+      "head": "Snapshots on file storage",
+      "tip": "Get IBM's position on snapshots in writing."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "IBM's pages disagree on whether snapshots and clones work there. They worked when we tried them, once an admin gave the file storage driver one more IBM Cloud permission, so a customer that depends on them gets IBM's position in writing.",
+     "hold": 0.6
+    },
+    {
+     "say": "IBM also limits file snapshots to one a minute for each file share, which can slow making several VMs from one disk.",
+     "hold": 0.8
+    },
+    {
+     "say": "The second case is disaster recovery between regions. A clone of a golden image can't be protected by ODF's cross-region disaster recovery until it's copied into a standalone disk.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "What does a snapshot hold?",
+     "slide": {
+      "type": "q",
+      "head": "What does a snapshot hold?",
+      "opts": [
+       "Disks and memory",
+       "The VM's disks only",
+       "All VMs in the project"
+      ],
+      "ok": 1,
+      "why": "A snapshot has no memory state; a restore also returns settings.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "The VM's disks only, with no memory.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Why aren't nightly snapshots a backup?",
+     "slide": {
+      "type": "q",
+      "head": "Why aren't nightly snapshots a backup?",
+      "opts": [
+       "Too large to keep",
+       "Can't run on running VMs",
+       "They share the VM's storage"
+      ],
+      "ok": 2,
+      "why": "One loss takes both the VM and its snapshots.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "They share the VM's storage, so one loss takes both.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "The golden image is updated. What happens to ten running VMs?",
+     "slide": {
+      "type": "q",
+      "head": "The image is updated. Ten running VMs?",
+      "opts": [
+       "Nothing; own clones",
+       "They update at restart",
+       "All ten shut down"
+      ],
+      "ok": 0,
+      "why": "Each has its own clone. Only new VMs get the new image.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Nothing, because each keeps its own clone.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "A snapshot holds one VM's disks and restores only when taken with the VM stopped, it shares the VM's storage so it isn't a backup, and clones give each new VM its own copy of the golden image.",
+     "slide": {
+      "type": "summary",
+      "text": "A snapshot rolls back a <em>change</em>; a <em>backup</em> leaves the cluster.",
+      "next": "Next: Explain storage speed",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "A snapshot rolls back a change; a backup leaves the cluster.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Storage speed is next.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

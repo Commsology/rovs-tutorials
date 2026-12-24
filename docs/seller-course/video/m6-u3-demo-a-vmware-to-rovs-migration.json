@@ -1,0 +1,839 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Operators and migration",
+ "title": "Demonstrate a VMware migration",
+ "unit": "m6-u3-demo-a-vmware-to-rovs-migration.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "vCenter": "vee center",
+  "GiB": "gibby bytes",
+  "DNS": "dee en ess",
+  "IPs": "eye peez",
+  "IP": "eye pee",
+  "northgate-web-01": "northgate web oh one"
+ },
+ "sketches": {
+  "start": {
+   "w": 460,
+   "h": 220,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      140,
+      56
+     ],
+     "title": "plan"
+    },
+    {
+     "line": [
+      155,
+      38,
+      295,
+      38
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      300,
+      10,
+      140,
+      56
+     ],
+     "title": "check"
+    },
+    {
+     "line": [
+      370,
+      72,
+      370,
+      140
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      300,
+      150,
+      140,
+      56
+     ],
+     "title": "copy"
+    },
+    {
+     "line": [
+      295,
+      178,
+      155,
+      178
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      10,
+      150,
+      140,
+      56
+     ],
+     "heavy": true,
+     "title": "VM"
+    }
+   ]
+  },
+  "after": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      30,
+      270,
+      110
+     ],
+     "heavy": true,
+     "title": "Address, DNS"
+    },
+    {
+     "box": [
+      315,
+      30,
+      270,
+      110
+     ],
+     "title": "Guest agent"
+    },
+    {
+     "box": [
+      620,
+      30,
+      270,
+      110
+     ],
+     "title": "Access rules"
+    },
+    {
+     "box": [
+      160,
+      170,
+      270,
+      110
+     ],
+     "title": "Backup"
+    },
+    {
+     "box": [
+      470,
+      170,
+      270,
+      110
+     ],
+     "title": "Live migration"
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "title": "plan"
+    },
+    {
+     "box": [
+      10,
+      96,
+      320,
+      56
+     ],
+     "title": "check, start"
+    },
+    {
+     "box": [
+      10,
+      182,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "then verify"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "A customer's migration team wants to see one real migration before it trusts the tool, so this module walks through one, on the real screens.",
+     "slide": {
+      "type": "title",
+      "head": "Demonstrate a VMware migration",
+      "sub": "One VM, start to finish",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Along the way the toolkit caught two setup gaps, and the demo shows those too.",
+     "hold": 0.6
+    },
+    {
+     "say": "It goes from building the plan, to running the migration, to what the team still does after the plan says Succeeded.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "Building the plan",
+       "Running the migration",
+       "After it succeeds"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "The Migration Toolkit for Virtualization copies VMs from VMware, and its source provider is the saved connection to the customer's vCenter.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "Source provider",
+        "The saved connection to vCenter"
+       ],
+       [
+        "Target provider",
+        "The cluster the toolkit runs on"
+       ],
+       [
+        "Network map",
+        "Pairs VMware networks with cluster networks"
+       ],
+       [
+        "Guest agent",
+        "A program inside the VM that reports to the console"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The target provider is the cluster the toolkit runs on, which the toolkit calls host, meaning this cluster and not a VMware host.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A network map pairs each VMware network with a network on the cluster.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And the guest agent is a small program inside the VM that reports to the console.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Building the plan",
+   "cues": [
+    {
+     "say": "Northgate is a made-up customer, and northgate-web-01 is its web server VM on VMware, with one 5 GiB disk.",
+     "slide": {
+      "type": "screen",
+      "head": "Where the VM comes from",
+      "img": "../images/seller-course/m6-u3/mtv-01.jpg",
+      "boxes": [
+       [
+        567,
+        336,
+        600,
+        70
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The plan's Source provider field names the saved connection to the customer's vCenter.",
+     "do": [
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The network map then sends the VM's VMware network to the cluster's default network, so the VM will get a new address from the cluster. The plan also had preserve static IPs switched on, which asks to keep the old address.",
+     "hold": 0.8
+    },
+    {
+     "say": "The storage map says which storage class the disk lands on, so the team should read that name.",
+     "slide": {
+      "type": "screen",
+      "head": "Check the storage class",
+      "img": "../images/seller-course/m6-u3/mtv-05.jpg",
+      "boxes": [
+       [
+        865,
+        460,
+        230,
+        40
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "This demo used the general storage class, and the toolkit gave no warning. A customer should choose the class whose name ends in virtualization.",
+     "hold": 1.0
+    },
+    {
+     "say": "The plan offers warm migration, which keeps the VM running until a final cutover, and this demo used cold.",
+     "slide": {
+      "type": "screen",
+      "head": "Cold or warm",
+      "img": "../images/seller-course/m6-u3/mtv-06.jpg",
+      "boxes": [
+       [
+        567,
+        278,
+        480,
+        54
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Then Create plan saves the plan, and nothing moves yet.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Running the migration",
+   "cues": [
+    {
+     "say": "Once saved, the plan reads Validating, which means the toolkit is checking it against the source and the target.",
+     "slide": {
+      "type": "screen",
+      "head": "The toolkit checks the plan",
+      "img": "../images/seller-course/m6-u3/mtv-08.jpg",
+      "boxes": [
+       [
+        566,
+        176,
+        99,
+        34
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The disk isn't being copied yet, and the VM isn't starting up.",
+     "hold": 0.6
+    },
+    {
+     "say": "Here the checks caught two gaps. The first was that the project the VM was moving into couldn't pull the image the toolkit uses to read VMware disks.",
+     "hold": 0.6
+    },
+    {
+     "say": "The second was that preserve static IPs had to be switched off, because it needs VMware Tools running and a Layer 2 primary network.",
+     "hold": 0.8
+    },
+    {
+     "say": "The plan name and migration type, the VM size and the network map didn't need changing.",
+     "hold": 0.6
+    },
+    {
+     "say": "When someone clicks Start, the dialog says the VM is shut down for the copy.",
+     "slide": {
+      "type": "screen",
+      "head": "Cold means the VM goes offline",
+      "img": "../images/seller-course/m6-u3/mtv-10.jpg",
+      "boxes": [
+       [
+        464,
+        98,
+        400,
+        44
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "It isn't copied while running, and it isn't paused only for the last seconds, so starting is a decision for the customer's change window.",
+     "hold": 0.6
+    },
+    {
+     "say": "Then the console tracks the copy, and here the whole 5 GiB disk copied and the migration took about three minutes.",
+     "slide": {
+      "type": "screen",
+      "head": "The disk is copied",
+      "img": "../images/seller-course/m6-u3/mtv-12.jpg",
+      "boxes": [
+       [
+        818,
+        482,
+        243,
+        34
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Don't quote that time for a whole estate.",
+     "slide": {
+      "type": "tip",
+      "head": "One VM isn't an estate",
+      "tip": "Time a pilot migration first."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "It's one small VM, so it says nothing about how long 200 VMs would take. If the customer asks, a fair answer is, \"Let's time a pilot migration of a few of your own VMs first.\"",
+     "hold": 2.0
+    }
+   ]
+  },
+  {
+   "title": "After it succeeds",
+   "cues": [
+    {
+     "say": "After the copy, the new VM starts, and the console says a guest agent is required before it can report the operating system.",
+     "slide": {
+      "type": "screen",
+      "head": "A VM, not yet a service",
+      "img": "../images/seller-course/m6-u3/mtv-13.jpg",
+      "boxes": [
+       [
+        680,
+        590,
+        251,
+        48
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "That's a reminder that Succeeded means the VM was copied, and it doesn't yet mean the service works.",
+     "slide": {
+      "type": "diagram",
+      "head": "After Succeeded",
+      "sketch": "after"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The team sets the new address and DNS records, and checks that the guest agent runs.",
+     "do": [
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "It adds access rules and policies, and sets up backup.",
+     "do": [
+      [
+       "build",
+       [
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "And it checks that the VM can live migrate.",
+     "do": [
+      [
+       "build",
+       [
+        4
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Only after those checks should anyone delete the VMware copy, because deleting it sooner leaves no way back.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "What does the status Validating mean?",
+     "slide": {
+      "type": "q",
+      "head": "What does Validating mean?",
+      "opts": [
+       "The disk is being copied",
+       "The VM is starting up",
+       "The toolkit checks the plan"
+      ],
+      "ok": 2,
+      "why": "Nothing has moved yet; setup gaps show up here.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "The toolkit is checking the plan, and nothing has moved yet.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "What happens to a VM in a cold migration at Start?",
+     "slide": {
+      "type": "q",
+      "head": "A cold migration at Start?",
+      "opts": [
+       "Shut down for the copy",
+       "Copied while running",
+       "Paused for the last seconds"
+      ],
+      "ok": 0,
+      "why": "The confirmation dialog says so; warm migration keeps the VM running.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "It's shut down for the copy.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Which two settings had to be fixed before the plan ran?",
+     "slide": {
+      "type": "q",
+      "head": "Which two settings were fixed?",
+      "opts": [
+       "Plan name and migration type",
+       "Image access and static IPs",
+       "VM size and network map"
+      ],
+      "ok": 1,
+      "why": "The project couldn't pull the disk-kit image, and preserve static IPs had to go off.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Image access, and the static IP option.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "A plan names the source, the network and storage maps and the migration type, the checks catch setup gaps before anything moves, and the team's real work starts after Succeeded.",
+     "slide": {
+      "type": "summary",
+      "text": "<em>Succeeded</em> means the VM was copied, not that the <em>service</em> works.",
+      "next": "Next: Protect VMs on ROVS",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "Succeeded means the VM was copied, not that the service works.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Protecting VMs on ROVS follows.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

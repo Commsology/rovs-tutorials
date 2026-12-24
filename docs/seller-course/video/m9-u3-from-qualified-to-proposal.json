@@ -1,0 +1,954 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Selling",
+ "title": "Propose ROVS",
+ "unit": "m9-u3-from-qualified-to-proposal.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "RPO": "are pee oh",
+  "RTO": "are tee oh",
+  "vCPU": "vee see pee you",
+  "CPU": "see pee you",
+  "GPUs": "jee pee youz",
+  "go-live": "go live",
+  "hand-over": "hand over",
+  "IP": "eye pee",
+  "GPU": "jee pee you",
+  "VPN": "vee pee en",
+  "NSX": "en ess ex"
+ },
+ "sketches": {
+  "start": {
+   "w": 460,
+   "h": 200,
+   "shapes": [
+    {
+     "box": [
+      10,
+      70,
+      150,
+      56
+     ],
+     "title": "seller"
+    },
+    {
+     "line": [
+      170,
+      98,
+      280,
+      98
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      290,
+      70,
+      160,
+      56
+     ],
+     "heavy": true,
+     "title": "architect"
+    }
+   ]
+  },
+  "six": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      20,
+      280,
+      110
+     ],
+     "title": "Estate size"
+    },
+    {
+     "box": [
+      310,
+      20,
+      280,
+      110
+     ],
+     "title": "Zones"
+    },
+    {
+     "box": [
+      610,
+      20,
+      280,
+      110
+     ],
+     "title": "Storage"
+    },
+    {
+     "box": [
+      10,
+      170,
+      280,
+      110
+     ],
+     "title": "Network"
+    },
+    {
+     "box": [
+      310,
+      170,
+      280,
+      110
+     ],
+     "heavy": true,
+     "title": "Protection"
+    },
+    {
+     "box": [
+      610,
+      170,
+      280,
+      110
+     ],
+     "title": "Timeline"
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "title": "six items"
+    },
+    {
+     "box": [
+      10,
+      96,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "settle first"
+    },
+    {
+     "box": [
+      10,
+      182,
+      320,
+      56
+     ],
+     "title": "in writing"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "Your customer has answered your qualifying questions, and now they want a proposal for ROVS.",
+     "slide": {
+      "type": "title",
+      "head": "Propose ROVS",
+      "sub": "Hand over to the architect",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "This is where you bring in an architect, the person who designs the cluster.",
+     "hold": 0.6
+    },
+    {
+     "say": "What you tell the architect decides what gets ordered, and some of it can't be undone later.",
+     "hold": 0.6
+    },
+    {
+     "say": "So this module follows the deal from your hand-over to the architect, through the choices fixed at order, to what the proposal says and who answers what.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "The hand-over",
+       "Choices fixed at order",
+       "What the proposal says",
+       "When to bring someone in"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "The architect designs the cluster and decides what's ordered.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "Architect",
+        "Designs the cluster and its order"
+       ],
+       [
+        "Zone",
+        "An isolated part of an IBM Cloud region"
+       ],
+       [
+        "Pod and service networks",
+        "The cluster's internal address ranges"
+       ],
+       [
+        "RPO and RTO",
+        "Data that can be lost, time that can be down"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A zone is an isolated part of an IBM Cloud region, and a cluster uses one zone or three.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The pod and service networks are the cluster's own internal address ranges.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The RPO and RTO are how much data the customer can lose and how long it can be down.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "The hand-over",
+   "cues": [
+    {
+     "say": "The architect designs the cluster from what you hand over, and anything missing becomes a guess.",
+     "slide": {
+      "type": "diagram",
+      "head": "What the architect needs",
+      "sketch": "six"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The first thing they need is the size of what's moving, which the customer can take from its vSphere inventory.",
+     "do": [
+      [
+       "build",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Suppose the customer says it has about 2,000 VMs and asks you to pass that on.",
+     "hold": 0.6
+    },
+    {
+     "say": "That number alone can't size a cluster. The architect works out how many workers are needed for storage, for memory and for CPU, and takes the largest of the three answers.",
+     "hold": 0.6
+    },
+    {
+     "say": "So they need the disk, memory and vCPU for each group of similar VMs, and the largest VMs named separately, because an average hides them.",
+     "hold": 0.6
+    },
+    {
+     "say": "The number of VMware hosts doesn't help, and neither does the licence renewal date. Do add the guest operating systems, though, because the customer licenses Windows and RHEL itself.",
+     "hold": 0.6
+    },
+    {
+     "say": "Next come zones, one or three, and whether the customer expects VMs to move between them.",
+     "do": [
+      [
+       "build",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Always ask that second question, because live migration works inside one zone only.",
+     "hold": 0.6
+    },
+    {
+     "say": "For storage, the choice is ODF, which uses the workers' own drives, or File Storage for VPC.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Ask how fast the busiest disks must be. IBM doesn't publish a speed, so the customer measures its own.",
+     "hold": 0.6
+    },
+    {
+     "say": "For the network, find out which networks the VMs need and whether any VM must keep its address.",
+     "do": [
+      [
+       "build",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Ask how the cluster will connect to the customer's data center, and which ranges are in use there.",
+     "hold": 0.6
+    },
+    {
+     "say": "For protection, bring the RPO and RTO, the backup tool the customer prefers, and whether it needs a second region.",
+     "do": [
+      [
+       "build",
+       [
+        4
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "And finally the timeline, with the go-live date, the cluster build, and when each team can move its VMs.",
+     "do": [
+      [
+       "build",
+       [
+        5
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "If a Direct Link circuit is in the plan, raise it early, because IBM says one can take 30 to 60 days.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Choices fixed at order",
+   "cues": [
+    {
+     "say": "Some of what the architect decides is fixed once the cluster is ordered, and changing it later means a new cluster.",
+     "slide": {
+      "type": "table",
+      "head": "Fixed or changeable",
+      "cols": [
+       "Fixed at order",
+       "Changeable"
+      ],
+      "rows": [
+       [
+        "One zone or three",
+        "Number of workers"
+       ],
+       [
+        "Pod and service networks",
+        "Worker pools"
+       ],
+       [
+        "Size of each subnet",
+        "Cluster version"
+       ],
+       [
+        "The ROVS offering",
+        "Security group rules"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "table"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The first is one zone or three, because the storage layout is set when the cluster is first deployed.",
+     "do": [
+      [
+       "row",
+       0
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Zones can be added later, but the storage layout doesn't change with them, so going from one zone to three means a rebuild.",
+     "hold": 0.6
+    },
+    {
+     "say": "The second is the pod and service networks, and they can cause real trouble.",
+     "do": [
+      [
+       "row",
+       1
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Suppose a customer plans to connect its data center to the cluster in a few months, and the data center already uses a range that overlaps the pod network.",
+     "hold": 0.6
+    },
+    {
+     "say": "These networks can't be changed after the order, so that overlap can only be fixed by building a new cluster.",
+     "hold": 0.6
+    },
+    {
+     "say": "So put it to the customer like this, \"If your data center will ever connect to this cluster, check your address ranges against these before you order, because they can't be changed afterwards.\"",
+     "hold": 0.6
+    },
+    {
+     "say": "The third is the size of each subnet, and IBM recommends 256 addresses.",
+     "do": [
+      [
+       "row",
+       2
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The fourth is the ROVS offering itself.",
+     "do": [
+      [
+       "row",
+       3
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "If a customer copies a Terraform file that doesn't set the offering, it builds a standard ROKS cluster, with no error and the same bill.",
+     "hold": 0.6
+    },
+    {
+     "say": "Terraform never asks about storage, so three zones in the file prove nothing. The customer confirms it has ROVS from the Offering line in the cluster overview.",
+     "hold": 0.6
+    },
+    {
+     "say": "Storage isn't on the fixed list. ODF and File Storage are add-ons the customer can enable later, though moving an existing disk means copying it.",
+     "hold": 0.6
+    },
+    {
+     "say": "The number of workers, the worker pools, the cluster version and the security group rules can all change later.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "What the proposal says",
+   "cues": [
+    {
+     "say": "The proposal then starts by stating what IBM fixes, so the customer doesn't expect to choose it.",
+     "slide": {
+      "type": "list",
+      "head": "In the proposal",
+      "items": [
+       "What is fixed",
+       "The whole bill",
+       "No promise without proof",
+       "IBM in writing"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "That's bare metal workers, the five regions, the OVN-Kubernetes network, outbound traffic protection off, and the OVE licence with what it covers.",
+     "hold": 0.6
+    },
+    {
+     "say": "Next it shows the whole bill, because the platform price is only the start.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Networking, monitoring, backup, any second cluster and the licences inside the VMs all add to what the customer pays.",
+     "hold": 0.6
+    },
+    {
+     "say": "Then there's what the proposal never promises, and capacity comes first.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "In one order, the flavor the customer wanted was listed for the zone and the order was accepted. Then all three workers failed with insufficient capacity.",
+     "hold": 0.6
+    },
+    {
+     "say": "A listed flavor isn't proof of available capacity. So if a customer asks you to guarantee its flavor, you might say, \"Nobody can see capacity in advance, so the proposal can't promise it.\"",
+     "hold": 0.6
+    },
+    {
+     "say": "The proposal doesn't promise zero data loss either, or VMs moving between zones, or a migration date taken from a demo.",
+     "hold": 0.6
+    },
+    {
+     "say": "Some answers have to come from IBM in writing before they go in the proposal.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Take a customer that wants to replace its NSX firewall rules with network policies. IBM says only that network policies have some limitations, so tell the customer you'll get IBM's answer in writing before the proposal goes out.",
+     "hold": 0.6
+    },
+    {
+     "say": "The same goes for GPUs on the customer's flavor, File Storage snapshots, and enabling ODF encryption once the storage holds data.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "When to bring someone in",
+   "cues": [
+    {
+     "say": "Some questions aren't yours to answer, and this table shows who takes each one.",
+     "slide": {
+      "type": "table",
+      "head": "Who takes which question",
+      "cols": [
+       "Question",
+       "Who takes it"
+      ],
+      "rows": [
+       [
+        "Very large or busy VMs",
+        "An architect"
+       ],
+       [
+        "Addresses that must be kept",
+        "Architect and network team"
+       ],
+       [
+        "Encryption and access",
+        "Customer's security team"
+       ],
+       [
+        "GPUs, limited support",
+        "IBM, in writing"
+       ],
+       [
+        "Oracle",
+        "Oracle's account team"
+       ],
+       [
+        "Servers not on VMware",
+        "An architect and IBM"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "table"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Very large or busy VMs go to an architect.",
+     "do": [
+      [
+       "row",
+       0
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "When a busy VM has to move during maintenance, its migration can be cancelled at the time limit, and the VM stays where it was.",
+     "hold": 0.6
+    },
+    {
+     "say": "If VMs must keep their addresses, bring in the architect and the customer's network team together.",
+     "do": [
+      [
+       "row",
+       1
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Questions about encryption and access go to the customer's security team.",
+     "do": [
+      [
+       "row",
+       2
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "GPUs, and anything IBM lists as limited support, need IBM's answer in writing.",
+     "do": [
+      [
+       "row",
+       3
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Oracle questions go to Oracle's account team.",
+     "do": [
+      [
+       "row",
+       4
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Servers that aren't on VMware need an architect and IBM, because the migration toolkit doesn't move them.",
+     "do": [
+      [
+       "row",
+       5
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "RackWare is one option, but its published method moves servers to VPC virtual servers.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "An architect is sizing 2,000 VMs. What else do they need from you?",
+     "slide": {
+      "type": "q",
+      "head": "Sizing 2,000 VMs. What else?",
+      "opts": [
+       "Host count, average size",
+       "Licence type and renewal date",
+       "Per-group sizes and largest VMs"
+      ],
+      "ok": 2,
+      "why": "Sizing counts storage, memory and CPU; averages hide the large VMs.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "They need the disk, memory and vCPU of each group, and the largest VMs named separately.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Which of these can the customer change once the cluster is built?",
+     "slide": {
+      "type": "q",
+      "head": "Which can change after the build?",
+      "opts": [
+       "Number of workers",
+       "Pod and service networks",
+       "Size of each subnet"
+      ],
+      "ok": 0,
+      "why": "Worker pools, version, security group rules and storage add-ons change too.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Of these three, only the number of workers can change. The networks and the subnet size are fixed at order.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Your customer copied a Terraform file from an IBM example. What do you check?",
+     "slide": {
+      "type": "q",
+      "head": "Copied Terraform file. Confirm what?",
+      "opts": [
+       "It sets three zones",
+       "It sets the ROVS offering",
+       "It sets the storage choice"
+      ],
+      "ok": 1,
+      "why": "Without it Terraform silently builds a standard ROKS cluster.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Check that it sets the ROVS offering. Without it, the file builds a standard ROKS cluster.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "So, the architect needs six things from you before the design starts. Four choices are fixed once the cluster is ordered. And the proposal states what IBM fixes, shows the whole bill, and promises nothing that hasn't been shown.",
+     "slide": {
+      "type": "summary",
+      "text": "Settle what's <em>fixed</em> before the order, and promise only what's <em>proven</em>.",
+      "next": "Next: the final assessment",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "Settle what's fixed before the order, and promise only what's proven.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "That was the last module. The final assessment comes next.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,813 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Networking",
+ "title": "Choose a VM network",
+ "unit": "m5-u1-three-ways-to-connect-vms.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "VNI": "vee en eye",
+  "VLAN": "vee lan",
+  "NSX": "en ess ex",
+  "NetworkPolicy": "network policy",
+  "localnet": "local net",
+  "Localnet": "local net"
+ },
+ "sketches": {
+  "start": {
+   "w": 460,
+   "h": 220,
+   "shapes": [
+    {
+     "box": [
+      160,
+      10,
+      140,
+      56
+     ],
+     "heavy": true,
+     "title": "VM"
+    },
+    {
+     "line": [
+      200,
+      70,
+      80,
+      140
+     ],
+     "arrow": true
+    },
+    {
+     "line": [
+      230,
+      70,
+      230,
+      140
+     ],
+     "arrow": true
+    },
+    {
+     "line": [
+      260,
+      70,
+      380,
+      140
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      10,
+      150,
+      140,
+      56
+     ],
+     "title": "localnet"
+    },
+    {
+     "box": [
+      165,
+      150,
+      130,
+      56
+     ],
+     "title": "Layer 2"
+    },
+    {
+     "box": [
+      310,
+      150,
+      140,
+      56
+     ],
+     "title": "primary"
+    }
+   ]
+  },
+  "seg": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      880,
+      180
+     ],
+     "title": ""
+    },
+    {
+     "box": [
+      60,
+      60,
+      300,
+      90
+     ],
+     "title": "worker 1 VM"
+    },
+    {
+     "box": [
+      540,
+      60,
+      300,
+      90
+     ],
+     "title": "worker 2 VM"
+    },
+    {
+     "text": "one private segment",
+     "at": [
+      300,
+      240
+     ],
+     "hand": true
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "title": "localnet"
+    },
+    {
+     "box": [
+      10,
+      96,
+      320,
+      56
+     ],
+     "title": "Layer 2"
+    },
+    {
+     "box": [
+      10,
+      182,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "primary"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "The customer's network architect wants to know how its VMs will connect on ROVS, and the answer shapes the whole migration plan.",
+     "slide": {
+      "type": "title",
+      "head": "Choose a VM network",
+      "sub": "Three ways to connect",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Beyond the default network, there are three networks a VM can use, each with its own limits, and one choice can't be changed once a project exists.",
+     "hold": 0.6
+    },
+    {
+     "say": "Here are the three networks, why a fourth shape isn't for VMs, and how to match a customer's needs to one.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "The three networks",
+       "Why not Layer 3",
+       "Choosing one"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "The default network is the cluster's own network, which every VM, and every container group, called a pod, joins.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "Default network",
+        "The cluster's own network every VM joins"
+       ],
+       [
+        "Primary network",
+        "Replaces the default network for a project"
+       ],
+       [
+        "Secondary network",
+        "An extra interface beside the default one"
+       ],
+       [
+        "Network policy",
+        "OpenShift rules for which pods and VMs talk"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A primary network replaces the default network for the VMs in a project, a group of objects one team owns.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A secondary network is an extra interface beside the default one.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And network policy is OpenShift's rules for which pods and VMs can talk to each other.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Where a VM starts",
+   "cues": [
+    {
+     "say": "Every VM starts on the default network, which gives it no address on the customer's VPC subnets.",
+     "slide": {
+      "type": "statement",
+      "head": "Layer 3 isn't for VMs"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "When a VM needs more, an administrator defines an extra network once, and it appears in the projects the administrator selects.",
+     "hold": 0.6
+    },
+    {
+     "say": "The architect may propose a Layer 3 network because it scales well. Red Hat supports only two shapes for VMs, localnet and Layer 2.",
+     "hold": 0.6
+    },
+    {
+     "say": "The reason is that on a Layer 3 network each worker has its own address range, so a VM that live migrates to another worker lands in a different range and needs a new address.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Localnet",
+   "cues": [
+    {
+     "say": "The first shape, localnet, gives a VM an address on the customer's VPC subnet, so it behaves like any other server there.",
+     "slide": {
+      "type": "list",
+      "head": "Localnet",
+      "items": [
+       "VPC routing and Direct Link",
+       "One zone",
+       "No network policy"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Other VPC resources reach it directly, and the customer's data center reaches it through Transit Gateway or Direct Link, with no extra routes. No single appliance sits in the path.",
+     "hold": 0.6
+    },
+    {
+     "say": "Its virtual network interface, or VNI, belongs to one zone, so the VM stays in that zone.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "And network policy doesn't reach a localnet interface, because localnet is always a secondary network.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "So if the customer's security team plans to control that traffic with network policy, tell them the VPC security group on the VM's VNI is the control instead.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Secondary Layer 2",
+   "cues": [
+    {
+     "say": "The second shape is a secondary Layer 2 network, one private segment across all workers, so its VMs act as if they share one switch.",
+     "slide": {
+      "type": "diagram",
+      "head": "A private segment",
+      "sketch": "seg"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A VM whose only interface is on it reaches same-segment VMs only, with no route to subnets in the customer's VPC and no default route to the internet.",
+     "do": [
+      [
+       "build",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "In return it needs no VPC resources at all, with no VNI, no VLAN attachment and no routes, and a VM live migrates without anything moving with it.",
+     "hold": 0.6
+    },
+    {
+     "say": "A way out is a second interface on localnet, or a router pod, a container that forwards traffic, which is a single point of failure the customer owns.",
+     "hold": 0.6
+    },
+    {
+     "say": "Having no path out doesn't make the segment protected.",
+     "slide": {
+      "type": "tip",
+      "head": "No path out isn't protection",
+      "tip": "Policy doesn't cover the segment."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "In a lab test, a policy denying all incoming traffic in the project didn't stop other VMs on the segment reaching a database VM. Policy covers the primary network only, so the segment isn't a security boundary.",
+     "hold": 2.0
+    }
+   ]
+  },
+  {
+   "title": "Primary Layer 2",
+   "cues": [
+    {
+     "say": "The third shape is a primary Layer 2 network, which replaces the default network, and the cluster gives the VM an address for its whole life.",
+     "slide": {
+      "type": "list",
+      "head": "Primary Layer 2",
+      "items": [
+       "Network policy works",
+       "Keeps a VMware address",
+       "Chosen when the project is created"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Network policy works on the VM's main interface here, which the other two shapes don't offer.",
+     "do": [
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "And it's the only network where MTV, the migration tool, keeps a VMware VM's address, with the source VM powered on and the VMware guest tools running.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "To reach the VPC, the cluster advertises the network's address range and the VPC needs routes to it, which is more setup than localnet.",
+     "hold": 0.6
+    },
+    {
+     "say": "The catch is timing, because a project can join a primary network only when it's created.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "So a customer that wants to keep its VMware addresses decides this before the migration plan is written, because an existing project can't be switched.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Choosing one",
+   "cues": [
+    {
+     "say": "One cluster can run all three networks in different projects, so the choice is made for each workload.",
+     "slide": {
+      "type": "table",
+      "head": "Which network fits",
+      "cols": [
+       "The customer needs",
+       "Network"
+      ],
+      "rows": [
+       [
+        "VPC addresses and Direct Link",
+        "Localnet"
+       ],
+       [
+        "A private segment, no VPC",
+        "Secondary Layer 2"
+       ],
+       [
+        "Policy and VMware addresses kept",
+        "Primary Layer 2"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "table"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "VMs that should look like other VPC servers, reached over Direct Link, point to localnet.",
+     "do": [
+      [
+       "row",
+       0
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A private segment with no VPC resources points to secondary Layer 2.",
+     "do": [
+      [
+       "row",
+       1
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Network policy on each VM, and keeping VMware addresses, point to primary Layer 2.",
+     "do": [
+      [
+       "row",
+       2
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "If the architect wants a VMware comparison, and it's only a rough one, localnet is like a port group backed by a VLAN, and a secondary Layer 2 network is like an NSX segment.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A VM's only interface is on a secondary Layer 2 network. What can it reach?",
+     "slide": {
+      "type": "q",
+      "head": "Only on secondary Layer 2. Reach?",
+      "opts": [
+       "Same-segment VMs only",
+       "Subnets in the customer's VPC",
+       "The internet, by default route"
+      ],
+      "ok": 0,
+      "why": "No route to VPC subnets, the internet or on-premises without extra setup.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Same-segment VMs only.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Which needs no VPC resources at all?",
+     "slide": {
+      "type": "q",
+      "head": "Which needs no VPC resources at all?",
+      "opts": [
+       "Localnet network",
+       "Secondary Layer 2 network",
+       "Advertised primary Layer 2"
+      ],
+      "ok": 1,
+      "why": "Localnet needs a VNI and a VLAN attachment; advertised primary Layer 2 needs routes.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "A secondary Layer 2 network. Localnet needs a VNI, and an advertised primary Layer 2 network needs routes.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "A VM has a default and a localnet interface. Which does network policy cover?",
+     "slide": {
+      "type": "q",
+      "head": "Which interface does policy cover?",
+      "opts": [
+       "Both interfaces",
+       "Only the localnet interface",
+       "Only the default network"
+      ],
+      "ok": 2,
+      "why": "A NetworkPolicy covers a pod's primary network, and localnet is secondary.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Only the default network, because localnet is secondary.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Localnet puts a VM on a VPC subnet, secondary Layer 2 is a private segment that isn't a security boundary, primary Layer 2 brings policy and kept addresses, and Layer 3 isn't for VMs.",
+     "slide": {
+      "type": "summary",
+      "text": "Localnet for <em>VPC</em> addresses; primary Layer 2 for <em>policy</em> and kept addresses.",
+      "next": "Next: Give a VM a VPC address",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "Localnet for VPC addresses; primary Layer 2 for policy and kept addresses.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "The next module gives a VM a VPC address.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

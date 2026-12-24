@@ -1,0 +1,684 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Networking",
+ "title": "Explain the MTU on ROVS",
+ "unit": "m5-u3-the-fixed-mtu-settings-and-why-they-matter.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "Geneve": "jeh neev",
+  "VPN": "vee pee en",
+  "Localnet": "local net",
+  "localnet": "local net",
+  "100-byte": "hundred byte"
+ },
+ "sketches": {
+  "start": {
+   "w": 460,
+   "h": 210,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      440,
+      80
+     ],
+     "title": "workers",
+     "detail": "9000"
+    },
+    {
+     "box": [
+      10,
+      120,
+      340,
+      80
+     ],
+     "heavy": true,
+     "title": "overlay",
+     "detail": "8900"
+    },
+    {
+     "text": "100",
+     "at": [
+      370,
+      170
+     ],
+     "hand": true
+    }
+   ]
+  },
+  "sizes": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      880,
+      100
+     ],
+     "title": "Worker network cards",
+     "detail": "9000 bytes"
+    },
+    {
+     "box": [
+      10,
+      150,
+      700,
+      100
+     ],
+     "heavy": true,
+     "title": "Cluster overlay",
+     "detail": "8900 bytes"
+    },
+    {
+     "box": [
+      730,
+      150,
+      160,
+      100
+     ],
+     "title": "header",
+     "detail": "100 bytes"
+    }
+   ]
+  },
+  "paths": {
+   "w": 900,
+   "h": 280,
+   "shapes": [
+    {
+     "box": [
+      10,
+      20,
+      270,
+      120
+     ],
+     "title": "Default",
+     "detail": "8900"
+    },
+    {
+     "box": [
+      315,
+      20,
+      270,
+      120
+     ],
+     "title": "Layer 2",
+     "detail": "8900"
+    },
+    {
+     "box": [
+      620,
+      20,
+      270,
+      120
+     ],
+     "heavy": true,
+     "title": "Localnet",
+     "detail": "9000"
+    },
+    {
+     "text": "no tunnel",
+     "at": [
+      680,
+      220
+     ],
+     "hand": true
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "title": "9000 workers"
+    },
+    {
+     "box": [
+      10,
+      96,
+      320,
+      56
+     ],
+     "title": "8900 overlay"
+    },
+    {
+     "box": [
+      10,
+      182,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "no change"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "A customer's network engineer asks what the MTU is on ROVS, and whether they can set it.",
+     "slide": {
+      "type": "title",
+      "head": "Explain the MTU on ROVS",
+      "sub": "Two fixed packet sizes",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "It sounds like a detail, but it comes up in migration planning, in speed claims, and in proposals.",
+     "hold": 0.6
+    },
+    {
+     "say": "You'll learn the two fixed sizes, which VM interface gets which, how to answer a request to change them, and what a proposal says.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "The two numbers",
+       "Which interface gets which",
+       "Requests to change it",
+       "What a proposal says"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "The MTU, or maximum transmission unit, is the largest packet an interface carries, counted in bytes.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "MTU",
+        "The largest packet an interface carries"
+       ],
+       [
+        "Overlay",
+        "A virtual network on the workers' real network"
+       ],
+       [
+        "Geneve",
+        "The tunnel header the overlay adds"
+       ],
+       [
+        "Underlay",
+        "The real network beneath the overlay"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The overlay is a virtual network that runs on top of the workers' real network.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Geneve is the tunnel header that the overlay wraps around every packet.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And the underlay is the real network beneath the overlay.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "The two numbers",
+   "cues": [
+    {
+     "say": "Many networks use 1500 bytes, but a ROVS worker's network cards carry packets up to 9000 bytes.",
+     "slide": {
+      "type": "diagram",
+      "head": "Two packet sizes",
+      "sketch": "sizes"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The cluster's overlay, which the default network and Layer 2 networks use, runs at 8900.",
+     "do": [
+      [
+       "build",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The Geneve header takes the whole 100-byte difference, because the overlay wraps every packet in it.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "It isn't a reserve for IBM management traffic, or security group overhead, and two ROVS clusters built independently showed the same two numbers.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Which interface gets which",
+   "cues": [
+    {
+     "say": "Different VM networks take different paths, so one VM with two interfaces can show two values.",
+     "slide": {
+      "type": "diagram",
+      "head": "Which interface gets which",
+      "sketch": "paths"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The default network and the Layer 2 overlay both give a VM 8900, and the guest comes up with it unasked.",
+     "do": [
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Localnet joins the worker's network directly, with no tunnel, so it keeps the full 9000.",
+     "do": [
+      [
+       "build",
+       [
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "So when an engineer sees 9000 on one interface and 8900 on the other and reports a misconfiguration, tell them it's expected, and neither value should change.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Requests to change it",
+   "cues": [
+    {
+     "say": "The engineer's next question is whether they can change the values, and the answer is no.",
+     "slide": {
+      "type": "tip",
+      "head": "IBM says not to change either value",
+      "tip": "Don't force smaller values in guests."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "IBM mandates both values when it builds the cluster, and its limits page says they must not be changed.",
+     "hold": 0.6
+    },
+    {
+     "say": "The network team may have a guide that sets a VM's MTU to 1400. That suits a cluster with a standard-size underlay, and ROVS's underlay isn't 1500, so leave the guests at the cluster's value.",
+     "hold": 0.6
+    },
+    {
+     "say": "The MTU isn't a storage tuning lever either. Raising the overlay to 9000 isn't possible, and it's not a choice made at order time.",
+     "hold": 0.6
+    },
+    {
+     "say": "It comes up in a VMware migration, because the network carrying VM data must use the same MTU on both sides. The ROVS value can't change, so if they differ, the VMware side changes.",
+     "hold": 0.8
+    },
+    {
+     "say": "And a larger packet isn't the same as more speed. Between two pods on one worker, the default network carried 58.3 gigabits a second and a Layer 2 network about 20 gigabits, on one cluster only, so measure the customer's own workload.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "What a proposal says",
+   "cues": [
+    {
+     "say": "In a proposal, state both values as fixed by IBM, and don't promise a size the customer can pick.",
+     "slide": {
+      "type": "statement",
+      "head": "Fixed at 9000 and 8900"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The order form has no packet size setting, and ROVS doesn't use 1500.",
+     "hold": 0.6
+    },
+    {
+     "say": "Nobody has tested large packets over a VPN or Direct Link, so check with IBM before promising they arrive unchanged.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "What accounts for the 100-byte difference?",
+     "slide": {
+      "type": "q",
+      "head": "What accounts for the 100-byte difference?",
+      "opts": [
+       "IBM's management traffic reserve",
+       "Security group overhead",
+       "The Geneve header"
+      ],
+      "ok": 2,
+      "why": "The overlay wraps each packet in a tunnel header taken from the 9000 bytes.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "The Geneve header.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Which VM network keeps the full 9000 bytes?",
+     "slide": {
+      "type": "q",
+      "head": "Which VM network keeps 9000 bytes?",
+      "opts": [
+       "Localnet",
+       "Layer 2 overlay",
+       "Default network"
+      ],
+      "ok": 0,
+      "why": "Localnet has no tunnel. The default and Layer 2 overlay both read 8900.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Localnet, because it has no tunnel.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Can a customer tune the MTU to speed up storage?",
+     "slide": {
+      "type": "q",
+      "head": "Tune the MTU for storage?",
+      "opts": [
+       "Yes, raise overlay to 9000",
+       "No, not a tuning lever",
+       "Yes, only at order time"
+      ],
+      "ok": 1,
+      "why": "The MTU is pre-set and must not be changed.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "No, it's not a tuning lever.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "The workers carry 9000 and the overlay 8900 because of the tunnel header, localnet keeps 9000, IBM fixes both, and in a VMware migration the VMware side adjusts.",
+     "slide": {
+      "type": "summary",
+      "text": "<em>9000</em> on the workers, <em>8900</em> on the overlay, and neither changes.",
+      "next": "Next: Who is responsible for each operator",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "9000 on the workers, 8900 on the overlay, and neither changes.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Next is who is responsible for each operator.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

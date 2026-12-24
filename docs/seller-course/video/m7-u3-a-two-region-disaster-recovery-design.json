@@ -1,0 +1,769 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Protection",
+ "title": "Design disaster recovery for ROVS",
+ "unit": "m7-u3-a-two-region-disaster-recovery-design.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "DR": "dee are",
+  "RPO": "are pee oh",
+  "RTO": "are tee oh",
+  "RHACM": "are aitch ay see em",
+  "ACM": "ay see em",
+  "IP": "eye pee"
+ },
+ "sketches": {
+  "start": {
+   "w": 460,
+   "h": 220,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      180,
+      60
+     ],
+     "heavy": true,
+     "title": "region 1"
+    },
+    {
+     "line": [
+      200,
+      40,
+      260,
+      40
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      270,
+      10,
+      180,
+      60
+     ],
+     "title": "region 2"
+    },
+    {
+     "box": [
+      150,
+      140,
+      160,
+      60
+     ],
+     "title": "hub"
+    }
+   ]
+  },
+  "layout": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      20,
+      330,
+      120
+     ],
+     "heavy": true,
+     "title": "Production",
+     "detail": "ROVS, ODF, VMs"
+    },
+    {
+     "line": [
+      350,
+      80,
+      540,
+      80
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      560,
+      20,
+      330,
+      120
+     ],
+     "title": "Recovery",
+     "detail": "ROVS, ODF, idle"
+    },
+    {
+     "text": "disks copied",
+     "at": [
+      370,
+      60
+     ],
+     "hand": true
+    },
+    {
+     "box": [
+      300,
+      190,
+      300,
+      90
+     ],
+     "title": "Hub",
+     "detail": "RHACM"
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "title": "RPO, RTO"
+    },
+    {
+     "box": [
+      10,
+      96,
+      320,
+      56
+     ],
+     "title": "hub"
+    },
+    {
+     "box": [
+      10,
+      182,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "manual"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "A customer's head of infrastructure tells you its VMs can't be down for hours if a region fails, and asks what ROVS offers.",
+     "slide": {
+      "type": "title",
+      "head": "Design disaster recovery for ROVS",
+      "sub": "Two regions and a hub",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The answer is Regional DR, and a seller has to know its shape, its tested results and its costs before promising anything.",
+     "hold": 0.6
+    },
+    {
+     "say": "This module lays out the two clusters and the hub, reads what the failover tests showed, and lists what the customer has to accept.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "The layout",
+       "What the tests showed",
+       "What the customer accepts"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "The recovery point objective, RPO, is how much data the customer can afford to lose.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "RPO",
+        "How much data the customer can lose"
+       ],
+       [
+        "RTO",
+        "How long the customer can be down"
+       ],
+       [
+        "Regional DR",
+        "Copies VM disks to a second region"
+       ],
+       [
+        "Hub",
+        "The cluster that controls failover"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The recovery time objective, RTO, is how long it can afford to be down.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "ODF Regional DR uses the cluster's storage, ODF, to copy VM disks between two ROVS clusters in two regions.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And the hub is a third cluster that manages both, and starts a failover.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Two numbers first",
+   "cues": [
+    {
+     "say": "Those two numbers decide the design, so the customer agrees its RPO and RTO before anyone talks about technology.",
+     "slide": {
+      "type": "table",
+      "head": "Three designs",
+      "cols": [
+       "",
+       "Data lost",
+       "Down for"
+      ],
+      "rows": [
+       [
+        "Backup and rebuild",
+        "Since last backup",
+        "Hours"
+       ],
+       [
+        "Regional DR",
+        "Since last copy",
+        "Minutes"
+       ],
+       [
+        "Doing nothing",
+        "Everything",
+        "A full rebuild"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "table"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Hourly backups to another region lose everything since the last backup, and a rebuild takes hours.",
+     "do": [
+      [
+       "row",
+       0
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Regional DR copies disks at intervals, five minutes in IBM's example, and recovers in minutes, though the application still has to start.",
+     "do": [
+      [
+       "row",
+       1
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Doing nothing means everything is lost, and a rebuild from scratch.",
+     "do": [
+      [
+       "row",
+       2
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "So a customer whose database can lose at most five minutes of writes, and must be back within an hour, needs Regional DR with a second cluster.",
+     "hold": 0.6
+    },
+    {
+     "say": "Backups still matter, because they protect the data. They don't get the application running again quickly, since a new ROVS cluster to restore into takes 30 to 45 minutes before the storage, networking and restore even start.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "The layout",
+   "cues": [
+    {
+     "say": "In the layout, a production ROVS cluster runs the VMs, and ODF copies their disks to a recovery cluster in another region.",
+     "slide": {
+      "type": "diagram",
+      "head": "Regional DR layout",
+      "sketch": "layout"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A hub cluster runs Red Hat Advanced Cluster Management, RHACM, which manages both clusters, and where a person starts a failover.",
+     "do": [
+      [
+       "build",
+       [
+        4
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The hub runs no VMs and no ODF, so it needs no bare metal, and a standard cluster on virtual servers will do.",
+     "hold": 0.6
+    },
+    {
+     "say": "So on the ROVS order form, the customer leaves the ACM option unticked for its VM clusters.",
+     "slide": {
+      "type": "tip",
+      "head": "Don't build the hub on ROVS",
+      "tip": "It needs no bare metal."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Ticking it would put the hub on the most expensive servers in the estate, so if a customer plans that, suggest a standard cluster instead.",
+     "hold": 2.0
+    }
+   ]
+  },
+  {
+   "title": "What the tests showed",
+   "cues": [
+    {
+     "say": "In IBM's tests, one protected VM was ready on the second cluster 81 seconds after failover started.",
+     "slide": {
+      "type": "statement",
+      "head": "About a minute, minus the last writes"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Another, failed over five times, was ready 46 to 80 seconds after each request.",
+     "hold": 0.6
+    },
+    {
+     "say": "Writes made after the last copy were lost, so a customer who expects everything was always kept will be disappointed.",
+     "hold": 0.6
+    },
+    {
+     "say": "And in the first failover on a new disk, a file written nine minutes earlier didn't arrive, so not every earlier file was kept, and the cause wasn't found.",
+     "hold": 0.8
+    },
+    {
+     "say": "All the test clusters were in one region, so the loss of a whole region wasn't shown. So a seller can quote failover in about a minute with the latest writes lost, and should add that a region loss wasn't tested.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "What the customer accepts",
+   "cues": [
+    {
+     "say": "A person starts the failover, in the RHACM console.",
+     "slide": {
+      "type": "list",
+      "head": "What the customer accepts",
+      "items": [
+       "A manual failover",
+       "New IP addresses",
+       "Flattened clones",
+       "A second full cluster"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The second cluster has its own VPC and subnets, so the VMs get new IP addresses.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A disk cloned from a golden image, the template disk, doesn't replicate until it's flattened, which means made into a standalone disk, and nothing warns.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The second cluster runs and bills all the time, and RHACM is a separate purchase.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "IBM's runbook also says the customer updates, monitors and reinstalls the optional DR operators. That's the customer's job, and not IBM's as the service owner, or Red Hat's as the publisher.",
+     "hold": 0.6
+    },
+    {
+     "say": "The labels that let the two clusters talk need checking after every worker reload.",
+     "slide": {
+      "type": "tip",
+      "head": "Check after every worker reload",
+      "tip": "Replication can stop with no alarm."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A reload, for example during a fix pack, can strip them, and replication then stops with no alarm. So the customer's team lists the labels after every reload and puts back any that are missing.",
+     "hold": 2.0
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A customer can lose five minutes and must be back within an hour. Which design fits?",
+     "slide": {
+      "type": "q",
+      "head": "Lose five minutes, back in an hour?",
+      "opts": [
+       "Hourly backups to another region",
+       "Doing nothing",
+       "Regional DR, second cluster"
+      ],
+      "ok": 2,
+      "why": "Backups lose everything since the last one; a rebuild takes hours.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Regional DR, with a second cluster.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "What happened to data when protected VMs failed over?",
+     "slide": {
+      "type": "q",
+      "head": "Data at failover in the tests?",
+      "opts": [
+       "Writes after last copy lost",
+       "Everything was always kept",
+       "Every earlier file was kept"
+      ],
+      "ok": 0,
+      "why": "Regional DR copies at intervals, so the loss is up to one interval.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Writes after the last copy were lost.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Who updates the optional operators in a Regional DR setup?",
+     "slide": {
+      "type": "q",
+      "head": "Who updates the DR operators?",
+      "opts": [
+       "IBM, as the service owner",
+       "The customer",
+       "Red Hat, as the publisher"
+      ],
+      "ok": 1,
+      "why": "IBM's runbook says the customer is responsible for updating and reinstalling them.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "The customer.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Regional DR needs two ROVS clusters and a hub on ordinary servers, it failed over in about a minute while losing the latest writes, and the customer accepts a manual failover, new addresses, a second bill and its own operators.",
+     "slide": {
+      "type": "summary",
+      "text": "Regional DR loses writes since the last <em>copy</em>; a <em>person</em> fails over.",
+      "next": "Next: Control access and encryption",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "Regional DR loses writes since the last copy; a person fails over.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Access and encryption are next.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

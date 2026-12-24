@@ -54,7 +54,7 @@
   <div class="cols">
     <div style="display:grid;gap:12px">
       <p>ODF is built on Ceph, an open-source storage system. The console and IBM's pages use the name Ceph.</p>
-      <p><b>Chosen when the cluster is ordered.</b> The order form has two storage options, ODF and File Storage for VPC, and at least one is required. ODF is pre-selected, with the Advanced plan, local storage and the Performance resource profile. The customer doesn't install storage afterwards.</p>
+      <p><b>Chosen at order time, or added later.</b> The order form has two storage options, ODF and File Storage for VPC, and at least one is required. ODF is pre-selected, with the Advanced plan, local storage and the Performance resource profile. Both are IBM add-ons, so a customer can also enable one after the order.</p>
       <p><b>No VPC block volumes.</b> A standard cluster on IBM's managed OpenShift service (ROKS) often uses IBM Cloud block volumes. A ROVS cluster doesn't deploy or use them at all.</p>
       <p><b>Storage and servers fail together.</b> Because the drives are inside the workers, IBM warns that data can become unavailable when a worker fails. Step 2 shows what that means.</p>
       <p>An approximate comparison of our own: ODF plays the role of vSAN. Like vSAN, it pools the hosts' local disks into shared storage, and the storage and the compute fail together.</p>

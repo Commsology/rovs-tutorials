@@ -1,0 +1,683 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Protection",
+ "title": "Protect VMs on ROVS",
+ "unit": "m7-u1-four-layers-of-protection.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "DR": "dee are",
+  "HA": "aitch ay",
+  "IP": "eye pee",
+  "Kasten": "kasten"
+ },
+ "sketches": {
+  "start": {
+   "w": 460,
+   "h": 250,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      440,
+      50
+     ],
+     "title": "second region"
+    },
+    {
+     "box": [
+      40,
+      70,
+      380,
+      50
+     ],
+     "title": "backup"
+    },
+    {
+     "box": [
+      70,
+      130,
+      320,
+      50
+     ],
+     "title": "snapshot"
+    },
+    {
+     "box": [
+      100,
+      190,
+      260,
+      50
+     ],
+     "heavy": true,
+     "title": "running VMs"
+    }
+   ]
+  },
+  "layers": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      20,
+      200,
+      120
+     ],
+     "title": "HA",
+     "detail": "a worker"
+    },
+    {
+     "box": [
+      235,
+      20,
+      200,
+      120
+     ],
+     "title": "Snapshot",
+     "detail": "a bad change"
+    },
+    {
+     "box": [
+      460,
+      20,
+      200,
+      120
+     ],
+     "title": "Backup",
+     "detail": "the cluster"
+    },
+    {
+     "box": [
+      685,
+      20,
+      205,
+      120
+     ],
+     "heavy": true,
+     "title": "Regional DR",
+     "detail": "the region"
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "title": "four layers"
+    },
+    {
+     "box": [
+      10,
+      96,
+      320,
+      56
+     ],
+     "title": "snapshot: rollback"
+    },
+    {
+     "box": [
+      10,
+      182,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "backup leaves"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "A customer's head of infrastructure has been told that snapshots are enough to protect its VMs on ROVS, and asks you to confirm it.",
+     "slide": {
+      "type": "title",
+      "head": "Protect VMs on ROVS",
+      "sub": "Four layers, four failures",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "They aren't, and the reason is that a worker failing, a bad change, a lost cluster and a lost region each need a different protection.",
+     "hold": 0.6
+    },
+    {
+     "say": "This module sets out the four layers and what each covers, what a snapshot can't do, and what no layer on ROVS promises.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "Four layers",
+       "What a snapshot can't do",
+       "What no layer promises"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "High availability keeps VMs running when one worker fails or is serviced.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "High availability",
+        "Keeps VMs running when a worker fails"
+       ],
+       [
+        "Snapshot",
+        "Records a VM's disks at one moment"
+       ],
+       [
+        "Backup",
+        "A copy kept off the cluster"
+       ],
+       [
+        "Regional DR",
+        "A second cluster in another region"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A snapshot records a VM's disks at one moment, so the VM can go back to it.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A backup is a copy kept off the cluster.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And Regional DR, regional disaster recovery, uses a second cluster in another region.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Four layers",
+   "cues": [
+    {
+     "say": "Each kind of failure has its own layer.",
+     "slide": {
+      "type": "diagram",
+      "head": "Which layer covers which failure",
+      "sketch": "layers"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "High availability covers a worker failing or being serviced, inside one cluster, and nothing larger.",
+     "do": [
+      [
+       "build",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "ODF's three copies of each disk belong to this layer. So if a customer says those copies cover an administrator deleting a VM by mistake, they don't, because a deletion reaches all three.",
+     "hold": 0.6
+    },
+    {
+     "say": "A snapshot covers a bad change, by rolling back on the same cluster.",
+     "do": [
+      [
+       "build",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A backup covers losing the cluster, because the copy is outside it, and it has to be outside the region too.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "And Regional DR covers losing the region, with a second cluster that can take over.",
+     "do": [
+      [
+       "build",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Spreading one cluster across zones doesn't count as disaster recovery, because it doesn't survive losing the region, and IBM recommends a single zone for virtualization anyway.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "What a snapshot can't do",
+   "cues": [
+    {
+     "say": "A snapshot lives on the same storage as its VM, so if that storage is lost, the snapshot goes with it.",
+     "slide": {
+      "type": "tip",
+      "head": "A snapshot isn't a backup",
+      "tip": "It shares the VM's storage."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "That makes it a tool for rollback before a change, with the snapshot taken while the VM is stopped, and not for recovering after cluster loss or region loss.",
+     "hold": 0.6
+    },
+    {
+     "say": "It also has a restore rule. Red Hat's documentation says only a snapshot taken while the VM was stopped can be restored, and the VM must be stopped for the restore.",
+     "hold": 0.6
+    },
+    {
+     "say": "So a customer who snapshots running VMs every night and calls it the backup may have nothing to restore, and nothing warns them until they try.",
+     "hold": 2.0
+    }
+   ]
+  },
+  {
+   "title": "Backup and Regional DR",
+   "cues": [
+    {
+     "say": "ROVS has no backup service to switch on, so the customer chooses and installs a tool.",
+     "slide": {
+      "type": "list",
+      "head": "Backup tools",
+      "items": [
+       "OADP: Red Hat's tool",
+       "Veeam Kasten: IBM's documented path",
+       "IBM Cloud Backup and Recovery: a preview"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "OADP is Red Hat's backup component, and the next module shows it.",
+     "do": [
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Veeam Kasten is IBM's documented path for production, with schedules, retention and export off the cluster, and it needs an enterprise licence beyond five workers.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "IBM Cloud Backup and Recovery, IBM's own service, calls its OpenShift Virtualization backup a preview for testing, and no IBM page names ROVS.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "For cost, backups in another region need Object Storage and a backup product licence, and recovery takes hours. Regional DR recovers faster, but it means a second cluster always running, plus a small hub cluster that controls failover.",
+     "hold": 0.6
+    },
+    {
+     "say": "So for a customer that can accept several hours of downtime after losing its cluster and wants the lowest running cost, backups in another region are the fit.",
+     "hold": 0.6
+    },
+    {
+     "say": "Regional DR has limits too, because ODF copies the disks at intervals, five minutes in IBM's example, and writes since the last copy can be lost.",
+     "slide": {
+      "type": "tip",
+      "head": "No zero data loss, no automatic failover",
+      "tip": "No layer on ROVS promises either."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Failover doesn't happen by itself, because a person decides, and VMs don't keep their IP addresses, because the second cluster has different subnets. So if a customer asks for zero data loss and automatic failover, tell them ROVS offers neither.",
+     "hold": 2.0
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Which layer fits several hours of downtime at the lowest cost?",
+     "slide": {
+      "type": "q",
+      "head": "Hours of downtime, lowest cost?",
+      "opts": [
+       "Backups in another region",
+       "Regional DR, always running",
+       "Snapshots on the cluster"
+      ],
+      "ok": 0,
+      "why": "They cost Object Storage and a licence; recovery takes hours.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Backups in another region, because snapshots on the cluster go down with it and Regional DR costs a second running cluster.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "What can a snapshot be relied on for?",
+     "slide": {
+      "type": "q",
+      "head": "What can a snapshot be relied on for?",
+      "opts": [
+       "Recovering after cluster loss",
+       "Rollback before a change",
+       "Recovering after region loss"
+      ],
+      "ok": 1,
+      "why": "It sits on the VM's own storage, so it doesn't survive a lost cluster.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Rollback before a change.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Which statement about Regional DR on ROVS is true?",
+     "slide": {
+      "type": "q",
+      "head": "Which is true of Regional DR?",
+      "opts": [
+       "Failover happens by itself",
+       "VMs keep their IP addresses",
+       "It needs a second cluster"
+      ],
+      "ok": 2,
+      "why": "Failover is a person's decision, and VMs get new addresses.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "It needs a second cluster in another region.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "High availability covers a worker, snapshots cover a bad change on the same storage, backups must leave the cluster and the region, and Regional DR covers a region but promises neither zero data loss nor automatic failover.",
+     "slide": {
+      "type": "summary",
+      "text": "A snapshot rolls back a <em>change</em>; a <em>backup</em> leaves the region.",
+      "next": "Next: Demonstrate backup and restore with OADP",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "A snapshot rolls back a change; a backup leaves the region.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Next, a backup and restore with OADP.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

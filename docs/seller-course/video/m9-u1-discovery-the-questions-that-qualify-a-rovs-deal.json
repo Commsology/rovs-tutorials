@@ -1,0 +1,797 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Selling",
+ "title": "Qualify a ROVS deal",
+ "unit": "m9-u1-discovery-the-questions-that-qualify-a-rovs-deal.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "SAP": "ess ay pee",
+  "HANA": "hana",
+  "SQL": "ess cue el",
+  "GPUs": "jee pee youz",
+  "VSI": "vee ess eye",
+  "IT": "eye tee",
+  "DR": "dee are",
+  "Shared-disk": "shared disk",
+  "shared-disk": "shared disk",
+  "bring-your-own": "bring your own"
+ },
+ "sketches": {
+  "start": {
+   "w": 460,
+   "h": 200,
+   "shapes": [
+    {
+     "box": [
+      10,
+      70,
+      120,
+      56
+     ],
+     "heavy": true,
+     "title": "licence"
+    },
+    {
+     "line": [
+      140,
+      98,
+      170,
+      98
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      180,
+      70,
+      110,
+      56
+     ],
+     "title": "estate"
+    },
+    {
+     "line": [
+      300,
+      98,
+      330,
+      98
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      340,
+      70,
+      110,
+      56
+     ],
+     "title": "expect"
+    }
+   ]
+  },
+  "order": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      20,
+      260,
+      110
+     ],
+     "heavy": true,
+     "title": "1 Licence",
+     "detail": "containers?"
+    },
+    {
+     "line": [
+      280,
+      75,
+      320,
+      75
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      330,
+      20,
+      260,
+      110
+     ],
+     "title": "2 Estate"
+    },
+    {
+     "line": [
+      600,
+      75,
+      640,
+      75
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      650,
+      20,
+      240,
+      110
+     ],
+     "title": "3 Platform",
+     "detail": "region, workers"
+    },
+    {
+     "box": [
+      10,
+      190,
+      260,
+      90
+     ],
+     "title": "ROVS fits"
+    },
+    {
+     "box": [
+      330,
+      190,
+      260,
+      90
+     ],
+     "title": "ROKS instead"
+    },
+    {
+     "box": [
+      650,
+      190,
+      240,
+      90
+     ],
+     "title": "Neither"
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "licence first"
+    },
+    {
+     "box": [
+      10,
+      96,
+      320,
+      56
+     ],
+     "title": "estate"
+    },
+    {
+     "box": [
+      10,
+      182,
+      320,
+      56
+     ],
+     "title": "expectations"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "You're on a first call with the IT manager of a company that runs VMware and wants its VMs on IBM Cloud.",
+     "slide": {
+      "type": "title",
+      "head": "Qualify a ROVS deal",
+      "sub": "The first call",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A few answers on this call decide whether ROVS fits at all, so the order of the questions matters.",
+     "hold": 0.6
+    },
+    {
+     "say": "This module sets out the questions in order, the answers that rule ROVS out, and how to read the customer's expectations about failover, addresses and zones.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "The questions, in order",
+       "Answers that rule ROVS out",
+       "What the customer expects"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "ROKS is IBM's managed OpenShift on IBM Cloud, and ROVS is a ROKS cluster that IBM sets up for VMs.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "ROKS",
+        "IBM's managed OpenShift on IBM Cloud"
+       ],
+       [
+        "OVE",
+        "The licence ROVS uses, for VMs"
+       ],
+       [
+        "Nested virtualization",
+        "A VM that runs its own hypervisor"
+       ],
+       [
+        "VSI for VPC",
+        "IBM's virtual server service"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "OVE, the OpenShift Virtualization Engine licence, covers VMs and the container-based infrastructure around them.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Nested virtualization means a VM that runs a hypervisor of its own.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And VSI for VPC is IBM's virtual server service.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "The questions, in order",
+   "cues": [
+    {
+     "say": "Ask about the licence, then the estate, then the platform.",
+     "slide": {
+      "type": "diagram",
+      "head": "Ask in this order",
+      "sketch": "order"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The licence question comes before VM count and sizes, or which region the customer prefers. Ask whether, besides the VMs, the customer's own teams will build container applications on this platform in the next year or two.",
+     "hold": 0.6
+    },
+    {
+     "say": "If yes, a ROKS cluster where the customer installs OpenShift Virtualization fits better, because its licence covers VMs and containers.",
+     "do": [
+      [
+       "build",
+       [
+        6
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "OVE doesn't cover container applications the customer builds, and ROVS takes no bring-your-own licence, so a customer with its own OpenShift entitlement needs the ROKS option too.",
+     "do": [
+      [
+       "build",
+       [
+        5
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "For ordinary VMs, ordinary networking and storage, and no Kubernetes skills, IBM points to VSI for VPC instead of either cluster.",
+     "do": [
+      [
+       "build",
+       [
+        7
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Keep the names apart on the call.",
+     "slide": {
+      "type": "tip",
+      "head": "One name, one product",
+      "tip": "The add-on is inside ROVS."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The virtualization add-on is IBM's name for a part inside ROVS. Use the name only for that, because a customer who hears it for the ROKS option will think the two are one product.",
+     "hold": 2.0
+    }
+   ]
+  },
+  {
+   "title": "Answers that rule ROVS out",
+   "cues": [
+    {
+     "say": "Four answers end a ROVS proposal for that workload, so ask about each on the first call.",
+     "slide": {
+      "type": "list",
+      "head": "These don't fit ROVS",
+      "items": [
+       "A hypervisor inside a VM",
+       "Production SAP",
+       "Shared-disk SQL Server clusters",
+       "Physical or non-VMware servers"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "IBM doesn't support nested virtualization on ROVS, even though one ran in a test.",
+     "do": [
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "SAP doesn't support production HANA or its business applications on OpenShift Virtualization, though development SAP can run.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "SQL Server failover clusters that share a disk fail, while Always On Availability Groups work, with every replica licensed.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "And the Migration Toolkit for Virtualization connects only to vCenter, VMware's management server, so physical servers and other hypervisors need another route.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "So if a list has three of those workloads and 30 Linux VMs, ROVS fits only the 30 Linux VMs, and bare metal doesn't change that. Proposing all four would be wrong, and so would proposing only the three special ones.",
+     "hold": 0.6
+    },
+    {
+     "say": "Two more need someone else's word. For GPUs, get the exact configuration from IBM in writing.",
+     "hold": 0.6
+    },
+    {
+     "say": "For Oracle, no certification is published, so the customer asks its Oracle account team. Running on bare metal doesn't mean Oracle supports it, and choosing the ROKS option doesn't settle it either.",
+     "hold": 0.6
+    },
+    {
+     "say": "ROVS also has bare metal workers only, and accepts orders in five regions, so a customer that wants virtual server workers or another region needs a standard cluster.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "What the customer expects",
+   "cues": [
+    {
+     "say": "A customer from VMware brings habits that ROVS handles differently, and each one is worth raising on the first call.",
+     "slide": {
+      "type": "table",
+      "head": "VMware habits on ROVS",
+      "cols": [
+       "Expectation",
+       "On ROVS"
+      ],
+      "rows": [
+       [
+        "Host fails, VM restarts",
+        "Waits for the worker"
+       ],
+       [
+        "Region fails over itself",
+        "A person starts it"
+       ],
+       [
+        "VM keeps its address",
+        "Primary Layer 2 only"
+       ],
+       [
+        "Live move across zones",
+        "Inside one zone only"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "table"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "When a server fails, a VM whose run setting is Always waits for its worker to return, or for an administrator to remove the failed worker's entry.",
+     "do": [
+      [
+       "row",
+       0
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Regional DR copies disks at intervals, and a person starts the failover, using a second cluster in another region.",
+     "do": [
+      [
+       "row",
+       1
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A VM keeps its address only on a primary Layer 2 network, with the source VM on and VMware Tools running.",
+     "do": [
+      [
+       "row",
+       2
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "And live migration works inside one zone only, so moving a VM to another zone needs a shutdown.",
+     "do": [
+      [
+       "row",
+       3
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Which question do you ask first on a discovery call?",
+     "slide": {
+      "type": "q",
+      "head": "Which question do you ask first?",
+      "opts": [
+       "Will teams build containers?",
+       "VM count and sizes",
+       "Which region it prefers"
+      ],
+      "ok": 0,
+      "why": "The licence decides, and the answer can end the ROVS proposal.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Whether teams will build containers.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "A list has a hypervisor inside a VM, production SAP HANA, a shared-disk SQL Server cluster, and 30 Linux VMs. Which can you propose?",
+     "slide": {
+      "type": "q",
+      "head": "Which of four workloads fit ROVS?",
+      "opts": [
+       "All four",
+       "Only the 30 Linux VMs",
+       "Only the three special ones"
+      ],
+      "ok": 1,
+      "why": "Nested virtualization, production SAP HANA and shared-disk SQL Server clusters don't fit.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Only the 30 Linux VMs.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "A customer runs Oracle in 60 VMs and asks if that's supported. Where does the question go?",
+     "slide": {
+      "type": "q",
+      "head": "Oracle in 60 VMs?",
+      "opts": [
+       "Oracle supports any bare metal",
+       "Only the ROKS option works",
+       "Ask its Oracle account team"
+      ],
+      "ok": 2,
+      "why": "No certification is published; it's a commercial question before migration.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "To its Oracle account team.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "The licence question comes first, four answers rule ROVS out, GPUs need IBM's answer in writing, Oracle goes to its own account team, and VMware habits about failover, addresses and zones need resetting early.",
+     "slide": {
+      "type": "summary",
+      "text": "Ask the <em>licence</em> question before anything else.",
+      "next": "Next: Answer customer objections",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "Ask the licence question before anything else.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Answering customer objections comes next.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

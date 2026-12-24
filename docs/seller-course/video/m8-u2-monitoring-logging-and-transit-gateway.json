@@ -1,0 +1,798 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Operations",
+ "title": "Monitor VMs and connect networks",
+ "unit": "m8-u2-monitoring-logging-and-transit-gateway.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "CPU": "see pee you",
+  "VPCs": "vee pee seez",
+  "GB": "gigabytes",
+  "GW": "gateway",
+  "64-core": "sixty four core"
+ },
+ "sketches": {
+  "start": {
+   "w": 460,
+   "h": 220,
+   "shapes": [
+    {
+     "box": [
+      10,
+      80,
+      140,
+      60
+     ],
+     "heavy": true,
+     "title": "cluster"
+    },
+    {
+     "line": [
+      160,
+      95,
+      300,
+      40
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      310,
+      10,
+      140,
+      56
+     ],
+     "title": "metrics"
+    },
+    {
+     "line": [
+      160,
+      125,
+      300,
+      180
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      310,
+      150,
+      140,
+      56
+     ],
+     "title": "networks"
+    }
+   ]
+  },
+  "see": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      20,
+      420,
+      130
+     ],
+     "heavy": true,
+     "title": "No agent in VM",
+     "detail": "metrics, launcher logs"
+    },
+    {
+     "box": [
+      470,
+      20,
+      420,
+      130
+     ],
+     "title": "Agent in VM",
+     "detail": "guest, app, Windows logs"
+    }
+   ]
+  },
+  "net": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      100,
+      220,
+      80
+     ],
+     "title": "Data center"
+    },
+    {
+     "line": [
+      240,
+      140,
+      330,
+      140
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      340,
+      100,
+      220,
+      80
+     ],
+     "heavy": true,
+     "title": "Transit GW"
+    },
+    {
+     "line": [
+      570,
+      140,
+      660,
+      140
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      670,
+      100,
+      220,
+      80
+     ],
+     "title": "Cluster VPC"
+    },
+    {
+     "text": "Direct Link",
+     "at": [
+      200,
+      80
+     ],
+     "hand": true
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "title": "metrics"
+    },
+    {
+     "box": [
+      10,
+      96,
+      320,
+      56
+     ],
+     "title": "guest agent"
+    },
+    {
+     "box": [
+      10,
+      182,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "order early"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "As a technical account manager, you're asked by a customer's operations team how it will watch its VMs, find their logs and connect its networks.",
+     "slide": {
+      "type": "title",
+      "head": "Monitor VMs and connect networks",
+      "sub": "What's there, what to add",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Some of that arrives with the cluster, and some needs services and agents the team adds.",
+     "hold": 0.6
+    },
+    {
+     "say": "This module goes through what a new cluster already has, what Monitoring and Logs can see, and how Transit Gateway and Direct Link connect the cluster to other networks.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "What's already there",
+       "Monitoring and logs",
+       "Transit Gateway and Direct Link"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "A time series is one measurement tracked over time, and it's how Monitoring is billed.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "Time series",
+        "One measurement tracked over time"
+       ],
+       [
+        "Launcher pod",
+        "The container that runs a VM"
+       ],
+       [
+        "Localnet VM",
+        "A VM with an address on a VPC subnet"
+       ],
+       [
+        "Prefix",
+        "One of a VPC's address ranges"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The launcher pod is the container that runs a VM.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A localnet VM is a VM that has an address on a VPC subnet.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And a prefix is one of a VPC's address ranges.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "What's already there",
+   "cues": [
+    {
+     "say": "A ROVS cluster arrives with IBM's platform monitoring, which can't be turned off, and the virtualization alert rules.",
+     "slide": {
+      "type": "table",
+      "head": "On a new cluster",
+      "cols": [
+       "",
+       "Status"
+      ],
+      "rows": [
+       [
+        "Platform monitoring",
+        "There, managed by IBM"
+       ],
+       [
+        "VM alert rules",
+        "There, with the add-on"
+       ],
+       [
+        "Workload monitoring",
+        "Off until enabled"
+       ],
+       [
+        "Cluster logging",
+        "Not installed"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "table"
+      ],
+      [
+       "row",
+       0
+      ],
+      [
+       "row",
+       1
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Monitoring for the customer's own workloads is off until the customer enables it, and cluster logging isn't installed.",
+     "do": [
+      [
+       "row",
+       2
+      ],
+      [
+       "row",
+       3
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The built-in metrics store keeps a limited amount, 10 GB on the cluster checked, so a customer that wants a year of VM metrics needs another service.",
+     "hold": 0.6
+    },
+    {
+     "say": "And the ROVS licence covers workload monitoring and platform logging for VMs only, and doesn't cover them for a container application on the same cluster.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Monitoring and logs",
+   "cues": [
+    {
+     "say": "For metrics, the customer presses Connect for monitoring on the cluster's page, and an agent on every worker sends each VM's metrics to IBM Cloud Monitoring.",
+     "slide": {
+      "type": "statement",
+      "head": "Metrics need nothing in the guest"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "So VM CPU on the ready-made dashboards needs nothing installed in the guest.",
+     "hold": 0.6
+    },
+    {
+     "say": "Cost grows with the number of VMs, because in one test 25 running VMs produced about 156 series each.",
+     "hold": 0.6
+    },
+    {
+     "say": "On 64-core workers, the agent ran out of memory with IBM's default settings. After the agent's memory was raised, a message size limit left two workers sending no metrics while everything looked healthy.",
+     "hold": 0.6
+    },
+    {
+     "say": "Monitoring offers five recommended alerts, and two need changing. One ignores a VM that someone stopped, and the memory alert's metric stays near 5 percent whatever the guest does, so it needs changing.",
+     "hold": 0.6
+    },
+    {
+     "say": "On this screen, an alert is firing with an empty Notifications column, so it shows in the console and tells nobody.",
+     "slide": {
+      "type": "screen",
+      "head": "An alert that told nobody",
+      "img": "../images/128/memory-alert-triggering.jpg",
+      "boxes": [
+       [
+        330,
+        450,
+        129,
+        150
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 1.0
+    },
+    {
+     "say": "For logs, connecting IBM Cloud Logs collects container logs, including the launcher pod's, which answers why a VM won't start.",
+     "slide": {
+      "type": "diagram",
+      "head": "What each source sees",
+      "sketch": "see"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "App logs and Windows events need a logging agent inside each VM, and there's no way to get them without one.",
+     "hold": 0.6
+    },
+    {
+     "say": "Logs also needs two Object Storage buckets with no retention policy, archive policy or object lock.",
+     "slide": {
+      "type": "tip",
+      "head": "No retention on the Logs buckets",
+      "tip": "It fails like a permissions error."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "An account that applies retention by default sees Logs fail with what looks like a permissions error.",
+     "hold": 2.0
+    }
+   ]
+  },
+  {
+   "title": "Transit Gateway and Direct Link",
+   "cues": [
+    {
+     "say": "Transit Gateway joins the cluster's VPC to the customer's other networks, and exchanges routes between them over IBM's network.",
+     "slide": {
+      "type": "diagram",
+      "head": "How networks meet",
+      "sketch": "net"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Connecting the VPC advertises all its prefixes to the other networks on the gateway, so a localnet VM is reachable with nothing added, with no route for each VM and no Direct Link in each zone.",
+     "hold": 0.6
+    },
+    {
+     "say": "A VM on a private Layer 2 network, a private segment inside the cluster, isn't advertised, and needs a custom route.",
+     "hold": 0.6
+    },
+    {
+     "say": "IBM says a gateway with fewer than two connections passes no traffic, even inside one region, and may be reclaimed after 45 days, so it never bridges one network on its own.",
+     "hold": 0.6
+    },
+    {
+     "say": "A VPC in another region needs a global gateway, because a local one attaches VPCs in its own region only.",
+     "hold": 0.6
+    },
+    {
+     "say": "Direct Link is a private circuit from the customer's data center, and Transit Gateway connects it to the VPCs.",
+     "do": [
+      [
+       "build",
+       [
+        0,
+        1,
+        5
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "IBM says Direct Link deployment can take between 30 and 60 days.",
+     "slide": {
+      "type": "tip",
+      "head": "Order Direct Link early",
+      "tip": "IBM says 30 to 60 days."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Redundancy means ordering two connections. So if the customer needs one, you might say, \"Let's order the circuit now, because it can take two months.\"",
+     "hold": 2.0
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Which of these needs an agent inside the VM?",
+     "slide": {
+      "type": "q",
+      "head": "Which needs an agent inside the VM?",
+      "opts": [
+       "VM CPU on dashboards",
+       "App logs and Windows events",
+       "Launcher pod container logs"
+      ],
+      "ok": 1,
+      "why": "VM metrics come from the cluster agent; launcher logs come from cluster logging.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "App logs and Windows events.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "What does a customer add for a localnet VM's address on Transit Gateway?",
+     "slide": {
+      "type": "q",
+      "head": "What to add for a localnet VM?",
+      "opts": [
+       "A route for each VM",
+       "Direct Link in each zone",
+       "Nothing; prefixes advertised"
+      ],
+      "ok": 2,
+      "why": "Connecting the VPC advertises all its prefixes. Layer 2 needs a custom route.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Nothing, because the prefixes are advertised.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "What does IBM say about a gateway with fewer than two connections?",
+     "slide": {
+      "type": "q",
+      "head": "Fewer than two connections?",
+      "opts": [
+       "No traffic; may be reclaimed",
+       "It bridges one network",
+       "Traffic flows inside one region"
+      ],
+      "ok": 0,
+      "why": "A gateway needs at least two connections before traffic flows.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "No traffic flows, and it may be reclaimed.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "A new cluster has platform monitoring but no logging, Monitoring sees VMs from the workers while guest logs need an agent, and Transit Gateway advertises VPC addresses while Direct Link can take 30 to 60 days.",
+     "slide": {
+      "type": "summary",
+      "text": "VM metrics need no agent; guest <em>logs</em> do; order <em>Direct Link</em> early.",
+      "next": "Next: Operate many clusters and automate VM requests",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "VM metrics need no agent; guest logs do; order Direct Link early.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Operating many clusters and automating VM requests comes next.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

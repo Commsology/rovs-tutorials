@@ -1,0 +1,875 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Networking",
+ "title": "Give a VM a VPC address",
+ "unit": "m5-u2-a-vm-with-a-real-vpc-address-and-what-happens-when-it-moves.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "VNI": "vee en eye",
+  "VNIs": "vee en eyes",
+  "VLAN": "vee lan",
+  "DHCP": "dee aitch see pee",
+  "DNS": "dee en ess",
+  "IP": "eye pee",
+  "IDs": "eye deez",
+  "ID": "eye dee",
+  "localnet": "local net",
+  "Localnet": "local net",
+  "VPC-side": "vee pee see side"
+ },
+ "sketches": {
+  "start": {
+   "w": 460,
+   "h": 200,
+   "shapes": [
+    {
+     "box": [
+      10,
+      70,
+      130,
+      56
+     ],
+     "title": "subnet"
+    },
+    {
+     "line": [
+      150,
+      98,
+      180,
+      98
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      190,
+      70,
+      110,
+      56
+     ],
+     "title": "VNI"
+    },
+    {
+     "line": [
+      310,
+      98,
+      340,
+      98
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      350,
+      70,
+      100,
+      56
+     ],
+     "heavy": true,
+     "title": "VM"
+    }
+   ]
+  },
+  "chain": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      30,
+      190,
+      100
+     ],
+     "title": "Subnet"
+    },
+    {
+     "line": [
+      210,
+      80,
+      240,
+      80
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      250,
+      30,
+      190,
+      100
+     ],
+     "title": "VNI",
+     "detail": "the address"
+    },
+    {
+     "line": [
+      450,
+      80,
+      480,
+      80
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      490,
+      30,
+      190,
+      100
+     ],
+     "title": "VLAN",
+     "detail": "same number"
+    },
+    {
+     "line": [
+      690,
+      80,
+      720,
+      80
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      730,
+      30,
+      160,
+      100
+     ],
+     "heavy": true,
+     "title": "VM"
+    },
+    {
+     "text": "IBM builds the switch",
+     "at": [
+      300,
+      230
+     ],
+     "hand": true
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "title": "floating VNI"
+    },
+    {
+     "box": [
+      10,
+      96,
+      320,
+      56
+     ],
+     "title": "one zone"
+    },
+    {
+     "box": [
+      10,
+      182,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "new address"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "A customer's cloud team wants its migrated VMs on its own VPC subnets, so they look like any other server there.",
+     "slide": {
+      "type": "title",
+      "head": "Give a VM a VPC address",
+      "sub": "And when the address stays",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "That works, but there's a short chain to set up, two settings that cut VMs off with no error, and a promise about addresses that sellers often get wrong.",
+     "hold": 0.6
+    },
+    {
+     "say": "First the chain from subnet to VM, then when the address stays, the two settings, and who can reach the VM.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "The chain to the VM",
+       "When the address stays",
+       "Two settings that cut VMs off",
+       "Who can reach the VM"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "A VNI, or virtual network interface, is the VPC-side identity of the VM's interface, and it holds the address.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "VNI",
+        "The VPC-side identity of a VM's interface"
+       ],
+       [
+        "VLAN attachment",
+        "Connects the VNI to the cluster on a number"
+       ],
+       [
+        "Localnet network",
+        "Attaches the VM to the subnet"
+       ],
+       [
+        "Security group",
+        "A set of allow rules"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A VLAN attachment connects the VNI to the cluster on a VLAN ID, a number that tags the traffic.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A localnet network is the cluster-side network that attaches the VM to the subnet.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And a security group is a set of allow rules.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "The chain to the VM",
+   "cues": [
+    {
+     "say": "The customer creates four things, a subnet, a VNI on it, a VLAN attachment, and a localnet network on the cluster.",
+     "slide": {
+      "type": "diagram",
+      "head": "From subnet to VM",
+      "sketch": "chain"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The VLAN ID must be the same number on both sides, in the attachment and in the localnet network.",
+     "hold": 0.6
+    },
+    {
+     "say": "IBM builds the part in between, with the virtual switch on each worker and two VNIs of its own there, and the customer changes none of them.",
+     "do": [
+      [
+       "build",
+       [
+        7
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A network engineer used to standard OpenShift may expect to build that switch by hand. On ROVS it's already there, and IBM says changing those two VNIs can break the cluster's connectivity.",
+     "hold": 0.6
+    },
+    {
+     "say": "In the IBM Cloud console, the cluster's VNI attachments page lists the attached VNIs.",
+     "slide": {
+      "type": "screen",
+      "head": "Attached VNIs",
+      "img": "../images/14/vni-attachments-tab.jpg",
+      "boxes": [
+       [
+        23,
+        272,
+        187,
+        35
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "To attach one, the customer chooses the subnet first, then enters the VLAN ID that matches the localnet network.",
+     "slide": {
+      "type": "screen",
+      "head": "Subnet first, then the VLAN ID",
+      "img": "../images/14/attach-vni-form.jpg",
+      "boxes": [
+       [
+        448,
+        167,
+        535,
+        38
+       ],
+       [
+        998,
+        167,
+        535,
+        38
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ],
+      [
+       "box",
+       1
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And the VM's own Network tab shows the localnet network it's on, as a bridge, so it sits on the subnet as itself, with no address translation.",
+     "slide": {
+      "type": "screen",
+      "head": "The VM's network",
+      "img": "../images/31/vm-network-interface.jpg",
+      "boxes": [
+       [
+        713,
+        305,
+        157,
+        61
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 1.0
+    },
+    {
+     "say": "The address itself comes from VPC DHCP, using the VNI's hardware address, or from an address set in the guest. There's no cluster pool the customer defines, and the customer can reserve the address on the subnet in advance.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "When the address stays",
+   "cues": [
+    {
+     "say": "Whether the address stays depends on the kind of move.",
+     "slide": {
+      "type": "table",
+      "head": "Does the address stay?",
+      "cols": [
+       "Move",
+       "Result"
+      ],
+      "rows": [
+       [
+        "Another worker, same zone",
+        "Stays, if floating"
+       ],
+       [
+        "Another zone",
+        "Shut down first"
+       ],
+       [
+        "From VMware onto localnet",
+        "New address"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "table"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Within one zone, the address follows the VM to another worker if the VNI is attached as floating, which means it belongs to the whole cluster.",
+     "do": [
+      [
+       "row",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A pinned attachment ties the VNI to one worker instead, so a VM that moves loses it.",
+     "hold": 0.6
+    },
+    {
+     "say": "Between zones, live migration doesn't work, because a VNI can't move between zones, so the VM is shut down first.",
+     "do": [
+      [
+       "row",
+       1
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "From VMware onto localnet, the migration tool doesn't copy the old address, so each migrated VM takes a new one.",
+     "do": [
+      [
+       "row",
+       2
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A proposal that says, \"VMs migrated onto your VPC subnets keep their IP addresses,\" is wrong.",
+     "slide": {
+      "type": "tip",
+      "head": "Plan new addresses for every VM",
+      "tip": "Only primary Layer 2 keeps a VMware address."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Only a primary Layer 2 network keeps a VMware address, so a customer that needs both has to choose, or split the estate.",
+     "hold": 0.8
+    },
+    {
+     "say": "Otherwise, plan to update DNS, firewall rules, licence bindings and anything else with a fixed address, for every VM.",
+     "hold": 2.0
+    }
+   ]
+  },
+  {
+   "title": "Two settings that cut VMs off",
+   "cues": [
+    {
+     "say": "Two settings can cut a VM off.",
+     "slide": {
+      "type": "list",
+      "head": "Two settings that cut VMs off",
+      "items": [
+       "A pinned VNI",
+       "An empty security group"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The first is a pinned attachment, which strands a VM that moves to another worker.",
+     "do": [
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The second is an empty security group, because a new group starts with no rules and drops all traffic in both directions.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The VM boots and shows its reserved address, and then it can't reach its own subnet gateway.",
+     "hold": 0.6
+    },
+    {
+     "say": "So an address on screen doesn't prove the path works. VPC DHCP can hand out an address even when the VLAN IDs don't match, so the address proves nothing, even with a floating VNI.",
+     "hold": 0.6
+    },
+    {
+     "say": "The proof is traffic, such as a ping from the VM to its subnet gateway.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Who can reach the VM",
+   "cues": [
+    {
+     "say": "Because the VM's address is a VPC address, the VPC, not the cluster, decides who can reach it.",
+     "slide": {
+      "type": "statement",
+      "head": "Reached like any VPC server"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Other VPC resources reach the VM directly, subject to the security group on its VNI.",
+     "hold": 0.6
+    },
+    {
+     "say": "Connecting the VPC to Transit Gateway, IBM's router between networks, advertises all the VPC's address ranges, so the data center reaches the VM with no route added for it.",
+     "hold": 0.6
+    },
+    {
+     "say": "From the internet, the VM needs a floating IP, a public address, on its VNI, because a public gateway on its subnet only lets it go out.",
+     "hold": 0.6
+    },
+    {
+     "say": "Before connecting, audit the VPC's ranges, because the connection also advertises ranges with no subnet in them, and one may collide with a range in the data center.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A localnet VM must move to another zone. What happens?",
+     "slide": {
+      "type": "q",
+      "head": "A localnet VM must change zone. Result?",
+      "opts": [
+       "Live migration works",
+       "Shut down first",
+       "It takes a new address"
+      ],
+      "ok": 1,
+      "why": "A floating VNI follows the VM only within one zone.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "It's shut down first, because a VNI can't move between zones.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "How does a localnet VM get its address?",
+     "slide": {
+      "type": "q",
+      "head": "Its address comes from?",
+      "opts": [
+       "Cluster pool the customer defines",
+       "Migration tool copies it",
+       "VPC DHCP or set address"
+      ],
+      "ok": 2,
+      "why": "The localnet network hands out nothing; the VM asks the VPC.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "From VPC DHCP, or an address set in the guest.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "A VM shows its reserved address. Does that prove the path works?",
+     "slide": {
+      "type": "q",
+      "head": "Its address shows. Path proven?",
+      "opts": [
+       "No; test with traffic",
+       "Yes, the address proves it",
+       "Yes, but only if floating"
+      ],
+      "ok": 0,
+      "why": "VPC DHCP can answer even when VLAN IDs differ; a ping proves the chain.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "No. Test with traffic, such as a ping to the gateway.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "The customer builds the chain from subnet to VM with matching VLAN IDs, a floating VNI keeps the address within one zone, empty security groups cut VMs off, and migrated VMs on localnet get new addresses.",
+     "slide": {
+      "type": "summary",
+      "text": "The address follows a <em>floating</em> VNI in one zone, not from <em>VMware</em>.",
+      "next": "Next: Explain the MTU on ROVS",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "The address follows a floating VNI in one zone, not from VMware.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "The MTU on ROVS follows.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

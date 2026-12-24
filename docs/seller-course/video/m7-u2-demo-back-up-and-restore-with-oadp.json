@@ -1,0 +1,780 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Protection",
+ "title": "Demonstrate backup and restore with OADP",
+ "unit": "m7-u2-demo-back-up-and-restore-with-oadp.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "GiB": "gibby bytes",
+  "GB": "gigabyte",
+  "KB": "kilobytes",
+  "snapshotMoveData": "snapshot move data",
+  "includedNamespaces": "included namespaces",
+  "includeClusterResources": "include cluster resources",
+  "Kasten": "kasten",
+  "File-level": "file level"
+ },
+ "sketches": {
+  "start": {
+   "w": 460,
+   "h": 200,
+   "shapes": [
+    {
+     "box": [
+      10,
+      70,
+      160,
+      60
+     ],
+     "title": "project"
+    },
+    {
+     "line": [
+      180,
+      90,
+      280,
+      90
+     ],
+     "arrow": true
+    },
+    {
+     "line": [
+      280,
+      115,
+      180,
+      115
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      290,
+      70,
+      160,
+      60
+     ],
+     "heavy": true,
+     "title": "bucket"
+    }
+   ]
+  },
+  "two": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      20,
+      420,
+      130
+     ],
+     "title": "Backup 1, unticked",
+     "detail": "433 KB"
+    },
+    {
+     "box": [
+      470,
+      20,
+      420,
+      130
+     ],
+     "heavy": true,
+     "title": "Backup 2, ticked",
+     "detail": "5 GiB disk"
+    },
+    {
+     "text": "both: Completed",
+     "at": [
+      330,
+      240
+     ],
+     "hand": true
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "title": "tick the box"
+    },
+    {
+     "box": [
+      10,
+      96,
+      320,
+      56
+     ],
+     "title": "check the bucket"
+    },
+    {
+     "box": [
+      10,
+      182,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "rehearse restore"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "A customer's backup team wants to see a real backup and restore of a VM on ROVS before it signs off the design.",
+     "slide": {
+      "type": "title",
+      "head": "Demonstrate backup and restore with OADP",
+      "sub": "One checkbox matters",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "In the demo, two backups both report success, and only one of them could bring the VM back.",
+     "hold": 0.6
+    },
+    {
+     "say": "You'll see the two backups, why Completed can mislead, and the restore, with what the test did and didn't prove.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "Two backups",
+       "Why Completed can mislead",
+       "The restore, and what was proved"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "OADP is Red Hat's backup tool for OpenShift, which the customer installs.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "OADP",
+        "Red Hat's backup tool for OpenShift"
+       ],
+       [
+        "Bucket",
+        "Object Storage that holds the backups"
+       ],
+       [
+        "Namespace",
+        "Another word for a project"
+       ],
+       [
+        "Data movement",
+        "Copying the disk's snapshot to the bucket"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A bucket is the Object Storage space that holds the backups.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A namespace is another word for a project, and a backup covers a whole project.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And snapshot data movement copies the disk's snapshot out to the bucket.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Two backups",
+   "cues": [
+    {
+     "say": "Northgate, a made-up customer, backs up a project that holds one VM with a 5 GiB disk.",
+     "slide": {
+      "type": "screen",
+      "head": "The project to back up",
+      "img": "../images/seller-course/m7-u2/oadp-03.jpg",
+      "boxes": [
+       [
+        338,
+        548,
+        566,
+        34
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The includedNamespaces value names the project, so the backup takes the VM and everything else in it.",
+     "do": [
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A separate setting, includeClusterResources, adds objects from across the cluster, and it doesn't decide where the disk goes.",
+     "hold": 0.8
+    },
+    {
+     "say": "In the Create Backup form, backup 1 leaves the snapshotMoveData box unticked.",
+     "slide": {
+      "type": "screen",
+      "head": "Backup 1: box unticked",
+      "img": "../images/seller-course/m7-u2/oadp-04.jpg",
+      "boxes": [
+       [
+        314,
+        510,
+        441,
+        70
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "With it unticked, the disk is kept only as a snapshot in the cluster's own storage, and the form doesn't say so.",
+     "hold": 0.8
+    },
+    {
+     "say": "Backup 2 is made the same way, with the box ticked, so OADP copies the disk's contents out to the bucket.",
+     "slide": {
+      "type": "screen",
+      "head": "Backup 2: box ticked",
+      "img": "../images/seller-course/m7-u2/oadp-06.jpg",
+      "boxes": [
+       [
+        314,
+        510,
+        441,
+        70
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "When both finish, the list shows Completed for each, with no errors or warnings, and nothing there tells them apart.",
+     "slide": {
+      "type": "screen",
+      "head": "Both say Completed",
+      "img": "../images/seller-course/m7-u2/oadp-07.jpg",
+      "boxes": [
+       [
+        886,
+        494,
+        138,
+        34
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  },
+  {
+   "title": "Why Completed can mislead",
+   "cues": [
+    {
+     "say": "The bucket tells them apart, even though the list can't.",
+     "slide": {
+      "type": "diagram",
+      "head": "What reached the bucket",
+      "sketch": "two"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "In this run, backup 1 put 433 KB in the bucket, all of it metadata, which is the VM's definition only.",
+     "do": [
+      [
+       "build",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Backup 2 moved the whole 5 GiB disk, stored as about 1 GB after compression.",
+     "do": [
+      [
+       "build",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Now suppose the cluster's storage is lost after backup 1, so the customer has the VM definition only.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The customer can't restore the whole VM and disk, or even the VM and half its disk.",
+     "hold": 0.6
+    },
+    {
+     "say": "So to know which backup moved the disk, check whether the box was ticked and how much data reached the bucket. There's no list warning to look for, and comparing backup names tells you nothing.",
+     "hold": 0.8
+    },
+    {
+     "say": "OADP also has a file-level mode, which copies files from inside a volume, and it fails with VMs.",
+     "slide": {
+      "type": "tip",
+      "head": "File-level mode skips VM disks",
+      "tip": "The warnings are in the logs only."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "It can't read a VM's block disk, so it skips the disk with a warning that appears only in the logs. In a test, the restored VM came back running with a blank disk.",
+     "hold": 2.0
+    }
+   ]
+  },
+  {
+   "title": "The restore, and what was proved",
+   "cues": [
+    {
+     "say": "For the restore, the test deleted the project, then restored backup 2, the one with the disk in the bucket.",
+     "slide": {
+      "type": "screen",
+      "head": "Restore from backup 2",
+      "img": "../images/seller-course/m7-u2/oadp-08.jpg",
+      "boxes": [
+       [
+        314,
+        392,
+        613,
+        34
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The restore reported Completed, and the detail behind it read ten warnings and no errors, so the team has to open it to read them.",
+     "slide": {
+      "type": "screen",
+      "head": "The restore completes",
+      "img": "../images/seller-course/m7-u2/oadp-10.jpg",
+      "boxes": [
+       [
+        886,
+        496,
+        150,
+        32
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Then the VM booted from the restored disk, and the guest reported its operating system.",
+     "slide": {
+      "type": "screen",
+      "head": "The VM is back",
+      "img": "../images/seller-course/m7-u2/oadp-11.jpg",
+      "boxes": [
+       [
+        736,
+        588,
+        261,
+        48
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "That proves one small VM came back from the bucket. It doesn't cover a restore onto a new cluster, scheduled backups, or more than one VM, so the customer rehearses those first.",
+     "hold": 0.6
+    },
+    {
+     "say": "When the backup team asks what to rely on, you might tell them, \"Tick snapshot data movement, check the bucket after each backup, and rehearse a restore onto a new cluster.\" IBM also documents Veeam Kasten for production.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Two backups both show Completed. How do you tell which moved the disk?",
+     "slide": {
+      "type": "q",
+      "head": "Which backup moved the disk?",
+      "opts": [
+       "Look for a list warning",
+       "Check setting, bucket data",
+       "Compare backup names"
+      ],
+      "ok": 1,
+      "why": "The list gives no warning when the disk stays in the cluster.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Check the setting, and how much data reached the bucket.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Which setting copies disk contents to the bucket?",
+     "slide": {
+      "type": "q",
+      "head": "Which setting copies the disk?",
+      "opts": [
+       "includedNamespaces",
+       "includeClusterResources",
+       "snapshotMoveData"
+      ],
+      "ok": 2,
+      "why": "includedNamespaces picks the project; includeClusterResources adds cluster-wide objects.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "snapshotMoveData, while the other two pick the project and add objects from across the cluster.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Backup 1 shows Completed, then the storage is lost. What remains?",
+     "slide": {
+      "type": "q",
+      "head": "Backup 1, storage lost. What remains?",
+      "opts": [
+       "VM definition only",
+       "Whole VM and disk",
+       "VM and half its disk"
+      ],
+      "ok": 0,
+      "why": "The bucket held 433 KB of metadata; the disk was only a snapshot.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "The VM definition only.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "A backup covers a whole project, only snapshot data movement copies the disk to the bucket, the list shows Completed either way, and the restore of one small VM worked while larger cases still need rehearsing.",
+     "slide": {
+      "type": "summary",
+      "text": "A green <em>Completed</em> doesn't mean the disk left the <em>cluster</em>.",
+      "next": "Next: Design disaster recovery for ROVS",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "A green Completed doesn't mean the disk left the cluster.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Designing disaster recovery for ROVS is next.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

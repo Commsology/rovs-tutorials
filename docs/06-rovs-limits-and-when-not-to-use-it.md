@@ -188,7 +188,7 @@ Outbound traffic protection is **disabled and cannot be enabled** on a ROVS clus
 
 | Limit | Detail |
 |---|---|
-| **ODF or File Storage for VPC** | Chosen at cluster creation, at least one is mandatory, and the choice is permanent. |
+| **ODF or File Storage for VPC** | Chosen at cluster creation, and at least one is mandatory. Both are add-ons, so either can be enabled later; an existing VM disk moves only by copying it to a new disk on the other storage. |
 | **VPC Block Storage is not deployed** | The `ibmc-vpc-block-*` storage classes you would use on a standard ROKS cluster are not present. |
 | **ODF runs on local NVMe** | IBM's own warning: node failures can cause data unavailability. |
 | **VM snapshots are limited by storage capacity** | Supported, but they consume the same local NVMe as your VM disks. |

@@ -1,0 +1,872 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Positioning",
+ "title": "Translate VMware words into ROVS words",
+ "unit": "m1-u2-vsphere-words-rovs-words.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "PVC": "pee vee see",
+  "API": "ay pee eye",
+  "GUI": "gooey",
+  "QEMU": "kyoo emu",
+  "NSX": "en ess ex",
+  "ESXi": "ee ess ex eye",
+  "VMDK": "vee em dee kay",
+  "vSAN": "vee san",
+  "vDS": "vee dee ess",
+  "CPU": "see pee you",
+  "IP": "eye pee"
+ },
+ "sketches": {
+  "start": {
+   "w": 420,
+   "h": 160,
+   "shapes": [
+    {
+     "box": [
+      10,
+      50,
+      140,
+      60
+     ],
+     "title": "vCenter"
+    },
+    {
+     "line": [
+      160,
+      80,
+      250,
+      80
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      260,
+      50,
+      150,
+      60
+     ],
+     "heavy": true,
+     "title": "API server"
+    }
+   ]
+  },
+  "names": {
+   "w": 900,
+   "h": 320,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      880,
+      300
+     ],
+     "heavy": true,
+     "title": "ROKS"
+    },
+    {
+     "box": [
+      40,
+      80,
+      500,
+      210
+     ],
+     "title": "ROVS",
+     "detail": "ordered as openshift-vs"
+    },
+    {
+     "box": [
+      70,
+      170,
+      440,
+      90
+     ],
+     "title": "The add-on"
+    },
+    {
+     "box": [
+      580,
+      80,
+      280,
+      210
+     ],
+     "title": "OVE",
+     "detail": "the ROVS licence"
+    }
+   ]
+  },
+  "sum": {
+   "w": 330,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      90,
+      10,
+      150,
+      60
+     ],
+     "title": "vSphere"
+    },
+    {
+     "line": [
+      165,
+      80,
+      165,
+      170
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      90,
+      180,
+      150,
+      60
+     ],
+     "heavy": true,
+     "title": "ROVS"
+    }
+   ]
+  },
+  "moves": {
+   "w": 470,
+   "h": 160,
+   "shapes": [
+    {
+     "box": [
+      10,
+      50,
+      150,
+      60
+     ],
+     "title": "vMotion"
+    },
+    {
+     "line": [
+      170,
+      80,
+      260,
+      80
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      270,
+      50,
+      190,
+      60
+     ],
+     "heavy": true,
+     "title": "Live migration"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "On today's call, the customer's VMware admin will use vSphere words for everything, and you need to know what each one means on ROVS.",
+     "slide": {
+      "type": "title",
+      "head": "Translate VMware words into ROVS words",
+      "sub": "A seller's word list",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Most of those words have a close match, and one has none at all.",
+     "hold": 0.6
+    },
+    {
+     "say": "The words come first, then four product names people mix up, and then the questions a VMware admin is likely to ask.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "vSphere words and ROVS words",
+       "Four names that get mixed up",
+       "A VMware admin's questions"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "A PVC, short for PersistentVolumeClaim, is a request for storage from a StorageClass.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "PVC",
+        "A request for storage from a StorageClass"
+       ],
+       [
+        "StorageClass",
+        "The type of storage a PVC asks for"
+       ],
+       [
+        "Namespace",
+        "Groups resources"
+       ],
+       [
+        "API server",
+        "The cluster's control point"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The StorageClass is the type of storage the PVC asks for.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A namespace groups related resources together.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And the API server is the cluster's control point for every operation.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Ten close matches",
+   "cues": [
+    {
+     "say": "These matches are rough ones, and IBM doesn't describe the products this way, so use them as a starting point.",
+     "slide": {
+      "type": "table",
+      "head": "vSphere words, ROVS words",
+      "cols": [
+       "vSphere",
+       "ROVS"
+      ],
+      "rows": [
+       [
+        "vCenter Server",
+        "API server and web console"
+       ],
+       [
+        "ESXi host",
+        "Bare metal worker node"
+       ],
+       [
+        "Resource pool and VM folder",
+        "Namespace"
+       ],
+       [
+        "Datastore",
+        "StorageClass"
+       ],
+       [
+        "VMDK",
+        "PVC"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "table"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The admin will look for vCenter first, and there's no single vCenter VM to find.",
+     "do": [
+      [
+       "row",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The API server is the control point for every operation, the web console gives the GUI, and IBM runs the control plane outside the customer's cluster.",
+     "hold": 0.6
+    },
+    {
+     "say": "An ESXi host becomes a bare metal worker node.",
+     "do": [
+      [
+       "row",
+       1
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A namespace is closest to a resource pool and a VM folder together, because it groups resources and quotas cap its CPU, memory and storage.",
+     "do": [
+      [
+       "row",
+       2
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A StorageClass is closest to a datastore.",
+     "do": [
+      [
+       "row",
+       3
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "And in the place of a VMDK, each VM disk is backed by a PVC.",
+     "do": [
+      [
+       "row",
+       4
+      ]
+     ],
+     "hold": 1.0
+    },
+    {
+     "say": "Here are five more matches, and they're approximate too.",
+     "slide": {
+      "type": "table",
+      "head": "Five more matches",
+      "cols": [
+       "vSphere",
+       "ROVS"
+      ],
+      "rows": [
+       [
+        "vSAN",
+        "ODF"
+       ],
+       [
+        "VM",
+        "VirtualMachine"
+       ],
+       [
+        "VMware Tools",
+        "QEMU Guest Agent"
+       ],
+       [
+        "vMotion",
+        "Live migration"
+       ],
+       [
+        "Maintenance mode",
+        "Node maintenance"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "table"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "vSAN becomes ODF, OpenShift Data Foundation, and a VM becomes a VirtualMachine.",
+     "do": [
+      [
+       "row",
+       0
+      ],
+      [
+       "row",
+       1
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "VMware Tools becomes the QEMU Guest Agent, which comes up again shortly.",
+     "do": [
+      [
+       "row",
+       2
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "vMotion becomes live migration, and maintenance mode becomes node maintenance.",
+     "do": [
+      [
+       "row",
+       3
+      ],
+      [
+       "row",
+       4
+      ]
+     ],
+     "hold": 1.0
+    },
+    {
+     "say": "One word has no match at all, and that's Host Profile.",
+     "slide": {
+      "type": "tip",
+      "head": "Asked for Host Profiles?",
+      "tip": "Say there isn't one: IBM sets the hosts up."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "On ROVS the workers are IBM's, so IBM looks after the host configuration, and the customer has no host profile to keep.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Four names that get mixed up",
+   "cues": [
+    {
+     "say": "ROKS, ROVS, the add-on and OpenShift Virtualization sound alike, and customers mix them up.",
+     "slide": {
+      "type": "diagram",
+      "head": "Which name means what",
+      "sketch": "names"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "ROKS is Red Hat OpenShift on IBM Cloud, where IBM runs the control plane.",
+     "do": [
+      [
+       "build",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "ROVS is a ROKS cluster ordered with the openshift-vs offering, which arrives pre-configured for VMs.",
+     "do": [
+      [
+       "build",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The add-on is IBM's component inside ROVS, which installs and owns the virtualization stack.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A fifth name, OVE or OpenShift Virtualization Engine, is the licence ROVS uses.",
+     "do": [
+      [
+       "build",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "And OpenShift Virtualization is the Red Hat product underneath them all.",
+     "hold": 0.6
+    },
+    {
+     "say": "So when a customer says, \"We'll use the virtualization add-on on our own ROKS cluster,\" something's wrong, because the add-on exists only inside ROVS.",
+     "hold": 0.6
+    },
+    {
+     "say": "On a standard ROKS cluster, the customer installs OpenShift Virtualization from OperatorHub itself, and builds the host networking that ROVS has ready.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Answer the admin",
+   "cues": [
+    {
+     "say": "Two of the admin's questions are about vMotion and VMware Tools.",
+     "slide": {
+      "type": "statement",
+      "head": "What replaces vMotion and VMware Tools",
+      "sketch": "moves"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Live migration replaces vMotion, and it moves a running VM from one node to another.",
+     "hold": 0.6
+    },
+    {
+     "say": "The limit to mention is that on ROVS it works within a single zone only. Moving a VM to another zone means shutting it down first.",
+     "hold": 0.8
+    },
+    {
+     "say": "VMware Tools is replaced by the QEMU Guest Agent, which is installed inside the guest operating system.",
+     "hold": 0.6
+    },
+    {
+     "say": "It reports the IP addresses, hostname and operating system details, allows a graceful shutdown, and pauses disk writes so a backup is consistent.",
+     "hold": 0.8
+    },
+    {
+     "say": "The hardest question is about NSX distributed firewall rules, and the nearest ROVS feature is Kubernetes network policies.",
+     "slide": {
+      "type": "tip",
+      "head": "Network policies aren't NSX",
+      "tip": "Get IBM's answer in writing before promising microsegmentation."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "They aren't a like-for-like swap. IBM says network policies are supported with some limitations, and doesn't say which.",
+     "hold": 0.6
+    },
+    {
+     "say": "One limit is known. A standard network policy applies to a VM's main network and does nothing on the extra networks added to a VM, and most VM designs in the ROVS tutorials use those extra networks.",
+     "hold": 0.8
+    },
+    {
+     "say": "So if the admin asks, tell them, \"Network policies can do some of what your NSX rules do, so we'll confirm the design with IBM in writing before you rely on them.\"",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Which vSphere idea is a namespace closest to?",
+     "slide": {
+      "type": "q",
+      "head": "Which vSphere idea is a namespace closest to?",
+      "opts": [
+       "A datastore",
+       "Resource pool plus VM folder",
+       "A vDS port group"
+      ],
+      "ok": 1,
+      "why": "A namespace groups resources, and quotas cap its CPU, memory and storage.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "A resource pool and a VM folder together, because a namespace groups resources and quotas cap them.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "What backs a VM disk, in the place of a VMDK?",
+     "slide": {
+      "type": "q",
+      "head": "What backs a VM disk, in place of a VMDK?",
+      "opts": [
+       "A StorageClass",
+       "A container image",
+       "A PVC"
+      ],
+      "ok": 2,
+      "why": "Each VM disk is backed by a PVC; a StorageClass is closer to a datastore.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "A PVC does, and a StorageClass is closer to a datastore.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Is there anything on ROVS like NSX firewall rules?",
+     "slide": {
+      "type": "q",
+      "head": "Is there anything like NSX firewall rules?",
+      "opts": [
+       "Network policies, with limitations",
+       "Yes, a like-for-like swap",
+       "No network policies exist"
+      ],
+      "ok": 0,
+      "why": "IBM says network policies are supported with some limitations, and doesn't say which.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Network policies come closest, with limitations IBM doesn't list.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "So the admin's vSphere words mostly have a close ROVS word, Host Profile has none, the product names mean different things, and network policies only partly replace NSX firewall rules.",
+     "slide": {
+      "type": "summary",
+      "text": "Most vSphere words have a <em>close</em> ROVS word, but <em>not</em> an exact one.",
+      "next": "Next: Choose ROVS or ROKS with OpenShift Virtualization",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "Most vSphere words have a close ROVS word, but not an exact one.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Next comes choosing between ROVS and ROKS with OpenShift Virtualization.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

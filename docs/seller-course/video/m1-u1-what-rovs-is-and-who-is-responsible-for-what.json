@@ -1,0 +1,948 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Positioning",
+ "title": "Who is responsible for what on ROVS",
+ "unit": "m1-u1-what-rovs-is-and-who-is-responsible-for-what.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "IT": "eye tee",
+  "VIBs": "vee eye beez",
+  "NSX": "en ess ex",
+  "VMFS": "vee em eff ess"
+ },
+ "sketches": {
+  "start": {
+   "w": 420,
+   "h": 240,
+   "shapes": [
+    {
+     "text": "IBM",
+     "at": [
+      10,
+      24
+     ],
+     "hand": true
+    },
+    {
+     "box": [
+      10,
+      40,
+      206,
+      190
+     ],
+     "heavy": true
+    },
+    {
+     "box": [
+      24,
+      60,
+      178,
+      56
+     ],
+     "title": "control plane"
+    },
+    {
+     "box": [
+      24,
+      140,
+      178,
+      56
+     ],
+     "title": "the add-on"
+    },
+    {
+     "text": "customer",
+     "at": [
+      246,
+      24
+     ],
+     "hand": true
+    },
+    {
+     "box": [
+      236,
+      40,
+      174,
+      190
+     ],
+     "heavy": true,
+     "title": "VMs"
+    }
+   ]
+  },
+  "stack": {
+   "w": 800,
+   "h": 400,
+   "shapes": [
+    {
+     "box": [
+      10,
+      350,
+      440,
+      44
+     ],
+     "title": "IBM Cloud VPC"
+    },
+    {
+     "box": [
+      10,
+      282,
+      440,
+      44
+     ],
+     "title": "Bare metal workers"
+    },
+    {
+     "box": [
+      10,
+      214,
+      440,
+      44
+     ],
+     "title": "OVN-Kubernetes"
+    },
+    {
+     "box": [
+      10,
+      146,
+      440,
+      44
+     ],
+     "title": "Storage"
+    },
+    {
+     "box": [
+      10,
+      78,
+      440,
+      44
+     ],
+     "title": "OpenShift Virtualization"
+    },
+    {
+     "box": [
+      10,
+      10,
+      440,
+      44
+     ],
+     "title": "Customer VMs"
+    },
+    {
+     "line": [
+      480,
+      80,
+      480,
+      326
+     ]
+    },
+    {
+     "text": "IBM installs",
+     "at": [
+      500,
+      210
+     ],
+     "hand": true
+    }
+   ]
+  },
+  "owners": {
+   "w": 900,
+   "h": 340,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      520,
+      320
+     ],
+     "heavy": true,
+     "title": "IBM's add-on"
+    },
+    {
+     "box": [
+      40,
+      90,
+      440,
+      56
+     ],
+     "title": "OpenShift Virtualization"
+    },
+    {
+     "box": [
+      40,
+      170,
+      440,
+      56
+     ],
+     "title": "NMState"
+    },
+    {
+     "box": [
+      40,
+      250,
+      440,
+      56
+     ],
+     "title": "Node Maintenance"
+    },
+    {
+     "box": [
+      590,
+      10,
+      300,
+      320
+     ],
+     "heavy": true,
+     "title": "Customer's"
+    },
+    {
+     "box": [
+      620,
+      90,
+      240,
+      56
+     ],
+     "title": "MTV"
+    },
+    {
+     "box": [
+      620,
+      170,
+      240,
+      56
+     ],
+     "title": "OADP, Kasten"
+    },
+    {
+     "box": [
+      620,
+      250,
+      240,
+      56
+     ],
+     "title": "Licences"
+    }
+   ]
+  },
+  "sum": {
+   "w": 350,
+   "h": 220,
+   "shapes": [
+    {
+     "text": "IBM",
+     "at": [
+      10,
+      30
+     ],
+     "hand": true
+    },
+    {
+     "box": [
+      10,
+      46,
+      330,
+      56
+     ],
+     "heavy": true,
+     "title": "platform"
+    },
+    {
+     "text": "customer",
+     "at": [
+      10,
+      146
+     ],
+     "hand": true
+    },
+    {
+     "box": [
+      10,
+      162,
+      330,
+      56
+     ],
+     "title": "VMs and the rest"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "Your next call is with the IT manager of a company that runs VMware today, and they want to know what IBM would run for them.",
+     "slide": {
+      "type": "title",
+      "head": "Who is responsible for what on ROVS",
+      "sub": "IBM and the customer",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Most of that call comes down to one question, who is responsible for what once the VMs are on ROVS.",
+     "hold": 0.6
+    },
+    {
+     "say": "First come the six layers of ROVS, then the three operators IBM installs, then the split between IBM and the customer, and last, how to check the control plane.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "The six layers of ROVS",
+       "The add-on's three operators",
+       "IBM's part and the customer's part",
+       "Checking the control plane"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "ROVS stands for Red Hat OpenShift Virtualization Service on IBM Cloud.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "ROVS",
+        "Red Hat OpenShift Virtualization Service on IBM Cloud"
+       ],
+       [
+        "ROKS",
+        "IBM Cloud's managed OpenShift"
+       ],
+       [
+        "The add-on",
+        "The part of ROVS that IBM installs and owns"
+       ],
+       [
+        "MTV",
+        "The operator that moves VMs off vSphere"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "It's built on ROKS, which is IBM Cloud's managed OpenShift.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The add-on is the part of ROVS that IBM installs and owns.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And MTV, the Migration Toolkit for Virtualization, is the operator that moves VMs off vSphere.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Six layers",
+   "cues": [
+    {
+     "say": "Think of ROVS as a stack of six layers, built from the bottom up.",
+     "slide": {
+      "type": "diagram",
+      "head": "Six layers, bottom to top",
+      "sketch": "stack"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "At the bottom is IBM Cloud VPC, the customer's private network in IBM Cloud.",
+     "do": [
+      [
+       "build",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "On it sit the bare metal worker nodes, the servers the VMs run on.",
+     "do": [
+      [
+       "build",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Then comes OVN-Kubernetes, the network plugin that connects pods and VMs, and above it the storage.",
+     "do": [
+      [
+       "build",
+       [
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Then OpenShift Virtualization, and at the top, the customer's own VMs.",
+     "do": [
+      [
+       "build",
+       [
+        4,
+        5
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "If the IT manager knows vSphere, two rough comparisons help. ODF, OpenShift Data Foundation, builds storage from the workers' own drives, and does the job that VMFS datastores and vSAN did.",
+     "hold": 0.6
+    },
+    {
+     "say": "And the overlay network between the nodes is roughly what NSX does between transport nodes. Those comparisons are ours, and IBM doesn't describe it this way.",
+     "hold": 0.6
+    },
+    {
+     "say": "When IBM creates the cluster, it sets up the four layers from the workers up to OpenShift Virtualization.",
+     "do": [
+      [
+       "build",
+       [
+        6,
+        7
+       ]
+      ]
+     ],
+     "hold": 1.0
+    },
+    {
+     "say": "So the customer doesn't install the virtualization operators, configure the host network or build the storage backend. ROVS arrives pre-configured for VMs.",
+     "hold": 0.6
+    },
+    {
+     "say": "That's the difference from installing OpenShift Virtualization on a standard ROKS cluster. There, the customer installs and configures it by hand, under a different licence.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Who is responsible for each part",
+   "cues": [
+    {
+     "say": "Responsibility is usually the IT manager's first question, so know the split before the call.",
+     "slide": {
+      "type": "diagram",
+      "head": "Whose operator is it?",
+      "sketch": "owners"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The add-on installs exactly three operators, and IBM looks after them.",
+     "do": [
+      [
+       "build",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "They are OpenShift Virtualization, NMState for the host networking, and Node Maintenance.",
+     "do": [
+      [
+       "build",
+       [
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "OperatorHub is the catalog in the OpenShift console where operators are installed, and these three are the only operators a ROVS customer can't install from it.",
+     "hold": 0.6
+    },
+    {
+     "say": "If you know vSphere, the add-on is roughly like the VIBs that VMware installs on every host and keeps the right to patch.",
+     "hold": 0.6
+    },
+    {
+     "say": "Switching the add-on off isn't supported. The console has no option for it and the CLI returns an error, so a customer that wants no virtualization stack orders a standard OpenShift cluster instead.",
+     "hold": 0.8
+    },
+    {
+     "say": "The customer runs everything else it installs, and MTV is the first example.",
+     "do": [
+      [
+       "build",
+       [
+        4,
+        5
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "MTV doesn't come with ROVS. The customer installs it from the Red Hat catalog, updates it, and removes it.",
+     "hold": 0.6
+    },
+    {
+     "say": "Backup tools such as Veeam Kasten install normally too, and the customer licenses and runs them.",
+     "do": [
+      [
+       "build",
+       [
+        6
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The licences inside the VMs are the customer's as well, including Windows.",
+     "do": [
+      [
+       "build",
+       [
+        7
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The ROVS licence, called OpenShift Virtualization Engine or OVE, doesn't cover guest operating systems, so every RHEL guest needs its own subscription too.",
+     "hold": 0.8
+    },
+    {
+     "say": "If the IT manager asks what they're still responsible for, a straight answer is, \"IBM runs the control plane and the virtualization add-on. You look after your VMs, the licences inside them, and any other operator you add, such as MTV or a backup tool.\"",
+     "hold": 0.8
+    },
+    {
+     "say": "Then add that IBM publishes the updates for the workers, and the customer chooses when they're applied.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "What the console shows",
+   "cues": [
+    {
+     "say": "Two things on the cluster's overview page in the IBM Cloud console are worth showing the customer.",
+     "slide": {
+      "type": "screen",
+      "head": "The cluster overview",
+      "img": "../images/04/cluster-overview-offering.jpg",
+      "boxes": [
+       [
+        1228,
+        515,
+        252,
+        40
+       ],
+       [
+        905,
+        160,
+        285,
+        160
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The Offering line says Red Hat OpenShift Virtualization Service, and a standard OpenShift cluster doesn't have it.",
+     "do": [
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Master status shows the health of the control plane, which IBM runs in its own account.",
+     "do": [
+      [
+       "box",
+       1
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "That's why a customer who lists the nodes sees three workers and no masters. That's the normal split on ROKS, where IBM runs the masters and the customer gets the workers.",
+     "hold": 1.0
+    },
+    {
+     "say": "On the cluster's add-ons page, each of the three storage add-ons has an options menu.",
+     "slide": {
+      "type": "screen",
+      "head": "Only storage add-ons have menus",
+      "img": "../images/05/addons-installed.jpg",
+      "boxes": [
+       [
+        700,
+        205,
+        60,
+        32
+       ],
+       [
+        1460,
+        205,
+        60,
+        32
+       ],
+       [
+        700,
+        328,
+        60,
+        32
+       ],
+       [
+        1440,
+        328,
+        70,
+        32
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ],
+      [
+       "box",
+       1
+      ],
+      [
+       "box",
+       2
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The OpenShift Virtualization row has only a Docs link, because this add-on has no options and can't be disabled.",
+     "do": [
+      [
+       "box",
+       3
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Which of these can a customer install from OperatorHub?",
+     "slide": {
+      "type": "q",
+      "head": "Which can a customer install from OperatorHub?",
+      "opts": [
+       "The Migration Toolkit",
+       "The NMState operator",
+       "The Node Maintenance operator"
+      ],
+      "ok": 0,
+      "why": "Only the add-on's three operators are blocked; every other operator installs.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "The Migration Toolkit can. Only the add-on's three operators are blocked.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "A customer's admin wants to switch the add-on off to save resources. What do you tell them?",
+     "slide": {
+      "type": "q",
+      "head": "Can the admin switch the add-on off?",
+      "opts": [
+       "Yes, with the CLI",
+       "Yes, in the console",
+       "No, it isn't supported"
+      ],
+      "ok": 2,
+      "why": "The add-on is a core part of ROVS and can't be removed.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Tell them it isn't supported. If they don't want the virtualization stack, they order a standard OpenShift cluster.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "A customer lists the nodes and sees three workers and no masters. What does that mean?",
+     "slide": {
+      "type": "q",
+      "head": "Three workers, no masters. Why?",
+      "opts": [
+       "The cluster is broken",
+       "IBM runs the masters",
+       "The workers failed"
+      ],
+      "ok": 1,
+      "why": "IBM runs the control plane in its own account; check Master status.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "IBM runs the masters in its own account, so the customer checks them with Master status.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "So IBM sets up the four layers from the workers to OpenShift Virtualization and owns the add-on's three operators. The customer runs its VMs, their licences and every other operator, and checks the control plane through Master status.",
+     "slide": {
+      "type": "summary",
+      "text": "IBM runs the <em>platform</em>. The <em>VMs</em> and update timing are the customer's.",
+      "next": "Next: Translate VMware words into ROVS words",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "IBM runs the platform. The VMs and update timing are the customer's.",
+     "do": [
+      [
+       "build",
+       [
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Next comes translating VMware words into ROVS words.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

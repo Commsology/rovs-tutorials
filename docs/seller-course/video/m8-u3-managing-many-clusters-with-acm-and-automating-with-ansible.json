@@ -1,0 +1,703 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Operations",
+ "title": "Operate many clusters and automate VM requests",
+ "unit": "m8-u3-managing-many-clusters-with-acm-and-automating-with-ansible.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "ACM": "ay see em",
+  "AAP": "ay ay pee",
+  "IBM-managed": "eye bee em managed",
+  "API": "ay pee eye",
+  "IP": "eye pee",
+  "MultiClusterHub": "multi cluster hub",
+  "Ansible": "ansible"
+ },
+ "sketches": {
+  "start": {
+   "w": 460,
+   "h": 220,
+   "shapes": [
+    {
+     "box": [
+      160,
+      10,
+      140,
+      56
+     ],
+     "heavy": true,
+     "title": "hub"
+    },
+    {
+     "line": [
+      200,
+      76,
+      90,
+      140
+     ],
+     "arrow": true
+    },
+    {
+     "line": [
+      260,
+      76,
+      370,
+      140
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      10,
+      150,
+      160,
+      56
+     ],
+     "title": "cluster 1"
+    },
+    {
+     "box": [
+      290,
+      150,
+      160,
+      56
+     ],
+     "title": "cluster 2"
+    }
+   ]
+  },
+  "hub": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      300,
+      20,
+      300,
+      100
+     ],
+     "heavy": true,
+     "title": "Hub",
+     "detail": "ACM, no VMs"
+    },
+    {
+     "line": [
+      380,
+      130,
+      180,
+      190
+     ],
+     "arrow": true
+    },
+    {
+     "line": [
+      520,
+      130,
+      720,
+      190
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      20,
+      200,
+      300,
+      80
+     ],
+     "title": "ROVS cluster"
+    },
+    {
+     "box": [
+      580,
+      200,
+      300,
+      80
+     ],
+     "title": "ROVS cluster"
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "title": "hub"
+    },
+    {
+     "box": [
+      10,
+      96,
+      320,
+      56
+     ],
+     "title": "Ansible"
+    },
+    {
+     "box": [
+      10,
+      182,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "bill"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "A customer with ROVS clusters in several regions asks how to manage them together, and how its teams can request VMs without raising a ticket.",
+     "slide": {
+      "type": "title",
+      "head": "Operate many clusters and automate VM requests",
+      "sub": "ACM and Ansible",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The Red Hat answers are ACM and Ansible, and neither is part of ROVS, so the customer needs to know what each adds to the work and the bill.",
+     "hold": 0.6
+    },
+    {
+     "say": "This module explains ACM and its hub, then Ansible, then what an automated VM request needs to work and what both add to the bill.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "ACM and the hub",
+       "Ansible",
+       "What a request needs, and the bill"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "ACM, Red Hat Advanced Cluster Management, runs on one cluster called the hub, which manages the others.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "ACM",
+        "Manages many clusters from one hub"
+       ],
+       [
+        "Trusted profile",
+        "An identity the cluster uses instead of an API key"
+       ],
+       [
+        "AAP",
+        "Adds a request form and approval to Ansible"
+       ],
+       [
+        "Guest agent",
+        "A small program inside the VM"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A trusted profile is an identity the cluster uses instead of an API key.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Ansible Automation Platform, AAP, adds a request form and an approval step to Ansible.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And the guest agent is a small program inside the VM that reports its address.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "ACM and the hub",
+   "cues": [
+    {
+     "say": "The hub manages the ROVS clusters from one place, and runs no VMs itself.",
+     "slide": {
+      "type": "diagram",
+      "head": "One hub, many clusters",
+      "sketch": "hub"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Multi-cluster observability gathers each cluster's metrics, with VM dashboards, once the customer enables it and gives it an Object Storage bucket.",
+     "do": [
+      [
+       "build",
+       [
+        1,
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "If the customer asks whether ACM comes with the ROVS price, the answer is no. IBM's licence comparison lists it under neither the ROVS licence nor a full OpenShift licence, and it isn't included even for a cluster in three zones.",
+     "hold": 0.6
+    },
+    {
+     "say": "Red Hat's design puts the hub on a separate cluster, away from the clusters that run production VMs.",
+     "hold": 0.6
+    },
+    {
+     "say": "ACM goes in through IBM's add-on, with a billing plan and the customer's licence acceptance, and IBM doesn't support installing it from OperatorHub.",
+     "hold": 0.6
+    },
+    {
+     "say": "The hub needs a trusted profile before the add-on goes in. Once added, a trusted profile can't be removed, and the cluster can't go back to an API key, so the customer decides that carefully.",
+     "hold": 0.6
+    },
+    {
+     "say": "On one test cluster, the ACM add-on reported Ready with nothing installed.",
+     "slide": {
+      "type": "tip",
+      "head": "Ready doesn't mean installed",
+      "tip": "Check the MultiClusterHub object."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "So before importing clusters, the team checks that the hub's main object, the MultiClusterHub, shows Running.",
+     "hold": 0.6
+    },
+    {
+     "say": "So if the customer asks to import clusters as soon as the add-on says Ready, or after accepting the licence again, the answer is not yet.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Ansible",
+   "cues": [
+    {
+     "say": "Ansible, Red Hat's automation tool, creates VMs, powers them on and off, and deletes them.",
+     "slide": {
+      "type": "statement",
+      "head": "The customer's to install and license"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "It signs in to the cluster as a service account, an OpenShift identity for a program, and AAP adds a request form and an approval step.",
+     "hold": 0.6
+    },
+    {
+     "say": "The customer installs it, AAP needs a separate Red Hat subscription, and IBM manages no part of it.",
+     "hold": 0.6
+    },
+    {
+     "say": "This course reads hosting AAP on the ROVS cluster as container application hosting, which the licence doesn't cover. So if the customer plans to install it there, suggest another host that calls the cluster's API, and confirm the licence point with IBM for a contract.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "What a request needs, and the bill",
+   "cues": [
+    {
+     "say": "In production, an automated request first needs a service account with the right grants.",
+     "slide": {
+      "type": "list",
+      "head": "What a request needs",
+      "items": [
+       "Narrow grants",
+       "Wait for the guest agent",
+       "Clean up separate disks"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "It needs the right to create the project, read the boot images, which sit in a different project, and edit inside the new project. Edit alone fails when the job must create the project, and the top administrator role is more than the job needs.",
+     "hold": 0.6
+    },
+    {
+     "say": "The second is what Ready means, because it only says the launcher, the pod that runs the VM, is up.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The guest is still booting, and its address comes later from the guest agent. So a VM that's ready with no IP yet hasn't failed, and its network isn't missing.",
+     "hold": 0.6
+    },
+    {
+     "say": "The third is clean-up, because deleting a VM removes the disks its own template created and leaves separately created disks and snapshots.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Those leftovers keep costing storage until someone deletes them.",
+     "hold": 0.6
+    },
+    {
+     "say": "On the bill, the customer adds an ACM licence, a hub cluster, and an AAP subscription with somewhere to run it.",
+     "slide": {
+      "type": "tip",
+      "head": "Neither comes with ROVS",
+      "tip": "ACM, a hub, and AAP are extra."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "All of that comes on top of the ROVS clusters themselves.",
+     "hold": 2.0
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Does ACM come with the ROVS price?",
+     "slide": {
+      "type": "q",
+      "head": "Does ACM come with the ROVS price?",
+      "opts": [
+       "Yes, inside the ROVS licence",
+       "Yes, in three zones",
+       "No, a separate purchase"
+      ],
+      "ok": 2,
+      "why": "IBM's licence comparison lists ACM under neither licence.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "No, it's a separate purchase.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "The ACM add-on shows Ready. Can the customer import clusters?",
+     "slide": {
+      "type": "q",
+      "head": "The add-on shows Ready. Import now?",
+      "opts": [
+       "Not yet; check MultiClusterHub",
+       "Yes",
+       "Yes, after re-accepting licence"
+      ],
+      "ok": 0,
+      "why": "The add-on can report Ready with nothing installed.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Not yet. Check the MultiClusterHub object first.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "The automation says the VM is ready, but there's no IP yet. Is something wrong?",
+     "slide": {
+      "type": "q",
+      "head": "Ready, no IP. Is it wrong?",
+      "opts": [
+       "Yes, something has failed",
+       "No; launcher is just up",
+       "Yes, the network is missing"
+      ],
+      "ok": 1,
+      "why": "The guest is still booting; the address comes from the guest agent.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "No. The launcher is up, and the guest is still booting.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "ACM manages clusters from a separate hub and is bought separately, Ansible runs off the cluster under the customer's own subscription, and a working request needs narrow rights, patience for the address and a clean-up step.",
+     "slide": {
+      "type": "summary",
+      "text": "<em>ACM</em> and <em>AAP</em> are separate purchases the customer runs.",
+      "next": "Next: Qualify a ROVS deal",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "ACM and AAP are separate purchases the customer runs.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Qualifying a ROVS deal is next.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

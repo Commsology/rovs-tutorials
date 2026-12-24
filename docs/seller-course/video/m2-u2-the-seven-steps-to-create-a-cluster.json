@@ -1,0 +1,924 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Deployment",
+ "title": "Order a ROVS cluster",
+ "unit": "m2-u2-the-seven-steps-to-create-a-cluster.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "CLI": "see el eye",
+  "ODF": "oh dee eff",
+  "IBM": "eye bee em",
+  "MTU": "em tee you",
+  "OVE": "oh vee ee",
+  "OVN": "oh vee en",
+  "RHCOS": "are aitch see oh ess",
+  "ROKS": "rocks",
+  "ROVS": "roves",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "VPC": "vee pee see",
+  "openshift-vs": "openshift vee ess",
+  "OVN-Kubernetes": "oh vee en kubernetes"
+ },
+ "sketches": {
+  "start": {
+   "w": 480,
+   "h": 170,
+   "shapes": [
+    {
+     "box": [
+      6,
+      40,
+      36,
+      40
+     ]
+    },
+    {
+     "box": [
+      50,
+      40,
+      36,
+      40
+     ]
+    },
+    {
+     "box": [
+      94,
+      40,
+      36,
+      40
+     ]
+    },
+    {
+     "box": [
+      138,
+      40,
+      36,
+      40
+     ]
+    },
+    {
+     "box": [
+      182,
+      40,
+      36,
+      40
+     ]
+    },
+    {
+     "box": [
+      226,
+      40,
+      36,
+      40
+     ]
+    },
+    {
+     "box": [
+      270,
+      40,
+      36,
+      40
+     ]
+    },
+    {
+     "line": [
+      312,
+      60,
+      346,
+      60
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      350,
+      25,
+      120,
+      70
+     ],
+     "heavy": true,
+     "title": "cluster"
+    }
+   ]
+  },
+  "split": {
+   "w": 900,
+   "h": 190,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      420,
+      160
+     ],
+     "heavy": true,
+     "title": "IBM mandates",
+     "detail": "bare metal, RHCOS, OVN-Kubernetes"
+    },
+    {
+     "box": [
+      470,
+      10,
+      420,
+      160
+     ],
+     "title": "The customer chooses",
+     "detail": "zones, flavor, workers, storage"
+    }
+   ]
+  },
+  "sum": {
+   "w": 330,
+   "h": 250,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      150,
+      60
+     ],
+     "title": "customer"
+    },
+    {
+     "box": [
+      170,
+      10,
+      150,
+      60
+     ],
+     "heavy": true,
+     "title": "IBM"
+    },
+    {
+     "line": [
+      165,
+      100,
+      165,
+      150
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      60,
+      160,
+      210,
+      70
+     ],
+     "dashed": true,
+     "title": "usage"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "The customer's team is about to fill in the ROVS order form, and they'll ask you what each part of it is for.",
+     "slide": {
+      "type": "title",
+      "head": "Order a ROVS cluster",
+      "sub": "In the IBM Cloud console",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "You won't fill it in yourself, but you should know what each section sets, and which settings aren't theirs to choose.",
+     "hold": 0.6
+    },
+    {
+     "say": "That means knowing the order form, what the customer chooses and what IBM mandates, the traps in the CLI and Terraform, and what the price estimate leaves out.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "Walk through the order form",
+       "What the customer chooses, what IBM mandates",
+       "Ordering with the CLI or Terraform",
+       "What the estimate leaves out"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "ROKS is Red Hat OpenShift on IBM Cloud, IBM Cloud's managed OpenShift.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "ROKS",
+        "IBM Cloud's managed OpenShift"
+       ],
+       [
+        "ODF",
+        "OpenShift Data Foundation: storage from the workers' local drives"
+       ],
+       [
+        "OVE",
+        "OpenShift Virtualization Engine, the ROVS licence"
+       ],
+       [
+        "MTU",
+        "The largest packet an interface carries"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "ODF is OpenShift Data Foundation, storage built from the workers' local drives.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "OVE is OpenShift Virtualization Engine, the licence a ROVS cluster uses.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And the MTU, the maximum transmission unit, is the largest packet an interface carries.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "What IBM mandates",
+   "cues": [
+    {
+     "say": "IBM documents the console as the way to order ROVS, and the form opens with a panel of settings the customer can't change.",
+     "slide": {
+      "type": "diagram",
+      "head": "Who sets what",
+      "sketch": "split"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "IBM mandates bare metal workers, the RHCOS operating system, the OVN-Kubernetes network plugin, the MTU, and the virtualization add-on.",
+     "do": [
+      [
+       "build",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "None of these can be changed after deployment. So if the customer's architect asks to use Calico instead, the answer is that OVN-Kubernetes is fixed on ROVS.",
+     "hold": 0.6
+    },
+    {
+     "say": "What the customer chooses is the region, the zones, the flavor, the number of workers and the storage.",
+     "do": [
+      [
+       "build",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 1.0
+    },
+    {
+     "say": "One more setting is fixed. Outbound traffic protection, a security setting on the order form, is off on ROVS and can't be enabled, so the customer controls outbound traffic with VPC security groups, routing or a firewall appliance.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "The order form, top to bottom",
+   "cues": [
+    {
+     "say": "Before the first section, a panel says this cluster is designed for virtual machine workloads only.",
+     "slide": {
+      "type": "screen",
+      "head": "Designed for virtual machines only",
+      "img": "../images/seller-course/m2-u2/create-01.jpg",
+      "boxes": [
+       [
+        44,
+        338,
+        990,
+        52
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Because the OVE licence covers VMs, a customer that wants VMs and containers on one cluster needs a standard ROKS cluster instead.",
+     "hold": 1.2
+    },
+    {
+     "say": "The first section names the cluster, chooses a resource group, and sets the OpenShift version.",
+     "slide": {
+      "type": "screen",
+      "head": "Name, resource group and version",
+      "img": "../images/seller-course/m2-u2/create-02.jpg",
+      "boxes": [
+       [
+        32,
+        120,
+        500,
+        260
+       ],
+       [
+        32,
+        548,
+        500,
+        42
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The form offers a default version and won't accept anything older than 4.21.",
+     "do": [
+      [
+       "box",
+       1
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The customer can upgrade later, so the version isn't a choice they're stuck with.",
+     "hold": 1.2
+    },
+    {
+     "say": "The next section is where the customer chooses storage, ODF or File Storage for VPC.",
+     "slide": {
+      "type": "screen",
+      "head": "Two storage add-ons",
+      "img": "../images/seller-course/m2-u2/create-03.jpg",
+      "boxes": [
+       [
+        32,
+        162,
+        762,
+        456
+       ],
+       [
+        128,
+        258,
+        340,
+        32
+       ],
+       [
+        32,
+        540,
+        762,
+        78
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "ODF is enabled and marked Recommended.",
+     "do": [
+      [
+       "box",
+       1
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Both are add-ons, so the customer can also enable either one after the cluster is built.",
+     "do": [
+      [
+       "box",
+       2
+      ]
+     ],
+     "hold": 1.2
+    },
+    {
+     "say": "On this screen the order can't be created yet, because the zone that's enabled has no subnet in the customer's VPC.",
+     "slide": {
+      "type": "screen",
+      "head": "Each zone needs a subnet",
+      "img": "../images/seller-course/m2-u2/create-04.jpg",
+      "boxes": [
+       [
+        48,
+        460,
+        200,
+        90
+       ],
+       [
+        32,
+        400,
+        762,
+        206
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "IBM recommends three zones for high availability, and each extra zone multiplies the workers.",
+     "do": [
+      [
+       "box",
+       1
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Three zones also make the network more complex and add latency to ODF storage, because each write crosses a zone boundary.",
+     "hold": 1.2
+    },
+    {
+     "say": "The flavor is the server size, and this one is 96 by 384, meaning 96 threads and 384 gigabytes of memory, so 48 cores.",
+     "slide": {
+      "type": "screen",
+      "head": "The flavor has 48 cores",
+      "img": "../images/seller-course/m2-u2/create-05.jpg",
+      "boxes": [
+       [
+        62,
+        318,
+        300,
+        22
+       ],
+       [
+        62,
+        352,
+        120,
+        52
+       ],
+       [
+        618,
+        320,
+        224,
+        112
+       ],
+       [
+        736,
+        576,
+        52,
+        30
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ],
+      [
+       "box",
+       1
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The number of workers in each zone starts at three, so an order across three zones starts at nine.",
+     "do": [
+      [
+       "box",
+       2
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A key from a key management service can encrypt the workers' disks and the cluster's secrets.",
+     "hold": 0.6
+    },
+    {
+     "say": "The form opens with worker pool encryption and cluster encryption both enabled.",
+     "do": [
+      [
+       "box",
+       3
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "So a customer without a key management service disables both before it orders.",
+     "hold": 1.2
+    },
+    {
+     "say": "The services enabled in the integrations section, such as logging and monitoring, bill by use.",
+     "slide": {
+      "type": "screen",
+      "head": "Usage-based services",
+      "img": "../images/seller-course/m2-u2/create-08.jpg",
+      "boxes": [
+       [
+        32,
+        148,
+        762,
+        300
+       ],
+       [
+        1088,
+        520,
+        324,
+        56
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The summary estimate covers the workers, the OVE licence fee and ODF.",
+     "do": [
+      [
+       "box",
+       1
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "It leaves out networking, bandwidth and every usage-based charge, so when the customer's finance team sees the estimate, tell them the real monthly cost will be higher.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Ordering with the CLI or Terraform",
+   "cues": [
+    {
+     "say": "Some platform teams order with the CLI or Terraform instead, and there are two traps, starting with storage.",
+     "slide": {
+      "type": "tip",
+      "head": "The CLI accepts no storage",
+      "tip": "The cluster still reaches normal status, with nowhere to put a disk."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The console asks for a storage choice, and the CLI and Terraform don't. In one run, a cluster created with no storage built and reached normal status, with no storage classes, so it couldn't hold a single VM disk.",
+     "hold": 0.6
+    },
+    {
+     "say": "Enabling the ODF or File Storage for VPC add-on afterwards gave it storage.",
+     "hold": 1.2
+    },
+    {
+     "say": "The second trap is the wrong cluster, because Terraform builds ROVS only if the configuration sets the offering to openshift-vs.",
+     "slide": {
+      "type": "tip",
+      "head": "Terraform's default is standard ROKS",
+      "tip": "Set the offering to openshift-vs for ROVS."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Widely copied IBM Terraform examples leave the offering out. Without it, Terraform builds a standard ROKS cluster with no error, in the same time and on the same bare metal bill, with no virtualization add-on.",
+     "hold": 0.6
+    },
+    {
+     "say": "The only fix is a new cluster. So if a platform team tells you it's using Terraform, a useful reminder is, \"Check that the configuration sets the offering to openshift-vs before you apply it.\"",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A cluster reached normal status, but no VM disk can be created. Why?",
+     "slide": {
+      "type": "q",
+      "head": "Why can't this normal cluster hold a VM disk?",
+      "opts": [
+       "Add-on failed to install",
+       "No storage chosen",
+       "Workers too small"
+      ],
+      "ok": 1,
+      "why": "IBM requires one storage option, but the CLI doesn't enforce it.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "No storage was chosen. IBM requires a storage option, but the CLI doesn't enforce it.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Which is the customer's choice on the console form?",
+     "slide": {
+      "type": "q",
+      "head": "Which is the customer's choice on the console form?",
+      "opts": [
+       "Worker operating system",
+       "Network plugin",
+       "Workers per zone"
+      ],
+      "ok": 2,
+      "why": "IBM mandates RHCOS and OVN-Kubernetes; the customer sets workers per zone.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Workers per zone, while IBM mandates the operating system and the network plugin.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Is the summary estimate the real monthly cost?",
+     "slide": {
+      "type": "q",
+      "head": "Is the summary estimate the real monthly cost?",
+      "opts": [
+       "No, usage charges missing",
+       "Yes, the full cost",
+       "No, licences only"
+      ],
+      "ok": 0,
+      "why": "It leaves out networking, bandwidth and usage-based charges.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "No. It leaves out usage charges, so the real cost is higher.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "So IBM fixes the platform settings, the customer chooses the region, zones, flavor, workers and storage, the CLI and Terraform need checking for storage and the offering, and the estimate leaves usage charges out.",
+     "slide": {
+      "type": "summary",
+      "text": "IBM <em>mandates</em> the platform, the customer <em>chooses</em> the size, and <em>usage</em> costs extra.",
+      "next": "Next: Verify a new cluster",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "IBM mandates the platform, the customer chooses the size, and usage costs extra.",
+     "do": [
+      [
+       "build",
+       [
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Next comes verifying a new cluster.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

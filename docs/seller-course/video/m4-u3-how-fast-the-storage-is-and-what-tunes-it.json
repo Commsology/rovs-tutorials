@@ -1,0 +1,885 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Storage",
+ "title": "Explain storage speed",
+ "unit": "m4-u3-how-fast-the-storage-is-and-what-tunes-it.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "KB": "kilobyte",
+  "CPU": "see pee you",
+  "fio": "eff eye oh",
+  "I/O": "eye oh",
+  "per-VM": "per vee em"
+ },
+ "sketches": {
+  "start": {
+   "w": 460,
+   "h": 210,
+   "shapes": [
+    {
+     "box": [
+      150,
+      10,
+      160,
+      56
+     ],
+     "heavy": true,
+     "title": "write"
+    },
+    {
+     "line": [
+      180,
+      70,
+      60,
+      130
+     ],
+     "arrow": true
+    },
+    {
+     "line": [
+      230,
+      70,
+      230,
+      130
+     ],
+     "arrow": true
+    },
+    {
+     "line": [
+      280,
+      70,
+      400,
+      130
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      10,
+      140,
+      120,
+      56
+     ],
+     "title": "copy"
+    },
+    {
+     "box": [
+      170,
+      140,
+      120,
+      56
+     ],
+     "title": "copy"
+    },
+    {
+     "box": [
+      330,
+      140,
+      120,
+      56
+     ],
+     "title": "copy"
+    }
+   ]
+  },
+  "write": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      300,
+      10,
+      300,
+      80
+     ],
+     "heavy": true,
+     "title": "4 KB write"
+    },
+    {
+     "line": [
+      380,
+      100,
+      140,
+      180
+     ],
+     "arrow": true
+    },
+    {
+     "line": [
+      450,
+      100,
+      450,
+      180
+     ],
+     "arrow": true
+    },
+    {
+     "line": [
+      520,
+      100,
+      760,
+      180
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      40,
+      190,
+      200,
+      80
+     ],
+     "title": "drive 1"
+    },
+    {
+     "box": [
+      350,
+      190,
+      200,
+      80
+     ],
+     "title": "drive 2"
+    },
+    {
+     "box": [
+      660,
+      190,
+      200,
+      80
+     ],
+     "title": "drive 3"
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "title": "four tests"
+    },
+    {
+     "box": [
+      10,
+      96,
+      320,
+      56
+     ],
+     "title": "both platforms"
+    },
+    {
+     "box": [
+      10,
+      182,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "empty disk"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "Before it moves anything, a customer's database team asks you one question, which is how fast the disk is.",
+     "slide": {
+      "type": "title",
+      "head": "Explain storage speed",
+      "sub": "A method, not a number",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Nobody publishes a single number, and this module explains why, and what to offer instead.",
+     "hold": 0.6
+    },
+    {
+     "say": "It covers why writes cost more than reads, what one lab run showed, what a customer can tune, and how it measures its own storage.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "Writes and reads",
+       "What can be tuned",
+       "Measuring the customer's storage"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "Operations a second counts how many reads and writes a disk completes each second.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "Operations a second",
+        "Reads and writes a disk completes each second"
+       ],
+       [
+        "Latency",
+        "How long one request waits"
+       ],
+       [
+        "Resource profile",
+        "CPU and memory ODF reserves for storage"
+       ],
+       [
+        "I/O thread",
+        "A VM setting for handling disk requests"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Latency is how long one request waits.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The ODF resource profile sets how much CPU and memory ODF reserves for its storage processes.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And the I/O thread setting, in the VM's own definition, decides how the VM handles disk requests.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Writes and reads",
+   "cues": [
+    {
+     "say": "Every 4 KB write from the VM's operating system becomes three 4 KB writes, on three different drives.",
+     "slide": {
+      "type": "diagram",
+      "head": "One write, three copies",
+      "sketch": "write"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      ]
+     ],
+     "hold": 1.0
+    },
+    {
+     "say": "The write counts as done once the first copy and one more have confirmed it, and the copies travel over the network between workers.",
+     "hold": 0.6
+    },
+    {
+     "say": "A read comes from one drive, the one with the primary copy, so its latency is close to a single access to an NVMe drive.",
+     "hold": 0.6
+    },
+    {
+     "say": "So writes cost more because each one is stored three times. Writes don't use slower drives, and reads aren't cached in the VM.",
+     "hold": 0.6
+    },
+    {
+     "say": "And the customer can't change the worker network the copies travel over, because IBM mandates the network settings.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "What one lab run showed",
+   "cues": [
+    {
+     "say": "One lab run shows how the settings behave. These are results from one test VM on one lab cluster, not what a customer will get.",
+     "slide": {
+      "type": "table",
+      "head": "One lab VM, three changes",
+      "cols": [
+       "Change",
+       "Result"
+      ],
+      "rows": [
+       [
+        "I/O thread automatic, four disks",
+        "65,000 to 97,000"
+       ],
+       [
+        "I/O thread automatic, one disk",
+        "No clear change"
+       ],
+       [
+        "Balanced profile",
+        "Slowest 1% about 7 times longer"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "table"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "With four busy disks, setting the I/O thread to automatic raised operations a second from about 65,000 to about 97,000.",
+     "do": [
+      [
+       "row",
+       0
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "With one busy disk, the same change made no clear difference.",
+     "do": [
+      [
+       "row",
+       1
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Moving the resource profile from Performance to Balanced gave about 20% fewer reads, and the slowest 1% took about seven times longer.",
+     "do": [
+      [
+       "row",
+       2
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A customer might switch to Balanced to save CPU and expect nothing to change, or even lower latency with the same reads. The lab run showed the opposite.",
+     "hold": 0.8
+    },
+    {
+     "say": "The profile is changed in Data Foundation, the ODF console, under Actions, Configure performance, and Performance mode reserves the most.",
+     "slide": {
+      "type": "screen",
+      "head": "The three resource profiles",
+      "img": "../images/78/course-profile-list.jpg",
+      "boxes": [
+       [
+        22,
+        183,
+        190,
+        27
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Every profile change restarts the storage processes.",
+     "slide": {
+      "type": "tip",
+      "head": "A profile change restarts storage",
+      "tip": "Healthy again after about eight minutes."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "On the lab cluster, storage was healthy again about eight minutes later. IBM's ROVS page describes choosing the profile at cluster creation and not changing it later, so treat the console change as tested rather than documented.",
+     "hold": 2.0
+    }
+   ]
+  },
+  {
+   "title": "What can be tuned",
+   "cues": [
+    {
+     "say": "The customer's admins will then ask what they can tune, and the list is short.",
+     "slide": {
+      "type": "list",
+      "head": "Tuning on ROVS",
+      "items": [
+       "Per-VM settings: yes",
+       "Storage class: one right answer",
+       "Network layout: no",
+       "Per-disk limit: none found"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "They can change per-VM settings, such as the I/O thread setting, the disk type and the cache settings.",
+     "do": [
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A disk has two volume modes, and on the storage class built for VMs, Block mode is the right one.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "It's the class default, and it's what lets a VM live migrate.",
+     "hold": 0.6
+    },
+    {
+     "say": "In the lab run it wasn't the fastest mode, so the reason to choose it isn't speed.",
+     "hold": 0.6
+    },
+    {
+     "say": "The network layout is IBM's.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "And no supported way was found to cap one disk's operations a second, as a vSphere admin can.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "So if the admin wants to stop a noisy VM from slowing its neighbors, the answer is to give that workload its own disks or its own cluster, sized for it.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Measuring the customer's storage",
+   "cues": [
+    {
+     "say": "IBM and Red Hat publish no expected figures, so what you can offer is a fair test. The customer runs the same four tests on a ROVS VM and on its own vSphere VM.",
+     "slide": {
+      "type": "list",
+      "head": "Four tests on both platforms",
+      "items": [
+       "Small random reads and writes",
+       "One request: a read",
+       "One request: a commit",
+       "Large sequential reads"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Test one uses small blocks with many requests in flight, to count operations a second.",
+     "do": [
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Tests two and three send one request at a time, and measure latency, including the slowest reads.",
+     "do": [
+      [
+       "items",
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Test four reads large blocks in sequence, to measure how much data moves each second.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The tool is called fio and runs inside the VM. Each test runs three times, with the same settings on both platforms, so only the disk changes.",
+     "hold": 0.6
+    },
+    {
+     "say": "When the database team asks for a number, you could say, \"Nobody publishes one, so let's run the same four tests on your vSphere VM and on ROVS.\"",
+     "hold": 0.8
+    },
+    {
+     "say": "The write tests come with a warning, because they destroy the data on their disk.",
+     "slide": {
+      "type": "tip",
+      "head": "Never test the root disk",
+      "tip": "The write tests destroy the disk's data."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Nothing asks for a snapshot or refuses the test, and existing data isn't left alone. So use a new, empty data disk, never the root disk, and check the disk's name before running anything.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Why does a write cost more than a read?",
+     "slide": {
+      "type": "q",
+      "head": "Why do writes cost more?",
+      "opts": [
+       "Writes use slower drives",
+       "Reads cached in the VM",
+       "Each write stored three times"
+      ],
+      "ok": 2,
+      "why": "A write is stored on three drives; a read is served by one.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Each write is stored three times.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "A customer runs write tests on a VM's root disk. What happens?",
+     "slide": {
+      "type": "q",
+      "head": "Write tests on the root disk. Result?",
+      "opts": [
+       "Data is destroyed",
+       "Existing data is left alone",
+       "Test refused without a snapshot"
+      ],
+      "ok": 0,
+      "why": "The tests write to the raw disk, so they need a new, empty data disk.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "The data is destroyed.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "What did Balanced show against Performance?",
+     "slide": {
+      "type": "q",
+      "head": "Balanced against Performance?",
+      "opts": [
+       "Nothing changed, same reads",
+       "Fewer reads, much slower tail",
+       "Lower latency, same reads"
+      ],
+      "ok": 1,
+      "why": "About 20% fewer reads a second; slowest 1% went from 3.3 ms to 22.9 ms.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Fewer reads, and the slowest reads took much longer.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Writes cost more because they're stored three times, the customer tunes its own VMs but not the network or a disk cap, and speed is proven by testing both platforms.",
+     "slide": {
+      "type": "summary",
+      "text": "No published figure: run the same <em>four tests</em> on both <em>platforms</em>.",
+      "next": "Next: Choose a VM network",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "No published figure: run the same four tests on both platforms.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Then comes choosing a VM network.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

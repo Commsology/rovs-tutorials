@@ -1,0 +1,800 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Sizing",
+ "title": "Explain live migration",
+ "unit": "m3-u2-live-migration.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "GiB": "gibby bytes",
+  "ReadWriteMany": "reed write many",
+  "vMotion": "vee motion"
+ },
+ "sketches": {
+  "start": {
+   "w": 460,
+   "h": 200,
+   "shapes": [
+    {
+     "box": [
+      10,
+      20,
+      160,
+      60
+     ],
+     "title": "Worker A"
+    },
+    {
+     "line": [
+      180,
+      50,
+      270,
+      50
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      280,
+      20,
+      160,
+      60
+     ],
+     "heavy": true,
+     "title": "Worker B"
+    },
+    {
+     "box": [
+      100,
+      130,
+      260,
+      56
+     ],
+     "title": "shared disk"
+    }
+   ]
+  },
+  "move": {
+   "w": 900,
+   "h": 320,
+   "shapes": [
+    {
+     "box": [
+      10,
+      20,
+      330,
+      110
+     ],
+     "title": "Worker A",
+     "detail": "the VM runs here"
+    },
+    {
+     "line": [
+      350,
+      75,
+      540,
+      75
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      560,
+      20,
+      330,
+      110
+     ],
+     "heavy": true,
+     "title": "Worker B",
+     "detail": "the VM arrives"
+    },
+    {
+     "text": "memory copy",
+     "at": [
+      380,
+      60
+     ],
+     "hand": true
+    },
+    {
+     "box": [
+      250,
+      210,
+      400,
+      80
+     ],
+     "title": "Shared disk"
+    }
+   ]
+  },
+  "disks": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      880,
+      280
+     ],
+     "title": ""
+    },
+    {
+     "box": [
+      40,
+      80,
+      380,
+      120
+     ],
+     "title": "Boot disk",
+     "detail": "shared"
+    },
+    {
+     "box": [
+      480,
+      80,
+      380,
+      120
+     ],
+     "heavy": true,
+     "title": "Data disk",
+     "detail": "one worker only"
+    },
+    {
+     "text": "stops the whole VM",
+     "at": [
+      480,
+      250
+     ],
+     "hand": true
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "title": "guest runs on"
+    },
+    {
+     "box": [
+      10,
+      96,
+      320,
+      56
+     ],
+     "title": "shared disks"
+    },
+    {
+     "box": [
+      10,
+      182,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "same zone"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "A customer's VMware admin asks whether ROVS has something like vMotion, and the short answer is live migration.",
+     "slide": {
+      "type": "title",
+      "head": "Explain live migration",
+      "sub": "A VM moves while it runs",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The full answer matters more, because the admin will plan maintenance windows and VM addresses around what you say.",
+     "hold": 0.6
+    },
+    {
+     "say": "This module explains how a VM moves, what it needs to move, what happens to its address, and when a move doesn't finish.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "How a VM moves",
+       "The conditions",
+       "The VM's address",
+       "Busy VMs and zones"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "A live migration moves a running VM from one worker to another without restarting it.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "Live migration",
+        "Moving a running VM to another worker"
+       ],
+       [
+        "Pod",
+        "The container that carries the VM"
+       ],
+       [
+        "Shared disk",
+        "A disk two workers can reach at once"
+       ],
+       [
+        "Service",
+        "A fixed address that forwards to the VM"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A pod is the container that carries the VM.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A shared disk is one that two workers can reach at once.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And a Service is a fixed address inside the cluster that forwards to the VM.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "How a VM moves",
+   "cues": [
+    {
+     "say": "When a VM moves, ROVS starts a new pod on the target worker and copies the VM's memory across while the VM keeps running.",
+     "slide": {
+      "type": "diagram",
+      "head": "One VM, two workers",
+      "sketch": "move"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Then the VM switches to the new pod and the old one ends, with both workers using the same disk throughout.",
+     "do": [
+      [
+       "build",
+       [
+        4
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A test VM with 2 GiB of memory and no load switched over in about one second. It never left the running state, so its guest operating system didn't restart.",
+     "hold": 0.6
+    },
+    {
+     "say": "A larger or busier VM takes longer to copy, and the network between the workers matters too.",
+     "hold": 0.6
+    },
+    {
+     "say": "So if the admin asks whether the guest restarts during IBM's maintenance, the answer is no. IBM doesn't call it vMotion, so present that comparison as your own.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "The conditions",
+   "cues": [
+    {
+     "say": "A VM can move only if every one of its disks is shared, and a worker in the same zone has room for it.",
+     "slide": {
+      "type": "diagram",
+      "head": "Every disk must be shared",
+      "sketch": "disks"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The disk has to be shared because both workers need it during the move, and the virtualization storage class that IBM provides for VM disks makes them shared by default.",
+     "hold": 0.6
+    },
+    {
+     "say": "Now picture a VM with a shared boot disk and one data disk that only one worker can reach.",
+     "do": [
+      [
+       "build",
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "That single data disk stops the whole VM from moving, because it can't be attached to the target while the source still holds it.",
+     "do": [
+      [
+       "build",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And when IBM drains that worker for maintenance, which tells its VMs to move off, the drain stalls instead of moving the VM. Without spare room on another worker in the zone, a migration waits too.",
+     "hold": 0.6
+    },
+    {
+     "say": "Don't assume a successful migration proves a VM is on the right storage class.",
+     "slide": {
+      "type": "tip",
+      "head": "A move doesn't prove the class",
+      "tip": "Check that VM disks use the virtualization class."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "In testing, VMs on IBM's standard block storage class migrated without errors, even though IBM validates only the virtualization class for VMs. So always check the class name directly.",
+     "hold": 2.0
+    }
+   ]
+  },
+  {
+   "title": "The VM's address",
+   "cues": [
+    {
+     "say": "The guest keeps its settings, but whether its address survives the move depends on the network the VM is on.",
+     "slide": {
+      "type": "list",
+      "head": "Does the address survive?",
+      "items": [
+       "Default network: it changes",
+       "Behind a Service: it stays",
+       "VM's own address: it follows"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "On the default cluster network, the VM's address is its pod's address, so it gets a new address on the new pod.",
+     "do": [
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Nothing in the migration status flagged the change, and a client holding the old address could no longer reach the VM, even though the move itself succeeded.",
+     "hold": 0.6
+    },
+    {
+     "say": "Behind a Service, the address clients use stays the same.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "In one test behind a Service, a migration dropped 4 requests out of 229, a gap of about 3.6 seconds, not minutes, before it recovered on its own.",
+     "hold": 0.6
+    },
+    {
+     "say": "With an address from the customer's VPC subnet, or one on a private network inside the cluster, the address follows the VM.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "For a VPC subnet address, the VM's network connection must be set up for the whole cluster. One tied to a single worker leaves the VM with no network on any other worker.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Busy VMs and zones",
+   "cues": [
+    {
+     "say": "Some moves don't finish, and the admin needs to know why before planning around them.",
+     "slide": {
+      "type": "statement",
+      "head": "Nothing forces a busy VM to finish"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "At most five migrations run in a cluster at once, and at most two leave any one worker, so the rest wait their turn.",
+     "hold": 0.6
+    },
+    {
+     "say": "The two settings that would force a stuck copy to finish, automatic convergence and post-copy, are both off, so nothing forces completion.",
+     "hold": 0.6
+    },
+    {
+     "say": "Take a busy 64 GiB database VM that writes to memory faster than the network can copy it. Its migration hits its time limit, is cancelled, and the VM stays where it was.",
+     "hold": 0.6
+    },
+    {
+     "say": "The limit was 150 seconds for each GiB of memory on the test cluster, about 2.7 hours for that VM, and many pages quote a different value, so read the one on the customer's cluster.",
+     "hold": 0.6
+    },
+    {
+     "say": "The customer can reduce the VM's workload during maintenance, or raise the limit. Changing its storage class doesn't help.",
+     "hold": 0.8
+    },
+    {
+     "say": "The last limit is the zone. A VMware admin may assume any zone will do, but live migration on ROVS stays inside one zone.",
+     "slide": {
+      "type": "tip",
+      "head": "One zone only",
+      "tip": "Another zone means a shutdown and a restart."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "IBM says a move to another zone needs a shutdown and a restart there. IBM also notes limits on moving VMs between different bare metal flavors, so don't promise unrestricted movement between them.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Which pair must be true for a VM to live migrate?",
+     "slide": {
+      "type": "q",
+      "head": "Which pair must be true to migrate?",
+      "opts": [
+       "Any zone will do",
+       "Shared disks; same-zone room",
+       "A Service sits in front"
+      ],
+      "ok": 1,
+      "why": "Both workers use every disk during the move, and migration stays in one zone.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Every disk shared, and room on a worker in the same zone.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "A VM behind a Service drops 4 requests out of 229 during a live migration. What does that tell the admin about the impact?",
+     "slide": {
+      "type": "q",
+      "head": "4 failed requests in 229. Meaning?",
+      "opts": [
+       "No failed requests",
+       "About 3.6 minutes of failures",
+       "About 3.6 seconds of failures"
+      ],
+      "ok": 2,
+      "why": "The failed requests lasted about 3.6 seconds while the Service moved.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "About 3.6 seconds of failed requests, while the Service moved.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "A 64 GiB VM's migration hits its time limit. What can the customer do?",
+     "slide": {
+      "type": "q",
+      "head": "A migration hits its time limit. Now?",
+      "opts": [
+       "Reduce workload or raise limit",
+       "Nothing; ROVS forces completion",
+       "Change its storage class"
+      ],
+      "ok": 0,
+      "why": "The settings that would force a migration to finish are off.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Reduce the VM's workload, or raise the time limit.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "So a VM moves without its guest restarting, it needs every disk shared and room in the same zone, its address may change on the default network, and a busy VM's move can be cancelled.",
+     "slide": {
+      "type": "summary",
+      "text": "The guest keeps running, with <em>shared</em> disks, in one <em>zone</em>.",
+      "next": "Next: Plan node maintenance",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "The guest keeps running, with shared disks, in one zone.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Up next, planning node maintenance.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

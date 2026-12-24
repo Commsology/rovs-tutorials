@@ -1,0 +1,627 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Selling",
+ "title": "Answer customer objections",
+ "unit": "m9-u2-common-objections-and-honest-answers.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "rel",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "CI": "see eye",
+  "CD": "see dee",
+  "IT": "eye tee",
+  "ACM": "ay see em",
+  "DR": "dee are",
+  "bring-your-own": "bring your own",
+  "new-cluster": "new cluster",
+  "Same-cluster": "same cluster"
+ },
+ "sketches": {
+  "start": {
+   "w": 460,
+   "h": 200,
+   "shapes": [
+    {
+     "box": [
+      10,
+      70,
+      150,
+      56
+     ],
+     "title": "objection"
+    },
+    {
+     "line": [
+      170,
+      98,
+      280,
+      98
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      290,
+      70,
+      160,
+      56
+     ],
+     "heavy": true,
+     "title": "facts"
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "title": "facts only"
+    },
+    {
+     "box": [
+      10,
+      96,
+      320,
+      56
+     ],
+     "title": "wrong fit"
+    },
+    {
+     "box": [
+      10,
+      182,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "pilot"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "In a second meeting, the customer's IT manager and cloud team push back on your ROVS proposal, objection by objection.",
+     "slide": {
+      "type": "title",
+      "head": "Answer customer objections",
+      "sub": "Honest answers",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Each objection has an answer in facts from this course, and a few have the answer that ROVS isn't the fit.",
+     "hold": 0.6
+    },
+    {
+     "say": "The module works through six objections, when ROVS isn't the fit and what replaces it, and what a backup test and a pilot can tell the customer.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "Six objections",
+       "When ROVS isn't the fit",
+       "What tests can tell"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "OVE is the licence ROVS uses, covering VMs and the container-based infrastructure around them.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "OVE",
+        "The licence ROVS uses, for VMs"
+       ],
+       [
+        "Outbound protection",
+        "Blocks traffic leaving the cluster unless allowed"
+       ],
+       [
+        "Data movement",
+        "Copies the disk's snapshot to the bucket"
+       ],
+       [
+        "Pilot",
+        "A trial migration on the real network"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Outbound traffic protection blocks traffic leaving the cluster unless it's allowed.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Snapshot data movement copies the disk's snapshot out to the backup bucket.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And a pilot is a trial migration on the customer's real network.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Containers and the estimate",
+   "cues": [
+    {
+     "say": "The first objection is that the customer needs containers as well as VMs.",
+     "slide": {
+      "type": "statement",
+      "head": "\"We need containers too\""
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "OVE covers VMs and the infrastructure around them, so CI/CD pipelines and the customer's own container applications fall outside it. So the claim that OVE covers them, because it's all OpenShift, is wrong.",
+     "hold": 0.6
+    },
+    {
+     "say": "ROVS plus the customer's own entitlement doesn't work either, because ROVS takes no bring-your-own licence.",
+     "hold": 0.6
+    },
+    {
+     "say": "So you might tell the IT manager, \"For VMs and your own containers on one cluster, the better fit is ROKS with OpenShift Virtualization installed by your team.\"",
+     "hold": 0.8
+    },
+    {
+     "say": "The second objection is that the order form's estimate looks too low next to a VMware renewal quote.",
+     "slide": {
+      "type": "list",
+      "head": "\"The estimate looks low\"",
+      "items": [
+       "Covers workers, licence, ODF",
+       "Not networking or usage",
+       "Not backup, DR, ACM, guests",
+       "Production starts at six"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The order form's total covers the workers, the licence fee and ODF, the storage built from the workers' drives.",
+     "do": [
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "It leaves out networking, bandwidth, and usage-based charges such as monitoring and logging.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A backup tool, a second cluster for disaster recovery, ACM, and Windows and RHEL guest licences come on top.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "And IBM says production starts with six workers, while three are for development and testing.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Six workers for production is sizing advice, and it doesn't rule ROVS out. If a customer sized production at three workers, ask the architect to redo the estimate.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Two requests ROVS can't meet",
+   "cues": [
+    {
+     "say": "The third objection is a request to enable outbound traffic protection.",
+     "slide": {
+      "type": "statement",
+      "head": "One no, one yes with work"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "It's disabled on ROVS and can't be enabled, so security groups, routing or a firewall appliance control outbound traffic instead.",
+     "hold": 0.6
+    },
+    {
+     "say": "If the customer's security standard firmly requires outbound traffic protection on, from the platform itself, ROVS isn't the right fit, and a standard ROKS cluster is the alternative.",
+     "hold": 0.6
+    },
+    {
+     "say": "The fourth asks to change storage later. ODF and File Storage are both add-ons, so choosing File Storage after the build is possible.",
+     "hold": 0.6
+    },
+    {
+     "say": "A disk's storage class can't change, though, so moving an existing disk means creating a new one and copying its data.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Backups and migration time",
+   "cues": [
+    {
+     "say": "The fifth objection asks whether a backup that says Completed is safe.",
+     "slide": {
+      "type": "statement",
+      "head": "\"Is a Completed backup safe?\""
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "With snapshot data movement off, a backup from OADP, Red Hat's backup tool, shows Completed while the disk stays in the cluster.",
+     "hold": 0.6
+    },
+    {
+     "say": "So the customer checks that the option is on, and how much data reached the bucket.",
+     "hold": 0.6
+    },
+    {
+     "say": "A restore after the VM's OpenShift project was deleted shows that the disk moved out of the cluster to the bucket. It doesn't show that backups survive region loss, so the customer tests a restore onto a new cluster too.",
+     "hold": 0.8
+    },
+    {
+     "say": "The sixth objection asks how long the migration will take.",
+     "slide": {
+      "type": "tip",
+      "head": "\"How long will migration take?\"",
+      "tip": "A pilot gives the first real number."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Time depends on disk sizes, the network to VMware, whether VMware's disk kit, the Virtual Disk Development Kit, is set up, and how many VMs run at once.",
+     "hold": 0.6
+    },
+    {
+     "say": "IBM suggests about 100 VMs in each migration plan, and a Direct Link circuit, the private line to IBM Cloud, can take 30 to 60 days.",
+     "hold": 0.6
+    },
+    {
+     "say": "So a fair answer is, \"We'll give you a date after a pilot on your own network, with the disk kit in place.\"",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A customer wants CI/CD pipelines on the same cluster. What do you propose?",
+     "slide": {
+      "type": "q",
+      "head": "CI/CD pipelines on the same cluster?",
+      "opts": [
+       "OVE covers them",
+       "ROKS with OpenShift Virtualization",
+       "ROVS plus its own entitlement"
+      ],
+      "ok": 1,
+      "why": "OVE doesn't cover CI/CD pipelines, and ROVS accepts no bring-your-own entitlement.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "ROKS with OpenShift Virtualization.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Which firm requirement means ROVS isn't the right fit?",
+     "slide": {
+      "type": "q",
+      "head": "Which firm requirement rules ROVS out?",
+      "opts": [
+       "Six workers for production",
+       "Choosing File Storage",
+       "Outbound traffic protection on"
+      ],
+      "ok": 2,
+      "why": "It's disabled on ROVS and can't be enabled.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Outbound traffic protection on.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "A restore on the same cluster and region worked. What does it show?",
+     "slide": {
+      "type": "q",
+      "head": "Same-cluster restore worked. It shows?",
+      "opts": [
+       "Disk moved; test new cluster",
+       "Backups survive region loss",
+       "Nothing about the disk's source"
+      ],
+      "ok": 0,
+      "why": "A new-cluster restore and a region loss weren't tested.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "The disk moved, and a new-cluster restore still needs testing.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Container applications and a firm need for outbound protection point to ROKS, the estimate is only the platform price, storage can be added later disk by disk, and dates come from a pilot.",
+     "slide": {
+      "type": "summary",
+      "text": "Answer with <em>facts</em>, and name the <em>alternative</em> when ROVS isn't the fit.",
+      "next": "Next: Propose ROVS",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "Answer with facts, and name the alternative when ROVS isn't the fit.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Proposing ROVS is the last module.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

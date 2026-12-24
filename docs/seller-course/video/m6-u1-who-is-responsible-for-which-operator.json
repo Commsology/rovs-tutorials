@@ -1,0 +1,778 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Operators and migration",
+ "title": "Who is responsible for each operator",
+ "unit": "m6-u1-who-is-responsible-for-which-operator.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "DR": "dee are",
+  "Kasten": "kasten"
+ },
+ "sketches": {
+  "start": {
+   "w": 460,
+   "h": 220,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      200,
+      200
+     ],
+     "heavy": true,
+     "title": "IBM"
+    },
+    {
+     "box": [
+      250,
+      10,
+      200,
+      200
+     ],
+     "title": "customer"
+    }
+   ]
+  },
+  "addon": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      880,
+      280
+     ],
+     "title": ""
+    },
+    {
+     "box": [
+      40,
+      90,
+      250,
+      150
+     ],
+     "heavy": true,
+     "title": "Virtualization",
+     "detail": "runs the VMs"
+    },
+    {
+     "box": [
+      325,
+      90,
+      250,
+      150
+     ],
+     "title": "NMState",
+     "detail": "host network"
+    },
+    {
+     "box": [
+      610,
+      90,
+      250,
+      150
+     ],
+     "title": "Maintenance",
+     "detail": "empties a worker"
+    },
+    {
+     "text": "the add-on",
+     "at": [
+      60,
+      50
+     ],
+     "hand": true
+    }
+   ]
+  },
+  "updates": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      420,
+      280
+     ],
+     "title": "Patch update"
+    },
+    {
+     "box": [
+      40,
+      90,
+      360,
+      56
+     ],
+     "title": "automatic"
+    },
+    {
+     "box": [
+      40,
+      170,
+      360,
+      56
+     ],
+     "title": "week's notice"
+    },
+    {
+     "box": [
+      470,
+      10,
+      420,
+      280
+     ],
+     "heavy": true,
+     "title": "Minor upgrade"
+    },
+    {
+     "box": [
+      500,
+      90,
+      360,
+      56
+     ],
+     "title": "cluster first"
+    },
+    {
+     "box": [
+      500,
+      170,
+      360,
+      56
+     ],
+     "title": "then add-on"
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "title": "three: IBM"
+    },
+    {
+     "box": [
+      10,
+      96,
+      320,
+      56
+     ],
+     "title": "the rest"
+    },
+    {
+     "box": [
+      10,
+      182,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "check the label"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "A customer's platform team has just opened a new ROVS cluster, seen a list of operators, and asked you which of them it has to look after.",
+     "slide": {
+      "type": "title",
+      "head": "Who is responsible for each operator",
+      "sub": "IBM's three, and the rest",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "IBM looks after three of them, and the customer looks after the operators it adds.",
+     "hold": 0.6
+    },
+    {
+     "say": "This module names IBM's three, explains how they update, and shows how a customer tells which operators are its own.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "IBM's three operators",
+       "How the add-on updates",
+       "Whose an operator is"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "An operator is software that installs and runs one product inside an OpenShift cluster.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "Operator",
+        "Software that installs and runs one product"
+       ],
+       [
+        "The add-on",
+        "IBM's managed virtualization component"
+       ],
+       [
+        "OperatorHub",
+        "The catalog of operators in the console"
+       ],
+       [
+        "Label",
+        "A tag that names who installed it"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The add-on is IBM's managed virtualization component on ROVS.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "OperatorHub is the catalog of operators in the OpenShift console.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And a label is a tag on an operator that names who installed it.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "IBM's three operators",
+   "cues": [
+    {
+     "say": "When the cluster is created, the add-on installs three operators.",
+     "slide": {
+      "type": "diagram",
+      "head": "What the add-on installs",
+      "sketch": "addon"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        4
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "OpenShift Virtualization runs the VMs, roughly what the hypervisor does in vSphere, though that comparison is ours.",
+     "do": [
+      [
+       "build",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "NMState sets up the network on the bare metal workers.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "And Node Maintenance empties a worker of running VMs before someone works on it, roughly like maintenance mode.",
+     "do": [
+      [
+       "build",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "If the platform engineer tries to install any of the three from OperatorHub, IBM blocks it, because the add-on already manages them. The add-on is also on from creation, and IBM doesn't support turning it off.",
+     "hold": 0.8
+    },
+    {
+     "say": "A customer that wants a cluster without the virtualization stack orders a standard OpenShift cluster instead.",
+     "hold": 0.6
+    },
+    {
+     "say": "The add-on also has no settings, which matters when a customer's checklist was written for another platform.",
+     "slide": {
+      "type": "tip",
+      "head": "Nothing to configure",
+      "tip": "The add-on has no settings."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Say the checklist reads, configure the add-on, then install NMState. Doing both in order fails at the install, and configuring then skipping the install does nothing, because there's nothing to configure and NMState is already there.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "How the add-on updates",
+   "cues": [
+    {
+     "say": "The add-on updates in two ways, and customers often expect only one.",
+     "slide": {
+      "type": "diagram",
+      "head": "Two kinds of update",
+      "sketch": "updates"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Patch updates apply automatically, so the customer doesn't approve them and can't put them off for good.",
+     "do": [
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "IBM gives at least a week's notice before a patch reaches production, so the customer's only job is to know it's coming.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A minor version upgrade, such as 4.21 to 4.22, is the customer's to start, and the cluster goes first, then the add-on.",
+     "do": [
+      [
+       "build",
+       [
+        3,
+        4,
+        5
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "That order works because an add-on version supports clusters at its own version and the next one, and IBM recommends bringing the add-on up to match the cluster.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Whose an operator is",
+   "cues": [
+    {
+     "say": "Every other operator the customer installs from OperatorHub is the customer's to update, watch and repair.",
+     "slide": {
+      "type": "list",
+      "head": "The customer's operators",
+      "items": [
+       "The Migration Toolkit",
+       "OADP and Veeam Kasten",
+       "Disaster recovery operators"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "That includes the Migration Toolkit for Virtualization, which IBM doesn't install.",
+     "do": [
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "So when it shows an error after a cluster update, fixing it is the customer's job.",
+     "hold": 0.6
+    },
+    {
+     "say": "The OADP operator and Veeam Kasten, the backup tools, are the customer's too.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "And for Regional DR, the two-region design, IBM's runbook makes the customer responsible for optional operators such as OADP.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "That means updating, monitoring, recovering and reinstalling them. It isn't IBM as the service owner, or Red Hat as the publisher.",
+     "hold": 0.8
+    },
+    {
+     "say": "Storage is a separate case, because ODF, the storage built from the workers' drives, comes with its own IBM add-on, chosen when the cluster is ordered.",
+     "hold": 0.6
+    },
+    {
+     "say": "When the customer's team finds an operator it doesn't recognize, the label settles whose it is.",
+     "slide": {
+      "type": "tip",
+      "head": "Check the label",
+      "tip": "No label means the customer owns it."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Every operator the add-on installs carries a label naming the add-on. One with no label was installed by a person, so it's the customer's, and the installed list can't tell them apart because it shows both kinds.",
+     "hold": 2.0
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A checklist says configure the add-on, then install NMState. What's your verdict?",
+     "slide": {
+      "type": "q",
+      "head": "Configure, then install NMState?",
+      "opts": [
+       "Neither; add-on does both",
+       "Do both, in order",
+       "Configure, skip the install"
+      ],
+      "ok": 0,
+      "why": "The add-on has no settings, and IBM blocks installing NMState from OperatorHub.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Neither, because the add-on has no settings and installs NMState itself.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Which does IBM install and update for a ROVS customer?",
+     "slide": {
+      "type": "q",
+      "head": "Which does IBM install and update?",
+      "opts": [
+       "The Migration Toolkit",
+       "Node Maintenance",
+       "The OADP operator"
+      ],
+      "ok": 1,
+      "why": "It's one of the add-on's three operators; the others are the customer's.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Node Maintenance, one of the add-on's three.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Who updates and reinstalls OADP in a Regional DR setup?",
+     "slide": {
+      "type": "q",
+      "head": "Who looks after OADP for Regional DR?",
+      "opts": [
+       "IBM, as the service owner",
+       "Red Hat, as the publisher",
+       "The customer"
+      ],
+      "ok": 2,
+      "why": "IBM's runbook says the customer is responsible for these operators.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "The customer, as IBM's runbook says.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "IBM installs and updates three operators the customer can't install, switch off or configure, patches arrive by themselves while upgrades are the customer's to start, and an operator with no add-on label belongs to the customer.",
+     "slide": {
+      "type": "summary",
+      "text": "IBM owns the add-on's <em>three</em>; what the customer adds is <em>theirs</em>.",
+      "next": "Next: Plan a VMware migration",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "IBM owns the add-on's three; what the customer adds is theirs.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "The next module plans a VMware migration.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

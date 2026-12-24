@@ -1,0 +1,792 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Operators and migration",
+ "title": "Plan a VMware migration",
+ "unit": "m6-u2-what-the-migration-toolkit-does-and-how-a-migration-is-planned.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "vCenter": "vee center",
+  "VDDK": "vee dee dee kay",
+  "vSAN": "vee san",
+  "vMotion": "vee motion",
+  "GiB": "gibby bytes",
+  "DNS": "dee en ess",
+  "IP": "eye pee",
+  "CPUs": "see pee youz",
+  "RackWare": "rack ware",
+  "Hyper-V": "hyper vee"
+ },
+ "sketches": {
+  "start": {
+   "w": 460,
+   "h": 200,
+   "shapes": [
+    {
+     "box": [
+      10,
+      70,
+      150,
+      60
+     ],
+     "title": "VMware"
+    },
+    {
+     "line": [
+      170,
+      100,
+      280,
+      100
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      290,
+      70,
+      160,
+      60
+     ],
+     "heavy": true,
+     "title": "ROVS"
+    },
+    {
+     "text": "copy, convert",
+     "at": [
+      160,
+      50
+     ],
+     "hand": true
+    }
+   ]
+  },
+  "ready": {
+   "w": 900,
+   "h": 280,
+   "shapes": [
+    {
+     "box": [
+      10,
+      30,
+      270,
+      130
+     ],
+     "title": "Network path",
+     "detail": "to every host"
+    },
+    {
+     "box": [
+      315,
+      30,
+      270,
+      130
+     ],
+     "heavy": true,
+     "title": "Name lookup",
+     "detail": "the host names"
+    },
+    {
+     "box": [
+      620,
+      30,
+      270,
+      130
+     ],
+     "title": "Disk kit",
+     "detail": "VDDK image"
+    }
+   ]
+  },
+  "plan": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      30,
+      200,
+      110
+     ],
+     "title": "VMs"
+    },
+    {
+     "box": [
+      235,
+      30,
+      200,
+      110
+     ],
+     "title": "Network map"
+    },
+    {
+     "box": [
+      460,
+      30,
+      200,
+      110
+     ],
+     "heavy": true,
+     "title": "Storage map"
+    },
+    {
+     "box": [
+      685,
+      30,
+      205,
+      110
+     ],
+     "title": "Cold or warm"
+    },
+    {
+     "text": "check the class",
+     "at": [
+      460,
+      220
+     ],
+     "hand": true
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "title": "three to prepare"
+    },
+    {
+     "box": [
+      10,
+      96,
+      320,
+      56
+     ],
+     "title": "four-part plan"
+    },
+    {
+     "box": [
+      10,
+      182,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "new addresses"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "You're on a call with a customer's migration team, which runs VMware today and wants to know how the move to ROVS works.",
+     "slide": {
+      "type": "title",
+      "head": "Plan a VMware migration",
+      "sub": "What to prepare, how to plan",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Most migration failures come from things set up before the first plan, so that's where the call should spend its time.",
+     "hold": 0.6
+    },
+    {
+     "say": "The module covers what the toolkit does, three things to prepare, the four parts of a plan, and the choice between cold and warm.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "What the toolkit does",
+       "Three things to prepare",
+       "The four parts of a plan",
+       "Cold, warm and addresses"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "vCenter is the VMware management server.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "vCenter",
+        "The VMware management server"
+       ],
+       [
+        "MTV",
+        "The Migration Toolkit for Virtualization"
+       ],
+       [
+        "Cold migration",
+        "The VM is shut down for the copy"
+       ],
+       [
+        "Warm migration",
+        "The VM keeps running during the copy"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "MTV is the Migration Toolkit for Virtualization, a Red Hat operator.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "In a cold migration, the VM is shut down for the copy.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And in a warm migration, the VM keeps running during the copy.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "What the toolkit does",
+   "cues": [
+    {
+     "say": "The toolkit connects to vCenter, lists the VMs, copies their disks, converts each VM to run on ROVS, and starts it.",
+     "slide": {
+      "type": "statement",
+      "head": "Copy and convert, from VMware only"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Unlike vMotion, which moves a running VM unchanged, it copies the disks and converts the guest.",
+     "hold": 0.6
+    },
+    {
+     "say": "Because it talks to vCenter, it reaches VMware and nothing else. If the customer also has Hyper-V VMs and physical servers, those need another tool, such as RackWare.",
+     "hold": 0.6
+    },
+    {
+     "say": "The customer installs the toolkit and owns it, and a new ROVS cluster needs toolkit version 2.11 or later.",
+     "hold": 0.6
+    },
+    {
+     "say": "IBM's migration tutorial was written for version 2.9. Its steps still apply, but check Red Hat's matrix for the supported versions.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Three things to prepare",
+   "cues": [
+    {
+     "say": "Three things have to be in place before any plan runs, the network path, name lookup and the disk kit. A plan can be built without them, and then it fails.",
+     "slide": {
+      "type": "diagram",
+      "head": "Ready before the first plan",
+      "sketch": "ready"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "First, the workers must reach vCenter and every VMware host, and from IBM Cloud for VMware Solutions that path is a Transit Gateway, not the internet.",
+     "do": [
+      [
+       "build",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Second, the cluster must look up the VMware hosts' names, not only vCenter's, because the toolkit copies disks from the hosts.",
+     "do": [
+      [
+       "build",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "It's the most common setup failure. A team can reach vCenter, start a plan, and watch it fail as the copy begins, because the hosts' names don't resolve.",
+     "hold": 0.6
+    },
+    {
+     "say": "Third, the customer downloads VMware's disk kit, the Virtual Disk Development Kit, and builds it into an image.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The kit is under Broadcom's licence, so neither IBM nor Red Hat can ship it.",
+     "hold": 0.8
+    },
+    {
+     "say": "IBM's tutorial calls the disk kit optional, and that's true only for some cold migrations.",
+     "slide": {
+      "type": "tip",
+      "head": "The disk kit is rarely optional",
+      "tip": "Warm and vSAN migrations need it; cold can skip it."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Red Hat says it's required for warm migrations, and for any VM on vSAN, VMware's own storage. The console warns without blocking, so a plan can be created and then fail during the run.",
+     "hold": 0.8
+    },
+    {
+     "say": "Even for cold ones it pays. In one test, a cold migration of a 10 GiB VM took 37 minutes without the kit, and about four with it.",
+     "hold": 2.0
+    }
+   ]
+  },
+  {
+   "title": "The four parts of a plan",
+   "cues": [
+    {
+     "say": "The plan is what the customer's team builds in the console, and it has four parts, the VMs, a network map, a storage map and the migration type.",
+     "slide": {
+      "type": "diagram",
+      "head": "A migration plan",
+      "sketch": "plan"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The storage map should send VM disks to the storage class whose name ends in virtualization.",
+     "do": [
+      [
+       "build",
+       [
+        4
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "That's where a mistake goes unnoticed. On the course's cluster, two plans named the general storage class instead, and nothing failed or warned.",
+     "hold": 0.8
+    },
+    {
+     "say": "A plan holds at most 500 VMs or 500 disks, a limit that doesn't grow with the cluster's CPUs, while IBM's advice is around 100 VMs a plan.",
+     "hold": 0.6
+    },
+    {
+     "say": "So a customer moving 400 VMs builds about four plans. Several moderate plans finish sooner than one large one, and a failure hits fewer VMs.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Cold, warm and addresses",
+   "cues": [
+    {
+     "say": "Every customer asks two things, how long the VM is off and whether it keeps its address.",
+     "slide": {
+      "type": "table",
+      "head": "Cold or warm",
+      "cols": [
+       "",
+       "Cold",
+       "Warm"
+      ],
+      "rows": [
+       [
+        "During the copy",
+        "VM off",
+        "VM running"
+       ],
+       [
+        "Downtime",
+        "The whole copy",
+        "Final cutover only"
+       ],
+       [
+        "Needs",
+        "Works without the kit",
+        "Kit, change tracking, VMware Tools"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "table"
+      ],
+      [
+       "row",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A cold migration keeps the VM off for the whole copy, so the longer the copy, the longer it's off.",
+     "hold": 0.6
+    },
+    {
+     "say": "A warm migration keeps the VM running, and it's down only for the final cutover, which the console calls minimal downtime, not zero.",
+     "do": [
+      [
+       "row",
+       1
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Warm needs the disk kit, change tracking on every disk so only changes are copied, and VMware Tools running.",
+     "do": [
+      [
+       "row",
+       2
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "It doesn't need a second ROVS cluster, or the source VM powered off first.",
+     "hold": 0.6
+    },
+    {
+     "say": "On addresses, a migrated VM keeps its IP address only on a Layer 2 primary network, with the source powered on and VMware Tools running.",
+     "hold": 0.6
+    },
+    {
+     "say": "So if the customer plans to put the VMs on its VPC subnet and keep every address, tell them the VMs will get new addresses there, and DNS records, firewall rules and licences tied to the old ones will change.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A cold migration of a 10 GiB VM took 37 minutes. What's the likeliest gap?",
+     "slide": {
+      "type": "q",
+      "head": "37 minutes for 10 GiB. Likeliest gap?",
+      "opts": [
+       "The storage map",
+       "The disk kit",
+       "The network map"
+      ],
+      "ok": 1,
+      "why": "With the kit, a similar migration took 3.5 to 4 minutes.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "The disk kit.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "What does a warm migration need that cold doesn't?",
+     "slide": {
+      "type": "q",
+      "head": "What does warm need that cold doesn't?",
+      "opts": [
+       "Source VM powered off first",
+       "A second ROVS cluster",
+       "Disk kit, change tracking"
+      ],
+      "ok": 2,
+      "why": "Warm fails without the kit, and needs VMware Tools in the guest.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "The disk kit, and change tracking on every disk.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "How many VMs can one plan hold at most?",
+     "slide": {
+      "type": "q",
+      "head": "How many VMs can one plan hold?",
+      "opts": [
+       "500 VMs or 500 disks",
+       "100 VMs",
+       "As many as CPUs allow"
+      ],
+      "ok": 0,
+      "why": "IBM suggests around 100 VMs per plan; that's advice, not the limit.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "500 VMs or 500 disks, and IBM suggests about 100.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "The toolkit copies and converts VMware VMs only, the network path, host name lookup and disk kit come first, plans need the right storage class, and warm migrations cut downtime, while most migrated VMs get new addresses.",
+     "slide": {
+      "type": "summary",
+      "text": "Prepare the <em>disk kit</em> and name lookup before any plan.",
+      "next": "Next: Demonstrate a VMware migration",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "Prepare the disk kit and name lookup before any plan.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "A migration demo comes next.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,814 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Sizing",
+ "title": "Plan node maintenance",
+ "unit": "m3-u3-node-maintenance-and-updates.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "API": "ay pee eye",
+  "HA": "aitch ay",
+  "migrate-if-possible": "migrate if possible"
+ },
+ "sketches": {
+  "start": {
+   "w": 460,
+   "h": 200,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      200,
+      50
+     ],
+     "title": "drain"
+    },
+    {
+     "box": [
+      10,
+      74,
+      200,
+      50
+     ],
+     "title": "reload"
+    },
+    {
+     "box": [
+      10,
+      138,
+      200,
+      50
+     ],
+     "title": "storage healthy"
+    },
+    {
+     "line": [
+      220,
+      100,
+      300,
+      100
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      310,
+      70,
+      140,
+      60
+     ],
+     "heavy": true,
+     "title": "next"
+    }
+   ]
+  },
+  "who": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      420,
+      280
+     ],
+     "heavy": true,
+     "title": "IBM"
+    },
+    {
+     "box": [
+      40,
+      90,
+      360,
+      56
+     ],
+     "title": "control plane"
+    },
+    {
+     "box": [
+      40,
+      170,
+      360,
+      56
+     ],
+     "title": "add-on patches"
+    },
+    {
+     "box": [
+      470,
+      10,
+      420,
+      280
+     ],
+     "title": "Customer"
+    },
+    {
+     "box": [
+      500,
+      90,
+      360,
+      56
+     ],
+     "title": "worker reloads"
+    },
+    {
+     "box": [
+      500,
+      170,
+      360,
+      56
+     ],
+     "title": "guests and ODF"
+    }
+   ]
+  },
+  "drain": {
+   "w": 900,
+   "h": 280,
+   "shapes": [
+    {
+     "box": [
+      10,
+      20,
+      420,
+      130
+     ],
+     "title": "No drain",
+     "detail": "all 9 VMs stopped"
+    },
+    {
+     "box": [
+      470,
+      20,
+      420,
+      130
+     ],
+     "heavy": true,
+     "title": "Drain first",
+     "detail": "7 VMs moved"
+    },
+    {
+     "text": "in 54 seconds",
+     "at": [
+      560,
+      220
+     ],
+     "hand": true
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "title": "drain"
+    },
+    {
+     "box": [
+      10,
+      96,
+      320,
+      56
+     ],
+     "title": "reload one"
+    },
+    {
+     "box": [
+      10,
+      182,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "wait for storage"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "A customer is planning its first maintenance window on ROVS, and its admin asks you what they have to do and what IBM does.",
+     "slide": {
+      "type": "title",
+      "head": "Plan node maintenance",
+      "sub": "One worker at a time",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Get this wrong and VMs stop, or storage stops serving data, so the order of steps matters.",
+     "hold": 0.6
+    },
+    {
+     "say": "First comes who updates each part, then how to reload workers safely, and then what happens to VMs when a worker is drained, reloaded or fails.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "Who updates what",
+       "Reloading workers safely",
+       "What happens to the VMs"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "A fix pack is IBM's published update for the workers.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "Fix pack",
+        "IBM's published update for the workers"
+       ],
+       [
+        "Reload",
+        "Reimaging a worker to apply a fix pack"
+       ],
+       [
+        "Drain",
+        "Telling a worker's VMs to move or stop"
+       ],
+       [
+        "The add-on",
+        "IBM's component that runs the virtualization operators"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A reload reimages a worker to apply a fix pack.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A drain tells a worker's VMs to move or stop, and the worker takes no new ones.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And the add-on is IBM's managed component that installs and updates the virtualization operators.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Who updates what",
+   "cues": [
+    {
+     "say": "IBM updates the control plane, including the API server, on a regular schedule, and the customer never patches it.",
+     "slide": {
+      "type": "diagram",
+      "head": "Who does each update",
+      "sketch": "who"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Running VMs are unaffected, with no short outage, because the control plane is highly available and the VMs run on the workers.",
+     "hold": 0.6
+    },
+    {
+     "say": "IBM also applies the add-on's patch updates automatically, with at least a week's notice, and the customer doesn't approve them.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "So when IBM announces one, the customer does nothing, and approving updates by hand in the operator list can fight the add-on. Only a minor upgrade needs a command, after the cluster is upgraded.",
+     "hold": 0.6
+    },
+    {
+     "say": "For the workers, IBM publishes fix packs, and the customer chooses when each worker is reloaded.",
+     "do": [
+      [
+       "build",
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The customer also patches the guest operating systems and updates ODF, which restarts the storage processes, so plan an ODF update like a reload.",
+     "do": [
+      [
+       "build",
+       [
+        5
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "In vSphere terms, and this comparison is ours, IBM does the vCenter upgrades and ESXi patching, and the customer schedules the host reloads.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Reloading workers safely",
+   "cues": [
+    {
+     "say": "Reloads are where a window goes wrong, and the rule is one worker at a time.",
+     "slide": {
+      "type": "tip",
+      "head": "Reload one worker at a time",
+      "tip": "Storage runs on two copies for up to 70 minutes."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "In three measured reloads, the worker's drives kept their data, but its storage processes were offline for 26 to 70 minutes, so the data ran on two copies instead of three.",
+     "hold": 0.6
+    },
+    {
+     "say": "So the danger is the long time on two copies. Reloads don't take only minutes, and storage doesn't rebuild from scratch afterwards.",
+     "hold": 0.6
+    },
+    {
+     "say": "Suppose the admin of a three-worker test cluster plans to reload two workers together to save time. Only one copy is left, storage stops serving that data, and VMs with data there hang.",
+     "hold": 0.6
+    },
+    {
+     "say": "Self-managed OpenShift has a setting that limits how many workers update at once, and ROVS doesn't use it. So the customer reloads one worker, waits for storage to report healthy, and then moves on.",
+     "hold": 2.0
+    },
+    {
+     "say": "There's a second rule, which is to drain the worker first, because a reload doesn't wait for live migrations.",
+     "slide": {
+      "type": "diagram",
+      "head": "Drain, then reload",
+      "sketch": "drain"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "In one measured run without a drain, a reload of a worker running nine VMs, all able to live migrate, stopped all nine with the worker.",
+     "do": [
+      [
+       "build",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "One of them was down for 32 minutes, until IBM brought the worker back.",
+     "hold": 0.6
+    },
+    {
+     "say": "With a drain, seven running VMs moved off in 54 seconds, and every migration succeeded.",
+     "do": [
+      [
+       "build",
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The admin's checklist for each worker is then, \"Drain the worker, check no VM is left on it, reload it, and wait for storage before the next one.\"",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "What happens to the VMs",
+   "cues": [
+    {
+     "say": "What a drain does to each VM depends on that VM's own setting, and on whether its disks are shared.",
+     "slide": {
+      "type": "list",
+      "head": "At a drain, a VM set to",
+      "items": [
+       "Migrate: it moves",
+       "Shut down: it stops",
+       "Migrate, unshared disk: stall",
+       "If possible: drain finishes"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A VM set to migrate, with shared disks, moves with no downtime.",
+     "do": [
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A VM set to shut down stops, and restarts elsewhere if its run setting says so.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A VM set to migrate with a disk that isn't shared is the awkward case, because the move is refused.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "ROVS doesn't shut it down or migrate it anyway. The drain stalls, and the worker stays closed to new VMs until someone steps in.",
+     "hold": 0.6
+    },
+    {
+     "say": "A third setting, migrate if possible, lets the drain finish, and the VMs that can't move take an outage instead.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A VM that sets nothing follows a cluster-wide setting. It read migrate on one lab cluster and shut down on another, so read it on each cluster, or set the behavior on each VM.",
+     "hold": 0.8
+    },
+    {
+     "say": "Then the admin will ask about a worker that fails at two in the morning, with no one doing maintenance.",
+     "slide": {
+      "type": "tip",
+      "head": "No VMware HA by default",
+      "tip": "A VM waits for a failed worker."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "When a worker rebooted, a VM set to always run, so that it restarts whenever it stops, was down about three and a half minutes, and restarted once the worker came back.",
+     "hold": 0.6
+    },
+    {
+     "say": "If the worker stays down, the VM isn't moved by itself. It waits until someone removes the failed worker from the cluster's list of nodes, and nothing does that by default. A worker that stays down couldn't be tested, because IBM gives no way to power one off.",
+     "hold": 0.8
+    },
+    {
+     "say": "So there's no default equivalent of VMware HA, which restarts a failed host's VMs by itself, and the customer should plan for that.",
+     "hold": 2.0
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Who patches the API server, and are running VMs affected?",
+     "slide": {
+      "type": "q",
+      "head": "Who patches the API server?",
+      "opts": [
+       "Customer, with VM restarts",
+       "IBM; short outage",
+       "IBM; VMs unaffected"
+      ],
+      "ok": 2,
+      "why": "The control plane is highly available, and VMs run on the workers.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "IBM does, and running VMs aren't affected.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Why does a customer reload one worker at a time?",
+     "slide": {
+      "type": "q",
+      "head": "Why reload one worker at a time?",
+      "opts": [
+       "Second reload leaves one copy",
+       "Reloads take only minutes",
+       "Storage rebuilds from scratch"
+      ],
+      "ok": 0,
+      "why": "One worker out leaves two copies; a second leaves one, and storage stops serving.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Because a second reload at the same time leaves one copy.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "A VM set to migrate has a disk that isn't shared. What does the drain do?",
+     "slide": {
+      "type": "q",
+      "head": "Set to migrate, unshared disk. The drain?",
+      "opts": [
+       "Shuts VM down and finishes",
+       "Stalls, move refused",
+       "Migrates it anyway"
+      ],
+      "ok": 1,
+      "why": "The VM stays put and the worker stays closed until someone steps in.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "The move is refused, and the drain stalls.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "To recap, IBM updates the control plane and the add-on, the customer reloads workers one at a time after a drain, each VM's drain setting decides what happens to it, and a failed worker's VMs wait by default.",
+     "slide": {
+      "type": "summary",
+      "text": "<em>Drain</em> each worker, reload one at a time, and wait for <em>storage</em>.",
+      "next": "Next: Explain where VM disks live",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "Drain each worker, reload one at a time, and wait for storage.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Where VM disks live is the next module.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

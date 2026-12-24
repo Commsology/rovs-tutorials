@@ -337,7 +337,7 @@ Bare metal capacity is not available in every zone at every moment. Confirm with
     - **File Storage for VPC** -- off, marked **Beta**. The alternative to ODF.
 7. Select your **Virtual private cloud**. Only VPCs in regions that support ROVS clusters can be selected.
 8. Configure the **Location**. Each zone has a switch and needs a subnet. The form starts with one zone switched on. A zone switched on with no subnet shows **Subnet required** and disables **Create**. At least three zones for high availability.
-9. Configure the **Worker pool**. **Change flavor** lists only bare metal RHCOS flavors, by their dotted names (for example `bx2d.metal.96x384`), with **Filter flavors by recommended ODF settings** switched on (labels as in [IBM's ordering steps](https://cloud.ibm.com/docs/openshift?topic=openshift-rovs-cluster-create)). **Worker nodes per zone** starts at 3 and is multiplied by the number of zones: two zones gave 6 workers and doubled the estimate. **Worker pool encryption** encrypts the workers' disks with a KMS root key. On 7 December 2026 the form opened with it switched on and a key management instance already selected. If you don't use a key management service, switch it off before you click **Create**.
+9. Configure the **Worker pool**. **Change flavor** lists only bare metal RHCOS flavors, by their dotted names (for example `bx2d.metal.96x384`), with **Filter flavors by recommended ODF settings** switched on (labels as in [IBM's ordering steps](https://cloud.ibm.com/docs/openshift?topic=openshift-rovs-cluster-create)). **Worker nodes per zone** starts at 3 and is multiplied by the number of zones: two zones gave 6 workers and doubled the estimate. **Worker pool encryption** encrypts the workers' disks with a KMS root key. The form opens with it switched on and a key management instance already selected. If you don't use a key management service, switch it off before you click **Create**.
 <!-- ev: console-form-encryption-defaults -->
 10. Configure **Networking**:
     - **Network plugin** is fixed at Open Virtual Network.
@@ -345,7 +345,7 @@ Bare metal capacity is not available in every zone at every moment. Confirm with
     - **Internal registry** -- select or create an IBM Cloud Object Storage instance to back the cluster's internal registry. **You give it the instance; the cluster creates the bucket.** It appears as `roks-<clusterID>-<hash>` and you neither name it nor make it. In one account, a registry COS instance held one such bucket per cluster built there, each matching its cluster's ID. Do not create a bucket by hand and do not delete one whose cluster still exists. <!-- ev: registry-buckets -->
 11. Configure **Security**:
     - **Outbound traffic protection** -- switched off.
-    - **Cluster encryption** -- encrypts cluster secrets with a KMS root key. It was switched on when the form opened on 3 November and on 7 December 2026. The first time a cluster is given a key service, the form shows **Unable to load key management service root keys** while a new IAM authorization takes effect; wait a few minutes and refresh. If you don't use a key management service, switch it off. <!-- ev: console-form-encryption-defaults -->
+    - **Cluster encryption** -- encrypts cluster secrets with a KMS root key. The form opens with it switched on. The first time a cluster is given a key service, the form shows **Unable to load key management service root keys** while a new IAM authorization takes effect; wait a few minutes and refresh. If you don't use a key management service, switch it off. <!-- ev: console-form-encryption-defaults -->
     - **Ingress secrets management** -- optionally register a Secrets Manager instance.
     - **VPC security groups** -- optionally supply up to four custom security groups to replace the default VPC security group on all workers.
 12. Review **Integrations**: Activity tracking, Logging, Monitoring and Workload Protection. These connect the cluster to IBM Cloud observability services; the virtualization operator and storage were chosen in steps 3 and 6.
@@ -378,7 +378,7 @@ IBM documents the ROVS ordering path as **console-only**: *"You can create a Vir
 There is no flag for it. `ibmcloud ks cluster create vpc-gen2 --help` lists no option that selects ODF or File Storage for VPC. (`--secondary-storage` is the flavor's local disk option, not this choice.) IBM's full CLI synopsis has no such flag either.
 <!-- ev: cli-no-storage-flag -->
 
-So the create command in this step orders the cluster but **cannot make a decision that Step 6 tells you is permanent**. You will have spent 30-45 minutes and a bare metal bill before you find out. The console order form asks for the storage choice.
+So the create command in this step orders the cluster with **no storage at all**. You will have spent 30-45 minutes and a bare metal bill before you find out. The console order form asks for the storage choice.
 
 If you do use the CLI, treat storage as a second, separate step and check it landed before you build anything on the cluster:
 
@@ -395,7 +395,7 @@ openshift-data-foundation   4.21.0    no         normal
 openshift-virtualization    4.21      yes        normal
 ```
 
-Storage is delivered as an add-on, so `ibmcloud ks cluster addon enable` can add one afterwards. IBM documents no supported path to *switch* between ODF and File Storage for VPC once a cluster is in service, which is why Step 6 lists it as permanent.
+Storage is delivered as an add-on, so `ibmcloud ks cluster addon enable` can add either one afterwards. What can't move in place is an existing disk: a disk's storage class can't be changed, so moving a VM disk from one storage to the other means a new disk and a copy of the data.
 
 ### The create command
 
@@ -599,7 +599,7 @@ If you stop an apply during the create, list your clusters before you apply agai
 
 ### Terraform does not solve the storage problem either
 
-[Step 5](#step-5-order-the-cluster-from-the-cli) explains that the CLI has no flag for choosing ODF versus File Storage for VPC. Terraform is in the same position: `ibm_container_vpc_cluster` has no argument for it, and the choice is one of the permanent ones in [Step 6](#step-6-what-you-just-decided-permanently). Storage arrives as an add-on, so it is a second step you take afterwards and verify:
+[Step 5](#step-5-order-the-cluster-from-the-cli) explains that the CLI has no flag for choosing ODF versus File Storage for VPC. Terraform is in the same position: `ibm_container_vpc_cluster` has no argument for it. Storage arrives as an add-on, so it is a second step you take afterwards and verify:
 
 ```bash
 ibmcloud ks cluster addon ls --cluster $cluster_name
@@ -614,7 +614,6 @@ Everything in this table is fixed for the life of the cluster. There is no in-pl
 | Decision | Why it is permanent |
 |---|---|
 | **`--offering openshift-vs`** | A standard cluster cannot be converted to a Virtualization Service cluster, or the reverse. |
-| **Storage: ODF or File Storage for VPC** | Chosen at create time. At least one is mandatory. IBM does not document a path to switch. |
 | **Bare metal, RHCOS, OVN-Kubernetes, MTU** | Configured automatically and, in IBM's words, "cannot be changed after deployment". |
 | **Outbound traffic protection off** | This series' cluster reported `outboundTrafficProtection: disabled`. IBM documents `ibmcloud oc vpc outbound-traffic-protection enable` for 4.15 and later VPC clusters; not run on ROVS. |
 | **Trusted profile, once added** | Can be added at order time or later, but IBM states it *"cannot be removed"*, and the cluster cannot go back to using an API key. |
@@ -625,7 +624,7 @@ Everything in this table is fixed for the life of the cluster. There is no in-pl
 
 Table: Order choices that are fixed for the life of the cluster
 
-Choices you *can* change later include the number of workers, the number of worker pools, adding zones, the cluster version, and the rules inside your security groups.
+Choices you *can* change later include the number of workers, the number of worker pools, adding zones, the cluster version, the rules inside your security groups, and adding a storage add-on (ODF or File Storage for VPC). An existing VM disk does not move with the add-on: its storage class can't be changed, so it is recreated on the new storage and its data copied.
 
 ## Step 7: Verify the Cluster
 

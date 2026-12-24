@@ -49,7 +49,7 @@
     <div style="display:grid;gap:14px">
       <p><b>Where the line is.</b> ROVS uses the OpenShift Virtualization Engine licence, called OVE. It covers VMs and the container-based infrastructure around them. It doesn't cover container applications the customer builds, CI/CD pipelines, serverless, service mesh or tracing. The line shows up elsewhere too. The licence covers user workload monitoring, platform logging and OpenShift GitOps, which deploys from a Git repository, for VMs only.</p>
       <p><b>What the alternative gives.</b> A standard ROKS cluster, IBM's managed OpenShift, carries an OpenShift licence for VMs and containers on one cluster. The customer installs OpenShift Virtualization from OperatorHub, the catalog of installable software in the console, and builds the host network configuration that ROVS has set up already. In return it can choose virtual server or bare metal workers, the network plugin and the storage.</p>
-      <p><b>What ROVS gives.</b> A cluster that IBM has configured for VMs, ready minutes after the cluster comes up, with fixed choices: bare metal workers, OVN-Kubernetes and a storage choice made once.</p>
+      <p><b>What ROVS gives.</b> A cluster that IBM has configured for VMs, ready minutes after the cluster comes up, with fixed choices: bare metal workers, OVN-Kubernetes, and storage from ODF or File Storage for VPC.</p>
       <p class="watch"><b>Watch for this.</b> Call the alternative "ROKS with OpenShift Virtualization installed by the customer". The virtualization add-on is the managed component inside ROVS.</p>
     </div>
     <div style="display:grid;gap:12px">
@@ -107,7 +107,7 @@
   <div class="cols">
     <div style="display:grid;gap:14px">
       <p><b>Outbound traffic protection.</b> This is a platform control that blocks traffic leaving the cluster unless it is allowed. IBM's limits page says it is disabled on ROVS and can't be enabled. That is the reverse of the default on standard ROKS clusters from OpenShift 4.15. The customer controls outbound traffic with VPC security groups, routing or a firewall appliance. If its security standard requires the platform's own control, ROVS isn't the right fit, and a standard ROKS cluster is the alternative.</p>
-      <p><b>Storage later.</b> The customer chooses ODF or File Storage for VPC once, at order time, and IBM documents no way to switch after the cluster is in service. A switch means a new cluster. The same goes for the zone layout, the pod and service networks and the size of a subnet. A disk's storage class can't be changed either: the customer creates a new disk and copies the data.</p>
+      <p><b>Storage later.</b> ODF and File Storage for VPC are both add-ons, so the customer can enable either one after the cluster is built. A disk's storage class can't be changed, so moving an existing VM disk means creating a new disk and copying the data. What can't change later is the pod and service networks, the size of a subnet, and the ODF layout set by one zone or three.</p>
       <p><b>Help the customer choose.</b> ODF is the recommended storage. File Storage for VPC is labeled Beta, and IBM's pages disagree on whether it supports snapshots and clones. A customer that depends on them gets IBM's position in writing before it orders.</p>
     </div>
     <div style="display:grid;gap:12px">
@@ -121,13 +121,13 @@
       <details class="reveal"><summary>Show the answer</summary><p>Outbound traffic protection is disabled on ROVS and can't be enabled. Security groups, routing or a firewall appliance control outbound traffic instead. If the bank's standard demands the platform's own control, ROVS isn't the right fit.</p></details>
     </div>
     <div class="q">
-      <p>A customer can't decide between ODF and File Storage for VPC, and wants to order now and decide after the pilot. What do you advise?</p>
+      <p>A customer orders with ODF, and after the pilot wants its VM disks on File Storage for VPC. What do you advise?</p>
       <div class="opts">
-        <button class="opt" data-ok>Settle it first: IBM documents no way to switch, so a change means a new cluster</button>
-        <button class="opt">Order now, and ask IBM Support to switch the storage after the pilot is complete</button>
-        <button class="opt">Order now, and switch the storage after the pilot from the add-ons settings in the console</button>
+        <button class="opt">Order a new cluster, because the storage choice made at order time can't be changed</button>
+        <button class="opt" data-ok>Enable File Storage for VPC, then copy each disk across</button>
+        <button class="opt">Change each disk's storage class in place after the pilot</button>
       </div>
-      <details class="reveal"><summary>Show the answer</summary><p>The storage choice is made at order time and stays. IBM documents no supported way to switch, so a change after the pilot means a new cluster. The customer settles it first, and for File Storage for VPC it gets IBM's position on snapshots in writing.</p></details>
+      <details class="reveal"><summary>Show the answer</summary><p>Both storage options are add-ons, so File Storage for VPC can be enabled on the running cluster. A disk's storage class can't be changed, so each disk is recreated on the new storage and its data copied. For File Storage for VPC, the customer gets IBM's position on snapshots in writing.</p></details>
     </div>
     </div>
   </div>
@@ -241,7 +241,7 @@
   <h2>You can answer the objections</h2>
   <div class="done">
     <div><span class="label">Your check score</span><span class="score" data-score>–</span><span class="small" data-score-text>Answer the three questions in step 6.</span></div>
-    <div><span class="label">Remember</span><p>When the containers are the customer's own, ROVS isn't the right fit. The order form's estimate is the platform price only. Outbound traffic protection can't be turned on, and storage can't be changed after the order. A Completed backup needs snapshot data movement to have moved the disk. A migration time comes from a pilot.</p></div>
+    <div><span class="label">Remember</span><p>When the containers are the customer's own, ROVS isn't the right fit. The order form's estimate is the platform price only. Outbound traffic protection can't be turned on. Storage can be added after the order, but moving an existing disk means copying it. A Completed backup needs snapshot data movement to have moved the disk. A migration time comes from a pilot.</p></div>
     <div><span class="label">Say it to a customer</span><p><b>A customer asks:</b> Your backup status says Completed. Does that mean our VMs are safe?</p><p><b>A short answer:</b> Not by itself. With OADP, a backup can show Completed while the VM's disk stays only as a snapshot in the cluster's own storage, unless the snapshot data movement option is on. We check that the option is on and how much data reached the bucket. We also rehearse a restore, ideally onto a new cluster and from a bucket in another region, because our test restored only on the same cluster.</p></div>
     <div><span class="label">Read more</span><p>Tutorial chapter 105, <a href="../105-oadp-backup-for-rovs-vms/">Back up ROVS VMs with OADP and IBM Cloud Object Storage</a>, covers the backup trap. Chapter 06, <a href="../06-rovs-limits-and-when-not-to-use-it/">Check the limits of ROVS and when not to use it</a>, covers the limits behind the other answers.</p></div>
   </div>

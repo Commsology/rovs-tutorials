@@ -52,7 +52,7 @@
   <h2>Same Red Hat technology, a different offer</h2>
   <p class="lead">Both options are current IBM offers. In the first, IBM installs and manages OpenShift Virtualization for the customer. In the second, the customer orders a standard ROKS cluster and installs OpenShift Virtualization itself.</p>
   <div>
-    <svg class="sketch" role="img" aria-label="Hand-drawn comparison in three columns and eight rows. Licence: ROVS uses OVE, charged per instance-hour per bare metal worker; ROKS with OpenShift Virtualization installed by the customer uses a full OpenShift licence that covers VMs and containers. Workers: ROVS is bare metal only; ROKS is VSI or bare metal. Worker operating system: ROVS is RHCOS only; ROKS is RHEL or RHCOS. Network plugin: ROVS is OVN-Kubernetes only; ROKS is Calico or OVN-Kubernetes. Storage: ROVS has ODF or File Storage for VPC, chosen once when the cluster is ordered; on ROKS the customer chooses and installs storage. Virtualization stack: installed by IBM&#x27;s add-on on ROVS; installed by the customer on ROKS. Operator updates: managed by the add-on on ROVS; by the customer through OLM on ROKS. Setup time: minutes after the cluster is up on ROVS; hours on ROKS."
+    <svg class="sketch" role="img" aria-label="Hand-drawn comparison in three columns and eight rows. Licence: ROVS uses OVE, charged per instance-hour per bare metal worker; ROKS with OpenShift Virtualization installed by the customer uses a full OpenShift licence that covers VMs and containers. Workers: ROVS is bare metal only; ROKS is VSI or bare metal. Worker operating system: ROVS is RHCOS only; ROKS is RHEL or RHCOS. Network plugin: ROVS is OVN-Kubernetes only; ROKS is Calico or OVN-Kubernetes. Storage: ROVS has ODF or File Storage for VPC, both IBM add-ons; on ROKS the customer chooses and installs storage. Virtualization stack: installed by IBM&#x27;s add-on on ROVS; installed by the customer on ROKS. Operator updates: managed by the add-on on ROVS; by the customer through OLM on ROKS. Setup time: minutes after the cluster is up on ROVS; hours on ROKS."
         data-drawing='{"w":870,"h":588,"shapes":[
           {"text":"ROVS","at":[170,22],"hand":true,"tone":"mark","size":20},
           {"text":"ROKS, customer installs","at":[520,22],"hand":true,"tone":"muted","size":20},
@@ -69,7 +69,7 @@
           {"box":[160,238,340,60],"title":"OVN-Kubernetes only","tone":"mark"},
           {"box":[510,238,340,60],"title":"Calico or OVN-Kubernetes"},
           {"text":"Storage","at":[8,341],"hand":true,"tone":"muted"},
-          {"box":[160,306,340,60],"title":"ODF or File Storage for VPC","detail":"chosen once, when ordering","tone":"mark"},
+          {"box":[160,306,340,60],"title":"ODF or File Storage for VPC","detail":"IBM add-ons","tone":"mark"},
           {"box":[510,306,340,60],"title":"Customer’s choice","detail":"installed by the customer"},
           {"text":"Virtualization stack","at":[8,409],"hand":true,"tone":"muted"},
           {"box":[160,374,340,60],"title":"Installed by IBM’s add-on","tone":"mark"},
@@ -156,7 +156,7 @@
         <button class="opt" data-ok>ROKS with OpenShift Virtualization installed by the customer</button>
         <button class="opt">Neither</button>
       </div>
-      <details class="reveal"><summary>Show the answer</summary><p>ROKS. ROVS workers are bare metal only, with RHCOS, OVN-Kubernetes and a storage choice of ODF or File Storage for VPC, made once at order time. IBM's own guidance lists each of these as a reason to use a standard OpenShift cluster instead.</p></details>
+      <details class="reveal"><summary>Show the answer</summary><p>ROKS. ROVS workers are bare metal only, with RHCOS, OVN-Kubernetes and storage from ODF or File Storage for VPC. IBM's own guidance lists each of these as a reason to use a standard OpenShift cluster instead.</p></details>
     </div>
     <div class="q">
       <p>One of the customer's workloads needs a GPU. What do you do?</p>

@@ -87,7 +87,7 @@ Table: Settings fixed on a ROVS cluster.
 | Licensing | **OVE only** | No BYOL, no Cloud Pak entitlement; the `--entitlement` parameter cannot be specified |
 | Minimum OpenShift version | **4.21 or later** | |
 | Virtualisation add-on | Auto-enabled, cannot be disabled, no configuration options | See [05 -- Understand what the virtualization add-on does on ROVS](05-the-virtualization-addon.md) |
-| Storage backend | ODF **or** File Storage for VPC, chosen at create time | At least one is mandatory and the choice is permanent |
+| Storage backend | ODF **or** File Storage for VPC, chosen at create time | At least one is mandatory. Both are add-ons, so either can be enabled later; an existing VM disk moves only by copying it to a new disk |
 
 ### Outbound traffic protection
 

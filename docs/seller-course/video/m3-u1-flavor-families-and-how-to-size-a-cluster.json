@@ -1,0 +1,850 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Sizing",
+ "title": "Size a ROVS cluster",
+ "unit": "m3-u1-flavor-families-and-how-to-size-a-cluster.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "GiB": "gibby bytes",
+  "GB": "gigabytes",
+  "vCPU": "vee see pee you",
+  "vCPUs": "vee see pee youz",
+  "cx2d": "see ex two dee",
+  "bx2d": "bee ex two dee",
+  "mx2d": "em ex two dee",
+  "cx2": "see ex two",
+  "CPU-bound": "see pee you bound",
+  "CPU": "see pee you",
+  "mx3d": "em ex three dee"
+ },
+ "sketches": {
+  "start": {
+   "w": 460,
+   "h": 210,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      180,
+      50
+     ],
+     "title": "storage"
+    },
+    {
+     "box": [
+      10,
+      80,
+      180,
+      50
+     ],
+     "title": "memory"
+    },
+    {
+     "box": [
+      10,
+      150,
+      180,
+      50
+     ],
+     "title": "CPU"
+    },
+    {
+     "line": [
+      200,
+      105,
+      290,
+      105
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      300,
+      75,
+      150,
+      60
+     ],
+     "heavy": true,
+     "title": "largest"
+    }
+   ]
+  },
+  "families": {
+   "w": 900,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      10,
+      20,
+      270,
+      110
+     ],
+     "title": "cx2d",
+     "detail": "192 GiB memory"
+    },
+    {
+     "box": [
+      315,
+      20,
+      270,
+      110
+     ],
+     "title": "bx2d",
+     "detail": "384 GiB memory"
+    },
+    {
+     "box": [
+      620,
+      20,
+      270,
+      110
+     ],
+     "heavy": true,
+     "title": "mx2d",
+     "detail": "768 GiB memory"
+    },
+    {
+     "text": "all: 48 cores, 8 drives",
+     "at": [
+      300,
+      210
+     ],
+     "hand": true
+    }
+   ]
+  },
+  "reserve": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      880,
+      280
+     ],
+     "title": ""
+    },
+    {
+     "box": [
+      40,
+      80,
+      360,
+      180
+     ],
+     "heavy": true,
+     "title": "Platform",
+     "detail": "24 to 29 threads"
+    },
+    {
+     "box": [
+      440,
+      80,
+      420,
+      180
+     ],
+     "title": "Left for VMs"
+    }
+   ]
+  },
+  "method": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      300,
+      80
+     ],
+     "heavy": true,
+     "title": "Storage",
+     "detail": "33"
+    },
+    {
+     "box": [
+      10,
+      110,
+      300,
+      80
+     ],
+     "title": "Memory",
+     "detail": "29"
+    },
+    {
+     "box": [
+      10,
+      210,
+      300,
+      80
+     ],
+     "title": "CPU",
+     "detail": "10"
+    },
+    {
+     "line": [
+      330,
+      150,
+      520,
+      150
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      540,
+      100,
+      340,
+      100
+     ],
+     "heavy": true,
+     "title": "33 plus 2",
+     "detail": "35 workers"
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "title": "three answers"
+    },
+    {
+     "box": [
+      10,
+      96,
+      320,
+      56
+     ],
+     "title": "largest"
+    },
+    {
+     "box": [
+      10,
+      182,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "plus two"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "At a first sizing call, a customer with a few thousand vSphere VMs asks how many workers to order.",
+     "slide": {
+      "type": "title",
+      "head": "Size a ROVS cluster",
+      "sub": "How many workers",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The flavor names mislead, and the platform takes a share of each worker before any VM runs, so a quick guess can be badly wrong.",
+     "hold": 0.6
+    },
+    {
+     "say": "This module reads a flavor properly, shows what the platform reserves, and then counts the workers with a worked example.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "Reading a flavor",
+       "What the platform reserves",
+       "Counting the workers"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "A worker is one bare metal server in the cluster.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "Worker",
+        "One bare metal server in the cluster"
+       ],
+       [
+        "Flavor",
+        "The hardware model of one worker"
+       ],
+       [
+        "ODF",
+        "Storage built from the workers' local drives"
+       ],
+       [
+        "Quota",
+        "A cap on a project's CPU, memory and storage"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A flavor is the hardware model of one worker.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "ODF, OpenShift Data Foundation, is the storage ROVS builds from the workers' local drives.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And a quota caps the CPU, memory and storage that one project's VMs can use.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Reading a flavor",
+   "cues": [
+    {
+     "say": "Take a flavor named bx2d metal 96 by 384, which a customer's cloud team may read as 96 cores, while the order form says 48.",
+     "slide": {
+      "type": "screen",
+      "head": "The worker pool card",
+      "img": "../images/04/worker-pool-flavor.jpg",
+      "boxes": [
+       [
+        50,
+        272,
+        120,
+        52
+       ],
+       [
+        222,
+        330,
+        130,
+        48
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The form is right. The 96 counts hardware threads, two to a core, and the 384 is memory in gigabytes.",
+     "hold": 0.6
+    },
+    {
+     "say": "Below it, Additional storage reads eight drives of 3.2 terabytes, the local NVMe drives that ODF pools into shared storage.",
+     "do": [
+      [
+       "box",
+       1
+      ]
+     ],
+     "hold": 1.0
+    },
+    {
+     "say": "IBM lists three families of bare metal worker, all with 48 cores and eight local drives, which differ only in memory.",
+     "slide": {
+      "type": "diagram",
+      "head": "Three families",
+      "sketch": "families"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 1.0
+    },
+    {
+     "say": "So the family decides how much memory each worker brings, and a customer whose VMs hold a lot of memory needs fewer workers on the largest family.",
+     "hold": 0.6
+    },
+    {
+     "say": "The letter d at the end of a family name is what shows the local drives are there.",
+     "slide": {
+      "type": "tip",
+      "head": "The d means local drives",
+      "tip": "Check the d, not the tag."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Suppose the customer's buyer wants the cheaper cx2 metal 96 by 192, which isn't one of the three, and plans to use ODF. It has no d and no local drives, so it can't back ODF, not even with its own primary disk.",
+     "hold": 0.8
+    },
+    {
+     "say": "The buyer may point out that it carries IBM's openshift-vs tag. The tag only says a flavor can be used for ROVS, and in one zone every bare metal flavor carried it, including two with no local drives.",
+     "hold": 0.8
+    },
+    {
+     "say": "So you could tell the buyer, \"The tag doesn't check for drives. Look for the d in the name, then confirm the additional storage figure on the order form.\"",
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "What the platform reserves",
+   "cues": [
+    {
+     "say": "A worker with no VMs is already partly used, because OpenShift, the virtualization stack and the storage run on the same workers as the VMs.",
+     "slide": {
+      "type": "diagram",
+      "head": "Before the first VM",
+      "sketch": "reserve"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "On lab workers with four drives and no VMs, the platform requested 24 to 29 threads and 53 to 62 GiB on each worker, and storage was most of it.",
+     "hold": 0.8
+    },
+    {
+     "say": "The console doesn't show this. The figure OpenShift reports as available showed almost the whole worker free, and hid roughly 40% of the CPU the platform had requested.",
+     "hold": 0.6
+    },
+    {
+     "say": "A customer's admin may quote IBM's planning page, which says to reserve about 10 vCPU and 32 GB per node. That page is written for OpenShift Virtualization on standard VPC clusters, and ROVS workers measured higher.",
+     "hold": 0.8
+    },
+    {
+     "say": "And those measurements came from workers with four drives, while each local drive adds a storage service with its own reservation.",
+     "slide": {
+      "type": "tip",
+      "head": "Measure the customer's flavor",
+      "tip": "The figures came from workers with four drives."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "So a flavor with eight drives, such as bx2d, needs its own measurement before the customer relies on any number.",
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Counting the workers",
+   "cues": [
+    {
+     "say": "Now the count, done three ways, for storage, memory and CPU. The largest answer wins, because one cluster has to meet all three limits at once.",
+     "slide": {
+      "type": "diagram",
+      "head": "Take the largest",
+      "sketch": "method"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The tutorial's example has 1,700 VMs, each with 100 GB of disk, 7 GiB of memory and two vCPUs. It runs on the tutorial's lab workers, mx3d metal 64 by 512, with four drives each, and a real customer's numbers come from its vSphere inventory.",
+     "hold": 0.6
+    },
+    {
+     "say": "On those lab workers, storage needs 33 workers, because data is stored three times and IBM advises staying under about 70% full.",
+     "do": [
+      [
+       "build",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Memory needs 29 workers, because each VM gets all of its configured memory, with no overcommit, plus about 0.3 GiB of overhead.",
+     "do": [
+      [
+       "build",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "That overhead is small for one VM, but for 1,700 VMs it comes to about half a terabyte.",
+     "hold": 0.6
+    },
+    {
+     "say": "CPU needs only 10 workers, because ROVS reserves one tenth of a core for each vCPU by default.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "That one-tenth reservation only limits how VMs are placed, and doesn't guarantee any speed. In this example CPU never decides it, but a CPU-bound database is sized from physical cores, times about 1.25 for hyperthreading.",
+     "hold": 0.8
+    },
+    {
+     "say": "So the order is the largest answer, 33, plus two spare workers, which makes 35, and not 72, because the answers aren't added.",
+     "do": [
+      [
+       "build",
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Two spares are needed, not one, because replacing a bare metal worker takes hours, not minutes like a virtual server, and a failure can come while another worker is out for planned maintenance.",
+     "hold": 0.6
+    },
+    {
+     "say": "After that, a quota on each project caps what that team's VMs can use, roughly like a resource pool limit in vCenter.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A buyer wants cx2 metal 96 by 192 for ODF. What do you say?",
+     "slide": {
+      "type": "q",
+      "head": "A cx2 flavor for ODF?",
+      "opts": [
+       "It has no local drives",
+       "Primary disk works instead",
+       "The ROVS tag proves it"
+      ],
+      "ok": 0,
+      "why": "The tag only says a flavor can be used for ROVS; the d shows drives.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "It has no local drives, and the d in the name is the quick check.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Storage needs 33, memory 29 and CPU 10, with two spares. How many workers?",
+     "slide": {
+      "type": "q",
+      "head": "Storage 33, memory 29, CPU 10. Order?",
+      "opts": [
+       "29",
+       "35",
+       "72"
+      ],
+      "ok": 1,
+      "why": "The largest answer, 33, plus two spares. The answers aren't added.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "35, the largest answer plus two spares.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "How does a customer size a CPU-bound database?",
+     "slide": {
+      "type": "q",
+      "head": "Sizing a CPU-bound database?",
+      "opts": [
+       "It doesn't; CPU never decides",
+       "From a one-tenth reservation",
+       "Physical cores times 1.25"
+      ],
+      "ok": 2,
+      "why": "The default reservation is a scheduling limit; threads never give a full core.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "From physical cores, times about 1.25, because the default reservation is only a scheduling limit.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Taken together, a flavor's name counts threads and its d shows the drives, the platform takes a large share of each worker before any VM, and the worker count is the largest of three answers.",
+     "slide": {
+      "type": "summary",
+      "text": "Count <em>storage</em>, memory and CPU, take the <em>largest</em>, and add two spares.",
+      "next": "Next: Explain live migration",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "Count storage, memory and CPU, take the largest, and add two spares.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Live migration comes next.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

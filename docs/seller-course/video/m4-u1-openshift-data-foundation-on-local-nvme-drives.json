@@ -1,0 +1,846 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Storage",
+ "title": "Explain where VM disks live",
+ "unit": "m4-u1-openshift-data-foundation-on-local-nvme-drives.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "vSAN": "vee san",
+  "NFS": "en eff ess",
+  "Ceph": "seff"
+ },
+ "sketches": {
+  "start": {
+   "w": 460,
+   "h": 220,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      130,
+      56
+     ],
+     "title": "drives"
+    },
+    {
+     "box": [
+      165,
+      10,
+      130,
+      56
+     ],
+     "title": "drives"
+    },
+    {
+     "box": [
+      320,
+      10,
+      130,
+      56
+     ],
+     "title": "drives"
+    },
+    {
+     "line": [
+      230,
+      76,
+      230,
+      130
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      110,
+      140,
+      240,
+      60
+     ],
+     "heavy": true,
+     "title": "ODF"
+    }
+   ]
+  },
+  "pool": {
+   "w": 900,
+   "h": 320,
+   "shapes": [
+    {
+     "box": [
+      10,
+      20,
+      270,
+      110
+     ],
+     "title": "Worker 1",
+     "detail": "NVMe"
+    },
+    {
+     "box": [
+      315,
+      20,
+      270,
+      110
+     ],
+     "title": "Worker 2",
+     "detail": "NVMe"
+    },
+    {
+     "box": [
+      620,
+      20,
+      270,
+      110
+     ],
+     "title": "Worker 3",
+     "detail": "NVMe"
+    },
+    {
+     "line": [
+      450,
+      140,
+      450,
+      190
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      150,
+      200,
+      600,
+      100
+     ],
+     "heavy": true,
+     "title": "ODF",
+     "detail": "one shared pool"
+    }
+   ]
+  },
+  "copies": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      20,
+      200,
+      120
+     ],
+     "title": "Three",
+     "detail": "normal"
+    },
+    {
+     "box": [
+      235,
+      20,
+      200,
+      120
+     ],
+     "title": "Two",
+     "detail": "rebuilds"
+    },
+    {
+     "box": [
+      460,
+      20,
+      200,
+      120
+     ],
+     "heavy": true,
+     "title": "One",
+     "detail": "stops serving"
+    },
+    {
+     "box": [
+      685,
+      20,
+      200,
+      120
+     ],
+     "title": "None",
+     "detail": "data lost"
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 260,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "title": "three copies"
+    },
+    {
+     "box": [
+      10,
+      96,
+      320,
+      56
+     ],
+     "title": "under 70%"
+    },
+    {
+     "box": [
+      10,
+      182,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "virtualization class"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "Today you're talking to a customer's storage admin, who knows vSAN and datastores well and wants to know where VM disks go on ROVS.",
+     "slide": {
+      "type": "title",
+      "head": "Explain where VM disks live",
+      "sub": "ODF on the workers' drives",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Most of what they know carries over, but a few numbers and limits are different, and those decide how much storage they buy.",
+     "hold": 0.6
+    },
+    {
+     "say": "The topics are where disks live, what happens as copies are lost, how much space can be filled, and which storage class VM disks use.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "Where VM disks live",
+       "Three copies",
+       "Space to fill",
+       "Classes and daily changes"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Terms used in this module",
+   "cues": [
+    {
+     "say": "ODF, OpenShift Data Foundation, is the storage ROVS builds from the workers' local drives.",
+     "slide": {
+      "type": "words",
+      "head": "Terms used in this module",
+      "items": [
+       [
+        "ODF",
+        "Storage built from the workers' local drives"
+       ],
+       [
+        "NVMe drive",
+        "A fast solid-state drive inside a worker"
+       ],
+       [
+        "Ceph",
+        "The open-source storage system ODF is built on"
+       ],
+       [
+        "Storage class",
+        "Decides how a disk's data is stored"
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "An NVMe drive is a fast solid-state drive inside a worker.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Ceph is the open-source storage system ODF is built on, and the console uses that name.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "And a storage class decides how a disk's data is stored.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Where VM disks live",
+   "cues": [
+    {
+     "say": "ROVS stores VM disks on ODF, which takes the local NVMe drives inside each worker.",
+     "slide": {
+      "type": "diagram",
+      "head": "The workers' own drives",
+      "sketch": "pool"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "It pools them into one store that every worker can use.",
+     "do": [
+      [
+       "build",
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "hold": 1.0
+    },
+    {
+     "say": "The admin may expect IBM Cloud block volumes, as on a standard ROKS cluster. ROVS doesn't deploy or use them at all, and the only other storage choice on the order form is File Storage for VPC.",
+     "hold": 0.6
+    },
+    {
+     "say": "ODF plays the part vSAN plays in vSphere, though that comparison is ours and not IBM's. It pools the hosts' local drives, and so storage and compute fail together.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Three copies",
+   "cues": [
+    {
+     "say": "So that losing a worker and its drives doesn't lose data, ODF keeps three copies of each piece of data, on three different workers, or in three zones on a three-zone cluster.",
+     "slide": {
+      "type": "diagram",
+      "head": "As copies are lost",
+      "sketch": "copies"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "With three copies, everything is normal.",
+     "do": [
+      [
+       "build",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "With two, ODF carries on from the two copies and rebuilds the third in the background.",
+     "do": [
+      [
+       "build",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Writes don't stop, and nothing is restored from IBM's backups.",
+     "hold": 0.6
+    },
+    {
+     "say": "With one, ODF stops serving that data, and the VMs with data there hang.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "With none, that data is lost.",
+     "do": [
+      [
+       "build",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "That's why IBM treats a cluster of only three workers as a setup for labs.",
+     "slide": {
+      "type": "tip",
+      "head": "Start production at six workers",
+      "tip": "Three workers is a lab setup."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Take three workers with one down for maintenance, and then a second one fails. Only one copy is left, storage stops serving it, and the VMs hang rather than fail over. So IBM says production clusters start with six workers.",
+     "hold": 2.0
+    }
+   ]
+  },
+  {
+   "title": "Space to fill",
+   "cues": [
+    {
+     "say": "The space a customer can fill is well under the raw size of the drives, because three copies and recovery room both take space.",
+     "slide": {
+      "type": "list",
+      "head": "Above 70% full",
+      "items": [
+       "75%: an alert",
+       "85%: near full",
+       "90%: no rebuilding",
+       "95%: writes blocked"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "IBM advises staying under about 70% full in normal use. The rest isn't spare, because ODF uses it to rebuild copies after a worker is lost.",
+     "hold": 0.6
+    },
+    {
+     "say": "Above that, ODF raises an alert at 75% on any one drive.",
+     "do": [
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "At 85% it flags the drive as near full.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "At 90% it stops rebuilding data onto that drive.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "And at 95% it blocks all writes.",
+     "do": [
+      [
+       "items",
+       [
+        3
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Don't let the console's figure decide it either. IBM says the usable capacity the console shows for local storage isn't accurate. Don't plan from it, and don't trust it fully as a figure that already allows for three copies.",
+     "hold": 0.6
+    },
+    {
+     "say": "So if the admin plans to fill to 85% because the console shows space left, tell them to stay near 70%, and work out the usable space from the drives.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Classes and daily changes",
+   "cues": [
+    {
+     "say": "ODF ships three storage classes, and IBM validates only the virtualization class for VM work such as start, stop, live migration and snapshots.",
+     "slide": {
+      "type": "list",
+      "head": "Three ODF classes",
+      "items": [
+       "Virtualization: every VM disk",
+       "Generic block: containers",
+       "File: shared file systems"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The generic block class is supported but not recommended for VM disks.",
+     "do": [
+      [
+       "items",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The file class holds a file system that many pods mount at once, roughly like an NFS datastore in vSphere.",
+     "do": [
+      [
+       "items",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "To audit the disks, list each disk's class name, because both block classes allow shared access and live migration, so nothing else tells them apart.",
+     "hold": 0.8
+    },
+    {
+     "say": "A few day-to-day things differ too. A disk can grow while the VM runs, and in one test the new size showed in about 25 seconds, but the admin still extends the partition and file system inside the guest.",
+     "hold": 0.6
+    },
+    {
+     "say": "A disk can't shrink, and its class can't change, so moving a disk to the right class means creating a new disk and copying the data.",
+     "hold": 0.6
+    },
+    {
+     "say": "And most Ceph guides use a toolbox, a helper container with command-line tools, which ROVS doesn't run. So storage health comes from the console.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A customer's cluster loses one worker. What does ODF do?",
+     "slide": {
+      "type": "q",
+      "head": "One worker is lost. What does ODF do?",
+      "opts": [
+       "Carries on from two copies",
+       "Stops all writes",
+       "Restores from IBM's backups"
+      ],
+      "ok": 0,
+      "why": "It rebuilds the third copy in the background.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "It carries on from two copies, and rebuilds the third.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "How far should a customer trust the console's usable capacity?",
+     "slide": {
+      "type": "q",
+      "head": "Trust the console's usable capacity?",
+      "opts": [
+       "Fully, after three copies",
+       "Not for planning",
+       "After 70% full"
+      ],
+      "ok": 1,
+      "why": "IBM says to disregard it; the customer works it out from the drives.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Not for planning, because IBM says to disregard it.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Which ODF class suits one file system that many pods mount?",
+     "slide": {
+      "type": "q",
+      "head": "One file system, many pods. Which class?",
+      "opts": [
+       "The virtualization class",
+       "The generic block class",
+       "The file class"
+      ],
+      "ok": 2,
+      "why": "The virtualization class is for VM disks.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "The file class, while the virtualization class is for VM disks.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Put together, VM disks live on ODF on the workers' own drives, three copies protect them until two are lost, about 70% is the real ceiling, and every VM disk belongs on the virtualization class.",
+     "slide": {
+      "type": "summary",
+      "text": "Three <em>copies</em>, under 70% full, on the <em>virtualization</em> class.",
+      "next": "Next: Explain snapshots and clones",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "Three copies, under 70% full, on the virtualization class.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "Snapshots and clones follow.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}

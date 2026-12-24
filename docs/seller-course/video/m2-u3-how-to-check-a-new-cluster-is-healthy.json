@@ -1,0 +1,745 @@
+{
+ "course": "ROVS for sellers, CSMs, TAMs and partners",
+ "section": "Deployment",
+ "title": "Verify a new cluster",
+ "unit": "m2-u3-how-to-check-a-new-cluster-is-healthy.html",
+ "rules": 4,
+ "pronounce": {
+  "read": "reed",
+  "ROVS": "roves",
+  "ROKS": "rocks",
+  "IBM": "eye bee em",
+  "VM": "vee em",
+  "VMs": "vee emz",
+  "CLI": "see el eye",
+  "VPC": "vee pee see",
+  "ODF": "oh dee eff",
+  "OVE": "oh vee ee",
+  "MTU": "em tee you",
+  "OVN-Kubernetes": "oh vee en kubernetes",
+  "RHCOS": "are aitch see oh ess",
+  "MTV": "em tee vee",
+  "OADP": "oh ay dee pee",
+  "RHEL": "are aitch ee el",
+  "NVMe": "en vee em ee",
+  "NMState": "en em state",
+  "Veeam": "veem",
+  "VMware": "vee em ware",
+  "OperatorHub": "operator hub",
+  "vSphere": "vee sphere",
+  "PersistentVolumeClaim": "persistent volume claim",
+  "StorageClass": "storage class",
+  "VirtualMachine": "virtual machine",
+  "VirtualMachines": "virtual machines",
+  "openshift-vs": "openshift vee ess",
+  "OAuth": "oh auth",
+  "ROLES": "roles"
+ },
+ "sketches": {
+  "start": {
+   "w": 440,
+   "h": 220,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      200,
+      50
+     ],
+     "title": "workers Ready"
+    },
+    {
+     "box": [
+      10,
+      84,
+      200,
+      50
+     ],
+     "title": "master Ready"
+    },
+    {
+     "box": [
+      10,
+      158,
+      200,
+      50
+     ],
+     "title": "add-ons healthy"
+    },
+    {
+     "line": [
+      220,
+      110,
+      300,
+      110
+     ],
+     "arrow": true
+    },
+    {
+     "box": [
+      310,
+      80,
+      120,
+      60
+     ],
+     "heavy": true,
+     "title": "cluster"
+    }
+   ]
+  },
+  "absent": {
+   "w": 900,
+   "h": 300,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      420,
+      280
+     ],
+     "heavy": true,
+     "title": "In IBM's account"
+    },
+    {
+     "box": [
+      40,
+      90,
+      360,
+      56
+     ],
+     "title": "control plane"
+    },
+    {
+     "box": [
+      40,
+      170,
+      360,
+      56
+     ],
+     "title": "OAuth server"
+    },
+    {
+     "box": [
+      470,
+      10,
+      420,
+      280
+     ],
+     "title": "Customer's cluster"
+    },
+    {
+     "box": [
+      500,
+      90,
+      360,
+      56
+     ],
+     "title": "three workers"
+    }
+   ]
+  },
+  "sum": {
+   "w": 340,
+   "h": 180,
+   "shapes": [
+    {
+     "box": [
+      10,
+      10,
+      320,
+      56
+     ],
+     "title": "missing on purpose"
+    },
+    {
+     "box": [
+      10,
+      100,
+      320,
+      56
+     ],
+     "heavy": true,
+     "title": "or broken?"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "Welcome",
+   "cues": [
+    {
+     "say": "The cluster has just finished building, and the customer's admin shares their screen and asks whether it looks right.",
+     "slide": {
+      "type": "title",
+      "head": "Verify a new cluster",
+      "sub": "Healthy, or missing on purpose",
+      "sketch": "start"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "sub"
+      ],
+      [
+       "build",
+       [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Some of what they see looks broken and isn't, and one real gap, missing storage, can hide behind healthy status cards.",
+     "hold": 0.6
+    },
+    {
+     "say": "We'll go through what a healthy cluster shows, which missing parts are missing on purpose, and what to do when two console pages disagree.",
+     "slide": {
+      "type": "list",
+      "head": "In this module",
+      "items": [
+       "What healthy looks like",
+       "Missing on purpose, or broken",
+       "When the Overview disagrees"
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "items",
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "What healthy looks like",
+   "cues": [
+    {
+     "say": "Start in the IBM Cloud console, where a ROVS cluster is listed under Infrastructure, OpenShift virtualization, and not under OpenShift, Clusters.",
+     "slide": {
+      "type": "screen",
+      "head": "Master status on the overview page",
+      "img": "../images/04/cluster-overview-offering.jpg",
+      "boxes": [
+       [
+        905,
+        160,
+        285,
+        160
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Its overview page has four status cards, and on a healthy cluster the master card reads Normal and the add-ons read healthy.",
+     "do": [
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "IBM runs the control plane in its own account, so this card is the only place the customer checks it.",
+     "hold": 0.8
+    },
+    {
+     "say": "If the admin can't find the cluster at all, look under Infrastructure first. On one account, the OpenShift, Clusters page showed no clusters while the CLI listed them.",
+     "hold": 1.0
+    },
+    {
+     "say": "Then move to the OpenShift console, where the perspective switcher offers two entries, Core platform and Virtualization.",
+     "slide": {
+      "type": "screen",
+      "head": "Two perspectives, no Administrator",
+      "img": "../images/02/perspective-switcher.jpg",
+      "boxes": [
+       [
+        22,
+        62,
+        248,
+        84
+       ],
+       [
+        40,
+        104,
+        150,
+        30
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "Older material tells admins to switch to the Administrator perspective, which doesn't exist here.",
+     "do": [
+      [
+       "box",
+       1
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The VM pages are under Virtualization.",
+     "hold": 1.0
+    },
+    {
+     "say": "On the cluster overview, the Update channel field reads Not available, and an admin used to self-managed OpenShift may think updates are broken.",
+     "slide": {
+      "type": "screen",
+      "head": "No update channel to choose",
+      "img": "../images/02/cluster-overview.jpg",
+      "boxes": [
+       [
+        315,
+        515,
+        185,
+        50
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "They aren't. On ROVS, IBM looks after the upgrade path, so the customer doesn't pick a channel.",
+     "hold": 1.0
+    },
+    {
+     "say": "In the node list, the Instance type column names a bare metal flavor.",
+     "slide": {
+      "type": "screen",
+      "head": "Three workers, all bare metal",
+      "img": "../images/02/nodes-list.jpg",
+      "boxes": [
+       [
+        1035,
+        138,
+        175,
+        320
+       ],
+       [
+        325,
+        138,
+        100,
+        320
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Every node has the role worker, and there's no control-plane node.",
+     "do": [
+      [
+       "box",
+       1
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "A healthy cluster has every worker Ready, version 4.21 or later, and Virtualization pages that open without asking to install anything.",
+     "hold": 0.8
+    },
+    {
+     "say": "And if the customer chose ODF, Data Foundation reports a Resiliency of Healthy.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Missing on purpose, or broken",
+   "cues": [
+    {
+     "say": "Now for the things an admin will point at as faults.",
+     "slide": {
+      "type": "diagram",
+      "head": "Where the missing parts run",
+      "sketch": "absent"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The first is that the node list shows no masters, because the control plane runs in IBM's account.",
+     "do": [
+      [
+       "build",
+       [
+        0,
+        1
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "The second is that there's no authentication operator, because the OAuth server, which signs users in, runs there too.",
+     "do": [
+      [
+       "build",
+       [
+        2
+       ]
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Neither is a fault, and the customer checks the control plane with Master status in the IBM Cloud console instead.",
+     "do": [
+      [
+       "build",
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The real gaps are harder to see, because every card can read healthy while something is still missing.",
+     "slide": {
+      "type": "tip",
+      "head": "Healthy cards can hide a gap",
+      "tip": "Check storage on a cluster ordered with the CLI or Terraform."
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "show",
+       "tip"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "A cluster ordered with the CLI or Terraform can read Normal everywhere and still have no storage, so the customer can't create a single VM disk until it enables the ODF or File Storage for VPC storage add-on.",
+     "hold": 0.8
+    },
+    {
+     "say": "IBM also documents a known issue where some of the workers' local NVMe drives don't mount after provisioning. ODF then comes up with less capacity than the customer paid for, and nothing fails loudly.",
+     "hold": 0.6
+    },
+    {
+     "say": "To catch it, the customer counts the disks on each worker against the Additional Storage line of the flavor.",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "When the Overview disagrees",
+   "cues": [
+    {
+     "say": "Two console pages can also disagree, starting with the Virtualization Overview, which says zero VirtualMachines while one VM is running.",
+     "slide": {
+      "type": "screen",
+      "head": "The Overview reads zero",
+      "img": "../images/02/virtualization-overview-no-metrics.jpg",
+      "boxes": [
+       [
+        256,
+        416,
+        1260,
+        214
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "At the same moment, the VirtualMachines list shows one VM, running.",
+     "slide": {
+      "type": "screen",
+      "head": "The list reads one, running",
+      "img": "../images/02/virtualmachines-list.jpg",
+      "boxes": [
+       [
+        800,
+        121,
+        312,
+        115
+       ],
+       [
+        583,
+        400,
+        945,
+        40
+       ]
+      ]
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "box",
+       0
+      ],
+      [
+       "box",
+       1
+      ]
+     ],
+     "hold": 0.8
+    },
+    {
+     "say": "The list is right, because it reads the cluster directly. The Overview cards read metrics, and nothing was collecting the VM metrics, so the cards had no data.",
+     "hold": 0.8
+    },
+    {
+     "say": "A command-line check agreed with the list, so there's no need to raise a support case. If the admin asks which to believe, tell them, \"Use the VirtualMachines list to see what's running.\"",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Check yourself",
+   "cues": [
+    {
+     "say": "Module quiz.",
+     "slide": {
+      "type": "statement",
+      "head": "Module quiz"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 0.6
+    },
+    {
+     "say": "Where does a customer check the health of the control plane?",
+     "slide": {
+      "type": "q",
+      "head": "Where is control plane health shown?",
+      "opts": [
+       "Node list ROLES column",
+       "The etcd operator",
+       "Master status in IBM Cloud"
+      ],
+      "ok": 2,
+      "why": "The node list doesn't report master health.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Master status, in the IBM Cloud console.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "The Update channel reads Not available. Is that a fault?",
+     "slide": {
+      "type": "q",
+      "head": "Update channel reads Not available. A fault?",
+      "opts": [
+       "No, IBM owns upgrades",
+       "Yes, no updates possible",
+       "Yes, the channel failed"
+      ],
+      "ok": 0,
+      "why": "IBM looks after the upgrade path, so the customer picks no channel.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "No, IBM looks after the upgrade path.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "The Overview says zero VMs, and the list shows one running. What now?",
+     "slide": {
+      "type": "q",
+      "head": "Overview says 0 VMs; the list shows one. What now?",
+      "opts": [
+       "Trust the Overview",
+       "Trust the list",
+       "Raise a support case"
+      ],
+      "ok": 1,
+      "why": "The Overview cards read metrics that returned no data; the list reads the cluster.",
+      "check": true
+     },
+     "do": [
+      [
+       "ask"
+      ]
+     ]
+    },
+    {
+     "say": "Trust the list, because it reads the cluster directly.",
+     "do": [
+      [
+       "why"
+      ]
+     ],
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "cues": [
+    {
+     "say": "Here's your score.",
+     "slide": {
+      "type": "score"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "To recap, a healthy cluster shows Normal cards and bare metal workers, the missing masters and authentication operator are IBM's to run, storage needs checking anyway, and the VirtualMachines list beats the Overview.",
+     "slide": {
+      "type": "summary",
+      "text": "<em>Missing</em> doesn't mean <em>broken</em>, and a healthy card can hide missing storage.",
+      "next": "Next: Size a ROVS cluster",
+      "sketch": "sum"
+     },
+     "do": [
+      [
+       "show",
+       "head"
+      ],
+      [
+       "build",
+       [
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "say": "Missing doesn't mean broken, and a healthy card can hide missing storage.",
+     "do": [
+      [
+       "build",
+       [
+        1
+       ]
+      ]
+     ],
+     "hold": 1.5
+    },
+    {
+     "say": "The next module is sizing a ROVS cluster.",
+     "do": [
+      [
+       "show",
+       "next"
+      ]
+     ],
+     "hold": 1.0
+    }
+   ]
+  }
+ ]
+}
