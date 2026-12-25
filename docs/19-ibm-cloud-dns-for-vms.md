@@ -297,13 +297,13 @@ ibmcloud dns resource-record-create $zone_id -i $dns_instance \
 
 # 2. The PTR, in the SAME zone, with the IP address as --name
 ibmcloud dns resource-record-create $zone_id -i $dns_instance \
-  --type PTR --name 192.168.77.10 --ptrdname web.ptrtest.rovslab.internal --ttl 300
+  --type PTR --name 192.168.77.10 --ptrdname web.ptrtest.example.internal --ttl 300
 ```
 
 ```
 ID                                         Name                           Type   TTL   Content
-A:00000019-0000-4000-8000-000000000019     web.ptrtest.rovslab.internal   A      300   192.168.77.10
-PTR:00000019-0000-4000-8000-000000000019   192.168.77.10                  PTR    300   web.ptrtest.rovslab.internal
+A:00000019-0000-4000-8000-000000000019     web.ptrtest.example.internal   A      300   192.168.77.10
+PTR:00000019-0000-4000-8000-000000000019   192.168.77.10                  PTR    300   web.ptrtest.example.internal
 ```
 
 The two IDs show that the PTR carries the same UUID as the A record it points back to. They are a linked pair. This matches IBM's console documentation, which requires an existing A or AAAA record that is not already associated with another PTR record.
@@ -324,7 +324,7 @@ From an instance in a VPC that is a permitted network of the zone, `dig -x` retu
 
 ```
 $ dig +short -x 192.168.77.10
-web.ptr2.rovslab.internal.
+web.ptr2.example.internal.
 ```
 
 The instance answers only after its DNS servers are `161.26.0.7` and `161.26.0.8`. While it still used `161.26.0.10` and `161.26.0.11`, the same query returned `NXDOMAIN`, and so did the query for the A record.
